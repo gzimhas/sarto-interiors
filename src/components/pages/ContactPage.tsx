@@ -15,10 +15,10 @@ export function ContactPage({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageIntro eyebrow={c.eyebrow} headline={c.headline} lede={c.lede} />
+      <PageIntro eyebrow={c.eyebrow} headline={c.headline} lede={c.lede} compact />
       <Section className="pt-0">
         <Container>
-          <div className="grid gap-16 border-t border-charcoal/15 pt-14 lg:grid-cols-12">
+          <div className="grid gap-16 border-t border-charcoal/15 pt-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Suspense fallback={null}>
                 <EnquiryForm locale={locale} f={c.form} />

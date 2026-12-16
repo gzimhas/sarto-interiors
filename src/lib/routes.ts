@@ -62,7 +62,6 @@ export const mainNav: SectionKey[] = [
   "developers",
   "craft",
   "showroom",
-  "contact",
 ];
 
 /** Footer navigation adds the story page. */

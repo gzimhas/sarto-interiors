@@ -1,21 +1,28 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import type { ContactFields } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/content/site";
+import { href } from "@/lib/routes";
 
 type Path = "private" | "professional" | "developer";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const PATHS: Path[] = ["private", "professional", "developer"];
+/** Product pages pass ?topic=<expertise key>; it preselects the project type. */
+const TOPICS = ["kitchens", "wardrobes", "bathrooms", "interiors"] as const;
 
 export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields }) {
   const params = useSearchParams();
   const fromQuery = params.get("path");
   const initial: Path = PATHS.includes(fromQuery as Path) ? (fromQuery as Path) : "private";
   const [path, setPath] = useState<Path>(initial);
+  const showroom = params.get("type") === "showroom";
+  const topicIndex = TOPICS.indexOf(params.get("topic") as (typeof TOPICS)[number]);
+  const topic = topicIndex >= 0 ? f.projectTypes[topicIndex] : "";
   const [status, setStatus] = useState<Status>("idle");
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
@@ -24,7 +31,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    data.set("path", path);
+    data.set("path", showroom ? "showroom" : path);
     data.set("locale", locale);
     setStatus("sending");
     try {
@@ -39,10 +46,11 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
   }
 
   if (status === "sent") {
+    const done = showroom ? f.showroom.success : f.success;
     return (
       <div role="status" aria-live="polite" className="pt-2">
-        <h2 className="text-h2">{f.success.title}</h2>
-        <p className="mt-6 max-w-lg text-[1rem] text-charcoal/80">{f.success.text}</p>
+        <h2 className="text-h2">{done.title}</h2>
+        <p className="mt-6 max-w-lg text-[1rem] text-charcoal/80">{done.text}</p>
       </div>
     );
   }
@@ -52,6 +60,65 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
   const label = "eyebrow block text-charcoal/60";
   const isPro = path !== "private";
   const isDev = path === "developer";
+
+  const consent = (
+    <label className="flex items-start gap-3 text-[0.875rem] text-charcoal/75">
+      <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-charcoal" />
+      <span>
+        {f.consent}{" "}
+        <Link href={href(locale, "privacy")} className="link-line">
+          {f.privacyLink}
+        </Link>
+      </span>
+    </label>
+  );
+
+  const errorNote = status === "error" && (
+    <p role="alert" className="max-w-md text-[0.875rem] text-walnut">
+      {f.error}{" "}
+      <a href={`mailto:${site.contact.email}`} className="link-line">
+        {site.contact.email}
+      </a>
+    </p>
+  );
+
+  /* Showroom waitlist: e-mail is enough. */
+  if (showroom) {
+    return (
+      <form onSubmit={onSubmit} className="space-y-10">
+        <div>
+          <h2 className="text-h2">{f.showroom.title}</h2>
+          <p className="mt-5 max-w-lg text-[1rem] text-charcoal/80">{f.showroom.text}</p>
+        </div>
+        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          <Field id={id("email")} label={f.email} required>
+            <input id={id("email")} name="email" type="email" required autoComplete="email" className={field} />
+          </Field>
+          <Field id={id("name")} label={f.showroom.name}>
+            <input id={id("name")} name="name" autoComplete="name" className={field} />
+          </Field>
+        </div>
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor={id("website")}>Website</label>
+          <input id={id("website")} name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+        {consent}
+        <div className="flex flex-wrap items-center gap-6">
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="border border-charcoal px-7 py-4 text-[0.8125rem] tracking-[0.08em] transition-colors hover:bg-charcoal hover:text-ivory disabled:opacity-50"
+          >
+            {status === "sending" ? f.sending : f.showroom.submit}
+          </button>
+          <Link href={`${href(locale, "contact")}?path=private`} className="link-line text-[0.875rem] text-charcoal/70">
+            {f.showroom.other}
+          </Link>
+          {errorNote}
+        </div>
+      </form>
+    );
+  }
 
   return (
     <form onSubmit={onSubmit} className="space-y-12">
@@ -92,22 +159,23 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
             <input id={id("company")} name="company" required autoComplete="organization" className={field} />
           </Field>
         )}
-        <Field id={id("location")} label={f.location} required>
-          <input id={id("location")} name="location" required className={field} />
+        <Field id={id("location")} label={f.location}>
+          <input id={id("location")} name="location" className={field} />
         </Field>
 
         {isDev ? (
           <>
-            <Select id={id("objectType")} name="objectType" label={f.objectType} options={f.objectTypes} cls={field} />
-            <Field id={id("units")} label={f.units} required>
-              <input id={id("units")} name="units" type="number" min={1} inputMode="numeric" required className={field} />
+            <Select id={id("objectType")} name="objectType" label={f.objectType} options={f.objectTypes} cls={field} required />
+            <Field id={id("units")} label={f.units}>
+              <input id={id("units")} name="units" type="number" min={1} inputMode="numeric" className={field} />
+              <p className="mt-2 text-[0.75rem] text-charcoal/50">{f.unitsHint}</p>
             </Field>
             <Select id={id("timeframe")} name="timeframe" label={f.timeframe} options={f.timeframes} cls={field} />
             <Select id={id("stage")} name="stage" label={f.stage} options={f.stages} cls={field} />
           </>
         ) : (
           <>
-            <Select id={id("type")} name="projectType" label={f.projectType} options={f.projectTypes} cls={field} />
+            <Select id={id("type")} name="projectType" label={f.projectType} options={f.projectTypes} cls={field} defaultValue={topic} />
             <Select id={id("stage")} name="stage" label={f.stage} options={f.stages} cls={field} />
           </>
         )}
@@ -115,9 +183,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
 
       {isDev && (
         <fieldset>
-          <legend className={label}>
-            {f.scope} <span aria-hidden="true">*</span>
-          </legend>
+          <legend className={label}>{f.scope}</legend>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {f.scopes.map((s) => (
               <label key={s} className="flex items-center gap-3 text-[0.9375rem] text-charcoal/80">
@@ -154,10 +220,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
         <input id={id("website")} name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <label className="flex items-start gap-3 text-[0.875rem] text-charcoal/75">
-        <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-charcoal" />
-        <span>{f.consent}</span>
-      </label>
+      {consent}
 
       <div className="flex flex-wrap items-center gap-6">
         <button
@@ -167,14 +230,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
         >
           {status === "sending" ? f.sending : f.submit}
         </button>
-        {status === "error" && (
-          <p role="alert" className="max-w-md text-[0.875rem] text-walnut">
-            {f.error}{" "}
-            <a href={`mailto:${site.contact.email}`} className="link-line">
-              {site.contact.email}
-            </a>
-          </p>
-        )}
+        {errorNote}
       </div>
       <p className="text-[0.75rem] text-charcoal/45">* {f.required}</p>
     </form>
@@ -192,12 +248,28 @@ function Field({ id, label, required, children }: { id: string; label: string; r
   );
 }
 
-function Select({ id, name, label, options, cls }: { id: string; name: string; label: string; options: string[]; cls: string }) {
+function Select({
+  id,
+  name,
+  label,
+  options,
+  cls,
+  required = false,
+  defaultValue = "",
+}: {
+  id: string;
+  name: string;
+  label: string;
+  options: string[];
+  cls: string;
+  required?: boolean;
+  defaultValue?: string;
+}) {
   return (
-    <Field id={id} label={label} required>
+    <Field id={id} label={label} required={required}>
       <div className="relative">
-        <select id={id} name={name} required defaultValue="" className={`${cls} appearance-none pr-8`}>
-          <option value="" disabled>
+        <select id={id} name={name} required={required} defaultValue={defaultValue} className={`${cls} appearance-none pr-8`}>
+          <option value="" disabled={required}>
             –
           </option>
           {options.map((o) => (

@@ -126,7 +126,7 @@ export function ExpertiseDetailPage({ locale, entryKey }: { locale: Locale; entr
             </div>
             <div className="md:col-span-7">
               <p className="text-lede text-charcoal/85">{entry.execution.text}</p>
-              <Action href={href(locale, "contact")} className="mt-10">
+              <Action href={`${href(locale, "contact")}?path=private&topic=${entryKey}`} className="mt-10">
                 {e.detailCta}
               </Action>
             </div>

@@ -242,14 +242,18 @@ export function PageIntro({
   headline,
   lede,
   dark = false,
+  compact = false,
 }: {
   eyebrow: string;
   headline: string;
   lede?: string;
   dark?: boolean;
+  /** Less air above and below, for pages where the content must start high (contact, work). */
+  compact?: boolean;
 }) {
+  const space = compact ? "pt-32 pb-10 md:pt-40 md:pb-12" : "pt-40 pb-16 md:pt-52 md:pb-24";
   return (
-    <div className={`${dark ? "bg-cocoa text-ivory" : "bg-ivory text-charcoal"} pt-40 pb-16 md:pt-52 md:pb-24`}>
+    <div className={`${dark ? "bg-cocoa text-ivory" : "bg-ivory text-charcoal"} ${space}`}>
       <Container>
         <Eyebrow className={dark ? "text-ivory/50" : ""}>{eyebrow}</Eyebrow>
         <h1 className="mt-6 max-w-4xl text-h1">{headline}</h1>

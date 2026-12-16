@@ -117,6 +117,18 @@ export type ContactFields = {
   files: string;
   filesHint: string;
   consent: string;
+  /** Label of the link to the privacy notice, after the consent sentence. */
+  privacyLink: string;
+  unitsHint: string;
+  /** Waitlist for the showroom (?type=showroom): e-mail only. */
+  showroom: {
+    title: string;
+    text: string;
+    name: string;
+    submit: string;
+    other: string;
+    success: { title: string; text: string };
+  };
   submit: string;
   sending: string;
   success: { title: string; text: string };
@@ -181,6 +193,9 @@ export type Dictionary = {
     headline: string;
     intro: string;
     note: string;
+    /** Element filter on the work page. */
+    filterLabel: string;
+    filterAll: string;
     /** Breadth of experience, shown as a strip. */
     experience: { label: string; items: string[] };
     /** Work grouped by element; keys match workGroups ids. */

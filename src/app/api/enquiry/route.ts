@@ -20,7 +20,7 @@ import { NextResponse } from "next/server";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const ALLOWED = new Set(["application/pdf", "image/jpeg", "image/png"]);
-const PATHS = new Set(["private", "professional", "developer"]);
+const PATHS = new Set(["private", "professional", "developer", "showroom"]);
 
 export async function POST(req: Request) {
   let data: FormData;
@@ -44,22 +44,19 @@ export async function POST(req: Request) {
   const stage = str("stage");
   const consent = data.get("consent") !== null;
 
+  // Required: e-mail and consent everywhere; name except for the showroom
+  // list; company for professionals and developers; object type for developers.
+  // Location, stage, units, timeframe and scope are optional (early projects).
   const missing: string[] = [];
-  if (!name) missing.push("name");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) missing.push("email");
-  if (!location) missing.push("location");
-  if (!stage) missing.push("stage");
   if (!consent) missing.push("consent");
-  if (path !== "private" && !str("company")) missing.push("company");
+  if (path !== "showroom" && !name) missing.push("name");
+  if ((path === "professional" || path === "developer") && !str("company")) missing.push("company");
 
   const scope = data.getAll("scope").map(String).filter(Boolean);
   if (path === "developer") {
     if (!str("objectType")) missing.push("objectType");
-    if (!/^\d+$/.test(str("units"))) missing.push("units");
-    if (!str("timeframe")) missing.push("timeframe");
-    if (scope.length === 0) missing.push("scope");
-  } else if (!str("projectType")) {
-    missing.push("projectType");
+    if (str("units") && !/^\d+$/.test(str("units"))) missing.push("units");
   }
   if (missing.length) {
     return NextResponse.json({ ok: false, error: "missing_fields", fields: missing }, { status: 422 });
@@ -110,7 +107,8 @@ export async function POST(req: Request) {
     attachments.push({ filename: f.name, content: Buffer.from(await f.arrayBuffer()).toString("base64") });
   }
 
-  const label = path === "developer" ? "Entwickler" : path === "professional" ? "Architekt" : "Privat";
+  const label =
+    path === "developer" ? "Entwickler" : path === "professional" ? "Architekt" : path === "showroom" ? "Showroom-Vormerkung" : "Privat";
   const lines = Object.entries(enquiry)
     .filter(([k]) => k !== "files")
     .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`)
@@ -124,7 +122,7 @@ export async function POST(req: Request) {
         from,
         to: [to],
         reply_to: email,
-        subject: `SARTO Anfrage · ${label} · ${name}${location ? ` · ${location}` : ""}`,
+        subject: `SARTO Anfrage · ${label} · ${name || email}${location ? ` · ${location}` : ""}`,
         text: lines.join("\n"),
         attachments,
       }),

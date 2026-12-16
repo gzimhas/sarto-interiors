@@ -1,6 +1,7 @@
 import { EditorialImage } from "../EditorialImage";
 import { Reveal } from "../Reveal";
-import { FinalCta, PageIntro } from "../sections/Shared";
+import { FinalCta } from "../sections/Shared";
+import { WorkBrowser } from "./WorkBrowser";
 import { Container, Eyebrow, Section } from "../ui";
 import { getDictionary, images, workCaption, workContext, workGroups } from "@/content";
 import type { Locale } from "@/lib/i18n";
@@ -57,69 +58,57 @@ function WorkFigure({ id, locale, index }: { id: string; locale: Locale; index: 
 export function WorkPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const p = t.projects;
-  return (
-    <>
-      <PageIntro eyebrow={p.eyebrow} headline={p.headline} lede={p.intro} />
-
-      {/* Breadth of experience: one hairline strip, no numbers that need a source */}
-      <div className="bg-ivory pb-6">
-        <Container>
-          <Reveal>
-            <Eyebrow>{p.experience.label}</Eyebrow>
-            <ul className="mt-5 grid border-t border-charcoal/15 md:grid-cols-4">
-              {p.experience.items.map((item) => (
-                <li key={item} className="border-b border-charcoal/15 py-4 pr-6 text-[0.9375rem] md:border-b-0 md:border-r md:last:border-r-0 md:[&:not(:first-child)]:pl-6">
-                  {item}
-                </li>
+  const groups = workGroups.map((g, gi) => {
+    const copy = p.groups[g.id];
+    return {
+      id: g.id,
+      title: copy.title,
+      count: g.images.length,
+      content: (
+        <Section id={g.id} tone={gi % 2 === 1 ? "ivory-deep" : "ivory"} className="scroll-mt-16 !pt-8 md:!pt-12">
+          <Container>
+            <div className="mb-8 grid gap-3 md:grid-cols-12 md:items-baseline md:gap-6">
+              <h2 className="display text-h3 md:col-span-4">{copy.title}</h2>
+              <p className="max-w-xl text-[0.875rem] text-charcoal/70 md:col-span-7 md:col-start-6">{copy.intro}</p>
+            </div>
+            <ul className="grid gap-x-8 gap-y-12 md:grid-cols-12">
+              {g.images.map((id, i) => (
+                <WorkFigure key={id} id={id} locale={locale} index={i} />
               ))}
             </ul>
-          </Reveal>
+          </Container>
+        </Section>
+      ),
+    };
+  });
+
+  return (
+    <>
+      {/* Short intro so the first photographs show on opening */}
+      <div className="bg-ivory pb-8 pt-28 text-charcoal md:pb-10 md:pt-36">
+        <Container className="grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <Eyebrow>{p.eyebrow}</Eyebrow>
+            <h1 className="mt-5 text-h1">{p.headline}</h1>
+          </div>
+          <p className="max-w-md text-[0.9375rem] text-charcoal/75 md:col-span-5 md:col-start-8 md:text-[1rem]">{p.intro}</p>
         </Container>
       </div>
 
-      {/* Index of the groups: jumps to the anchors below */}
-      <div className="bg-ivory pb-16 md:pb-24">
-        <Container>
-          <Reveal>
-            <ol className="flex flex-wrap gap-x-8 gap-y-2">
-              {workGroups.map((g, i) => (
-                <li key={g.id}>
-                  <a href={`#${g.id}`} className="link-line text-[0.9375rem]">
-                    <span className="mr-2 text-charcoal/40">{String(i + 1).padStart(2, "0")}</span>
-                    {p.groups[g.id].title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </Container>
-      </div>
+      <WorkBrowser groups={groups} label={p.filterLabel} all={p.filterAll} />
 
-      {workGroups.map((g, gi) => {
-        const copy = p.groups[g.id];
-        return (
-          <Section key={g.id} id={g.id} tone={gi % 2 === 1 ? "ivory-deep" : "ivory"} className="scroll-mt-24">
-            <Container>
-              <Reveal className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
-                <div className="md:col-span-6">
-                  <Eyebrow>{String(gi + 1).padStart(2, "0")}</Eyebrow>
-                  <h2 className="mt-6 text-h2">{copy.title}</h2>
-                </div>
-                <p className="text-[0.9375rem] text-charcoal/70 md:col-span-5 md:col-start-8">{copy.intro}</p>
-              </Reveal>
-              <ul className="grid gap-x-8 gap-y-12 md:grid-cols-12">
-                {g.images.map((id, i) => (
-                  <WorkFigure key={id} id={id} locale={locale} index={i} />
-                ))}
-              </ul>
-            </Container>
-          </Section>
-        );
-      })}
-
-      <Section className="pt-0">
+      {/* Breadth of experience and the note on privacy of clients */}
+      <Section className="!pt-4">
         <Container>
-          <p className="max-w-md text-[0.8125rem] text-charcoal/55">{p.note}</p>
+          <Eyebrow>{p.experience.label}</Eyebrow>
+          <ul className="mt-5 grid border-t border-charcoal/15 md:grid-cols-4">
+            {p.experience.items.map((item) => (
+              <li key={item} className="border-b border-charcoal/15 py-4 pr-6 text-[0.9375rem] md:border-b-0 md:border-r md:last:border-r-0 md:[&:not(:first-child)]:pl-6">
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 max-w-md text-[0.8125rem] text-charcoal/70">{p.note}</p>
         </Container>
       </Section>
 
