@@ -127,6 +127,8 @@ export type ContactFields = {
 export type Dictionary = {
   meta: {
     siteName: string;
+    /** Absolute title of the homepage: service first, brand last. */
+    homeTitle: string;
     titleTemplate: string;
     description: string;
     ogDescription: string;
@@ -155,23 +157,24 @@ export type Dictionary = {
     pendingNote: string;
   };
   home: {
-    hero: { kicker: string; headline: string; sub: string; primary: string; secondary: string };
-    work: { eyebrow: string; headline: string; intro: string[]; cta: string; note: string };
-    expertise: { eyebrow: string; headline: string; intro: string[]; cta: string };
-    craft: {
-      eyebrow: string;
+    hero: { headline: string; sub: string; primary: string; secondary: string };
+    work: { headline: string; intro: string; cta: string };
+    joint: {
       headline: string;
-      intro: string[];
+      intro: string;
+      steps: { title: string; text: string }[];
+      caption: string;
       themes: { title: string; text: string }[];
+      workshop: string;
       cta: string;
     };
-    audiences: {
-      eyebrow: string;
+    expertise: { headline: string; intro: string; cta: string };
+    paths: {
       headline: string;
-      cards: { key: "professionals" | "developers"; label: string; title: string; text: string; cta: string; image: string }[];
+      cards: { key: "private" | "professional" | "developer"; label: string; title: string; text: string; cta: string; more?: string }[];
     };
-    showroom: { eyebrow: string; headline: string; intro: string[]; zonesLabel: string; cta: string; status: string };
-    final: { headline: string; copy: string; primary: string; secondary: string };
+    showroom: { headline: string; text: string; status: string; cta: string };
+    final: { headline: string; copy: string; primary: string; secondary: string; tertiary: string };
   };
   projects: {
     eyebrow: string;

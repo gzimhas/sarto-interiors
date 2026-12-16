@@ -188,3 +188,46 @@
   z-index: 2;
 }
 }
+
+/* ------------------------------------------------------------------
+   Leitmotiv «Vom Strich zur Fuge» (homepage v6).
+   One page-load moment (hero line) and one scroll scene (LineToJoint).
+   Both collapse to a still image with reduced motion.
+   ------------------------------------------------------------------ */
+@layer components {
+.hero-lead,
+.hero-joint {
+  position: absolute;
+  width: 1px;
+  background: var(--color-taupe);
+  transform-origin: top center;
+  pointer-events: none;
+}
+.hero-lead {
+  height: 3.5rem;
+  transform: scaleY(0);
+  animation: line-draw 700ms var(--ease-editorial) 250ms forwards;
+}
+@media (min-width: 48rem) {
+  .hero-lead { height: 12vh; }
+}
+.hero-joint {
+  transform: scaleY(0);
+  animation:
+    line-draw 1100ms var(--ease-editorial) 950ms forwards,
+    line-handover 1200ms ease-in-out 2700ms forwards;
+}
+@keyframes line-draw { to { transform: scaleY(1); } }
+@keyframes line-handover { to { opacity: 0; } }
+
+.joint-scene path,
+.joint-scene line,
+.joint-scene polyline {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lead { transform: none; animation: none; }
+  .hero-joint { display: none; }
+}
+}

@@ -22,7 +22,7 @@ export function pageMetadata({ locale, section, expertise, title, description }:
 
   // The layout applies `meta.titleTemplate` ("%s · SARTO") to page titles; the
   // homepage opts out with an absolute title so the brand is not repeated.
-  const fullTitle = title ? t.meta.titleTemplate.replace("%s", title) : `${site.name} · ${site.claim}`;
+  const fullTitle = title ? t.meta.titleTemplate.replace("%s", title) : t.meta.homeTitle;
   const desc = description ?? t.meta.description;
 
   return {

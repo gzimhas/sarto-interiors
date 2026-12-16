@@ -10,10 +10,11 @@ import type { Dictionary } from "./types";
 export const de: Dictionary = {
   meta: {
     siteName: "SARTO",
+    homeTitle: "Innenausbau nach Mass: Küchen, Ankleiden, Einbauten · SARTO",
     titleTemplate: "%s · SARTO",
     description:
       "SARTO verbindet Innenarchitektur, Materialgestaltung und massgefertigten Innenausbau. Küchen, Ankleiden, Badmöbel und Einbauten mit eigener Fertigung. Showroom in Spreitenbach.",
-    ogDescription: "Handwerk, das Raum wird. Von der Idee bis zum fertigen Raum.",
+    ogDescription: "Gebaut, nicht nur geplant. Küchen, Ankleiden und Innenausbau nach Mass.",
   },
   nav: {
     labels: {
@@ -59,89 +60,84 @@ export const de: Dictionary = {
   },
   home: {
     hero: {
-      kicker: "SARTO · The craft of finished spaces.",
-      headline: "Handwerk, das Raum wird.",
-      sub: "Individuelle Küchen, Ankleiden und Innenausbauten. Durchdacht in der Gestaltung. Sorgfältig gefertigt. Bis ins Detail.",
-      primary: "Arbeiten entdecken",
+      headline: "Gebaut, nicht nur geplant.",
+      sub: "Küchen, Ankleiden und Innenausbau nach Mass. Gezeichnet für Ihre Architektur, gefertigt in eigener Werkstatt.",
+      primary: "Ausgeführte Arbeiten ansehen",
       secondary: "Projekt besprechen",
     },
     work: {
-      eyebrow: "Ausgewählte Arbeiten",
-      headline: "Räume mit Handschrift.",
-      intro: [
-        "Kein Raum ist wie der andere. Seine Architektur, seine Materialien und die Menschen, die ihn nutzen, machen ihn einzigartig.",
-        "Wir fertigen Einbauten, die sich in dieses Zusammenspiel einfügen. Manchmal als bewusster Akzent. Manchmal so selbstverständlich, als wären sie schon immer Teil des Raums gewesen.",
-      ],
+      headline: "Was wir eingebaut haben.",
+      intro: "Vom Weinkeller in der Villa bis zum Raumteiler in 58 Wohnungen. Alle Bilder zeigen ausgeführte Arbeiten aus der Fertigung von Limani.",
       cta: "Alle Arbeiten ansehen",
-      note: "Ausgeführte Arbeiten aus der Fertigung von Limani: Villen, Chalets, Wohnüberbauungen, Altstadthäuser, Büros.",
     },
-    expertise: {
-      eyebrow: "Leistungen",
-      headline: "Auf Mass. Bis ins Detail.",
-      intro: [
-        "Manche Räume verlangen nach einer besonderen Lösung. Andere nach der Kunst, das Wesentliche auf den Punkt zu bringen.",
-        "SARTO fertigt individuelle Innenausbauten, abgestimmt auf Architektur, Nutzung und Material. Je nach Auftrag ein einzelnes Element, ein zusammenhängendes Raumkonzept oder ein Leistungspaket für mehrere Einheiten.",
+    joint: {
+      headline: "Vom Strich zur Fuge.",
+      intro: "Eine Schrankwand beginnt als Ansicht auf Papier. Jede Linie darin wird später eine Fuge, eine Kante oder ein Sockel im Raum.",
+      steps: [
+        { title: "Die Linie", text: "Ansicht und Fugenbild werden gezeichnet und vor der Fertigung freigegeben." },
+        { title: "Das Mass", text: "Aufmass am Bau. Die Türen teilen die Wand in gleiche Breiten, raumhoch bis zur Decke." },
+        { title: "Die Fuge", text: "Im fertigen Raum wird aus jeder Linie ein Detail, das man sieht und anfasst." },
       ],
-      cta: "Ansehen",
-    },
-    craft: {
-      eyebrow: "Handwerk",
-      headline: "Die Kunst liegt im Detail.",
-      intro: [
-        "In der Maserung eines Furniers. Im Übergang zweier Materialien. In einer Kante, die präzise abschliesst. Es sind diese scheinbar kleinen Entscheidungen, die einem Innenraum seinen Charakter geben.",
-        "Hinter SARTO steht die Fertigungskompetenz von Limani, einem Familienunternehmen, in dem Wissen und Erfahrung über Generationen weitergegeben wurden. Hier treffen handwerkliches Können und moderne Fertigung aufeinander. Nicht als Gegensatz, sondern als Grundlage für Arbeit, die Bestand haben soll.",
-      ],
+      caption: "Einfamilienhaus: Schrankwand in dunkler Eiche, flächenbündig. Linien: Ansicht, nachgezeichnet am ausgeführten Möbel.",
       themes: [
         { title: "Furnier.", text: "Nach Bild gelegt, nicht nach Nummer. Das Muster läuft über die ganze Front." }, // OP
         { title: "Verbindung.", text: "Gehrung, Schattenfuge, Nut. Wo zwei Flächen sich treffen, zeigt sich die Arbeit." },
         { title: "Oberfläche.", text: "Geölt, lackiert oder gebürstet. Die Haptik ist Teil des Entwurfs." },
         { title: "Die Hand.", text: "Maschinen schneiden präzise. Das Anpassen vor Ort macht ein Mensch." },
       ],
-      cta: "Unser Handwerk kennenlernen",
+      workshop: "Gefertigt in der Werkstatt von Limani, einem Familienunternehmen mit eigener Fertigung.",
+      cta: "Die Werkstatt kennenlernen",
     },
-    audiences: {
-      eyebrow: "Zusammenarbeit",
-      headline: "Zwei Wege zu SARTO.",
+    expertise: {
+      headline: "Was wir fertigen.",
+      intro: "Ein einzelnes Element, ein ganzes Raumkonzept oder ein Paket für mehrere Wohnungen.",
+      cta: "Ansehen",
+    },
+    paths: {
+      headline: "Drei Wege zu SARTO.",
       cards: [
         {
-          key: "professionals",
-          label: "Für Architekten",
-          title: "Ihr Entwurf. Unser Handwerk.",
-          text: "Technische Entwicklung, Materialabstimmung und handwerkliche Realisierung. Ihr gestalterischer Anspruch bleibt der Massstab.",
-          cta: "Zusammenarbeit entdecken",
-          image: "corner",
+          key: "private",
+          label: "Privat",
+          title: "Sie bauen oder renovieren.",
+          text: "Erzählen Sie uns vom Raum und schicken Sie ein Foto oder einen Plan mit. Wir melden uns mit einer ersten Einschätzung.",
+          cta: "Privates Projekt besprechen",
         },
         {
-          key: "developers",
-          label: "Für Entwickler",
-          title: "Individuell im Anspruch. Durchdacht in der Serie.",
-          text: "Einzelobjekte, Wohnentwicklungen und ausgewählte Hospitality-Projekte: massgefertigt oder als wiederholbares Paket je Wohnungstyp.",
-          cta: "Angebot für Entwickler",
-          image: "mfh9-07",
+          key: "professional",
+          label: "Architekten",
+          title: "Sie planen für Bauherren.",
+          text: "Wir prüfen Ihren Entwurf technisch, bemustern am Original und legen Werkstattzeichnungen zur Freigabe vor. Ihr Entwurf bleibt der Massstab.",
+          cta: "Planprüfung anfragen",
+          more: "Zusammenarbeit mit Architekten",
+        },
+        {
+          key: "developer",
+          label: "Entwickler",
+          title: "Sie entwickeln mehrere Einheiten.",
+          text: "Küchen, Schränke und Einbauten massgefertigt oder als wiederholbares Paket je Wohnungstyp. Erfahrung bis 58 Wohnungen in einer Überbauung.",
+          cta: "Paket je Wohnungstyp anfragen",
+          more: "Angebot für Entwickler",
         },
       ],
     },
     showroom: {
-      eyebrow: "Showroom Spreitenbach",
-      headline: "Material sehen. Räume erleben.",
-      intro: [
-        "Wie fühlt sich eine Oberfläche an? Wie verändert Licht die Wirkung eines Materials? Und wie selbstverständlich kann sich ein Einbau in einen Raum einfügen? Unser geplanter Showroom macht diese Fragen erlebbar.",
-        "Küchen, Ankleiden, Badmöbel und ausgewählte Innenausbauten werden hier nicht isoliert gezeigt, sondern als Teil zusammenhängender Wohnwelten. Ein Ort, um Materialien zu entdecken, Möglichkeiten zu vergleichen und Ideen gemeinsam weiterzudenken.",
-      ],
-      zonesLabel: "Bereiche",
-      cta: "Showroom entdecken",
+      headline: "Showroom Spreitenbach",
+      text: "Küchen, Ankleiden und Materialien am Original vergleichen, statt am Bildschirm.",
       status: "In Planung. Industriestrasse 160/162, 8957 Spreitenbach. Eröffnung wird bekannt gegeben.",
+      cta: "Zum Showroom",
     },
     final: {
       headline: "Erzählen Sie uns von Ihrem Vorhaben.",
       copy: "Ein einzelner Einbau, ein zusammenhängendes Raumkonzept oder ein grösseres Leistungspaket: Wir melden uns mit einer ersten Einschätzung.",
       primary: "Privates Projekt besprechen",
-      secondary: "Als Architekt oder Entwickler anfragen",
+      secondary: "Als Architekt anfragen",
+      tertiary: "Als Entwickler anfragen",
     },
   },
   projects: {
     eyebrow: "Arbeiten",
-    headline: "Gebaut, nicht nur geplant.",
+    headline: "Jedes Bild ein ausgeführter Auftrag.",
     intro: "Was SARTO bereits gefertigt hat, geordnet nach Element statt nach Objekt: Küchen, Ankleiden, Bäder, Türen und Wände, Weinkeller, Büros. Vom Einzelstück in der Villa bis zur Serie über 58 Wohnungen, aus einer Fertigung.",
     note: "Alle Aufnahmen zeigen ausgeführte Arbeiten aus der Fertigung von Limani. Objektart statt Adresse: Unsere Bauherren bleiben privat.",
     experience: {
@@ -437,7 +433,7 @@ export const de: Dictionary = {
         "Hinter SARTO steht Limani, ein Familienunternehmen mit eigener Fertigung. Das Wissen über Holz, Furnier und Verbindung wird dort weitergegeben: von Hand zu Hand, von Generation zu Generation.",
         "SARTO ist die Marke, die Sie sehen. Limani ist die Werkstatt, die baut. Ergänzende Leistungen realisieren wir mit ausgewählten Partnern und sagen offen, was wir selbst leisten und was mit Partnern entsteht.",
       ],
-      note: "Geschichte, Standort und Kennzahlen von Limani werden ergänzt, sobald sie verifiziert sind.",
+      note: "",
     },
     values: [
       { title: "Ruhige Sicherheit", text: "Wir müssen nicht laut sein. Die Arbeit spricht." },

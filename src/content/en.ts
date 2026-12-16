@@ -8,10 +8,11 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   meta: {
     siteName: "SARTO",
+    homeTitle: "Bespoke interiors: kitchens, dressing rooms, built-ins · SARTO",
     titleTemplate: "%s · SARTO",
     description:
       "SARTO brings together interior architecture, considered materials and bespoke joinery. Kitchens, wardrobes, bathroom furniture and architectural interiors from our own workshop. Showroom in Spreitenbach near Zurich.",
-    ogDescription: "Where craft becomes space. From concept to crafted reality.",
+    ogDescription: "Built, not just drawn. Kitchens, dressing rooms and interiors made to measure.",
   },
   nav: {
     labels: {
@@ -57,89 +58,84 @@ export const en: Dictionary = {
   },
   home: {
     hero: {
-      kicker: "SARTO · The craft of finished spaces.",
-      headline: "Where craft becomes space.",
-      sub: "Bespoke kitchens, wardrobes and architectural interiors. Considered in design. Carefully made. Down to the detail.",
-      primary: "Explore our work",
+      headline: "Built, not just drawn.",
+      sub: "Kitchens, dressing rooms and interiors made to measure. Drawn for your architecture, made in our own workshop.",
+      primary: "See finished work",
       secondary: "Discuss your project",
     },
     work: {
-      eyebrow: "Selected work",
-      headline: "Spaces with character.",
-      intro: [
-        "No two spaces are alike. Architecture, materials and the people who live within them give each space its own identity.",
-        "We create fitted interiors that belong to their surroundings. Sometimes as a defining feature. Sometimes so naturally that they feel as though they have always been there.",
-      ],
+      headline: "What we have built.",
+      intro: "From a wine cellar in a villa to a room divider in 58 apartments. Every image shows finished work from Limani's workshop.",
       cta: "See all work",
-      note: "Executed work from the Limani workshop: villas, chalets, residential developments, old-town houses, offices.",
     },
-    expertise: {
-      eyebrow: "Expertise",
-      headline: "Made to measure. Down to the detail.",
-      intro: [
-        "Every space calls for its own response. Sometimes a distinctive statement. Sometimes the restraint to make everything feel effortless.",
-        "SARTO creates bespoke interiors shaped by architecture, purpose and material. Depending on the commission: a single element, a coherent interior concept or a package for several units.",
+    joint: {
+      headline: "From line to joint.",
+      intro: "A wardrobe wall starts as an elevation on paper. Every line in it later becomes a joint, an edge or a plinth in the room.",
+      steps: [
+        { title: "The line", text: "Elevation and joint pattern are drawn and released before production." },
+        { title: "The measure", text: "Site survey. The doors divide the wall into equal widths, full height up to the ceiling." },
+        { title: "The joint", text: "In the finished room every line becomes a detail you can see and touch." },
       ],
-      cta: "Explore",
-    },
-    craft: {
-      eyebrow: "Craft",
-      headline: "The art is in the detail.",
-      intro: [
-        "The grain of a veneer. The meeting of two materials. An edge finished just right. These are the details that give an interior its character.",
-        "Behind SARTO stands the manufacturing expertise of Limani, a family business shaped by generations of knowledge and experience. Traditional skill and modern production come together in work intended to stand the test of time.",
-      ],
+      caption: "Family house: dark oak wardrobe wall, flush. Lines: elevation traced from the finished piece.",
       themes: [
         { title: "Veneer.", text: "Laid by picture, not by number. The figure runs across the whole front." }, // OP
         { title: "Joint.", text: "Mitre, shadow gap, groove. Where two surfaces meet, the work shows." },
         { title: "Surface.", text: "Oiled, lacquered or brushed. Touch is part of the design." },
         { title: "The hand.", text: "Machines cut precisely. The final fit on site is made by a person." },
       ],
-      cta: "Discover our craft",
+      workshop: "Made in the workshop of Limani, a family business with its own production.",
+      cta: "Meet the workshop",
     },
-    audiences: {
-      eyebrow: "Working together",
-      headline: "Two ways into SARTO.",
+    expertise: {
+      headline: "What we make.",
+      intro: "A single piece, a complete room concept or a package for several apartments.",
+      cta: "View",
+    },
+    paths: {
+      headline: "Three ways to SARTO.",
       cards: [
         {
-          key: "professionals",
-          label: "For architects",
-          title: "Your vision. Our craftsmanship.",
-          text: "Technical development, material coordination and craftsmanship that stays true to the design. Your standard remains the measure.",
-          cta: "Work with us",
-          image: "corner",
+          key: "private",
+          label: "Private",
+          title: "You are building or renovating.",
+          text: "Tell us about the room and send a photo or a plan. We reply with a first assessment.",
+          cta: "Discuss a private project",
         },
         {
-          key: "developers",
-          label: "For developers",
-          title: "Distinctive by design. Considered at scale.",
-          text: "Individual residences, residential developments and selected hospitality projects: bespoke, or as a repeatable package per unit type.",
-          cta: "Our offer for developers",
-          image: "mfh9-07",
+          key: "professional",
+          label: "Architects",
+          title: "You design for clients.",
+          text: "We review your design technically, sample on the original material and submit shop drawings for approval. Your design remains the benchmark.",
+          cta: "Request a plan review",
+          more: "Working with architects",
+        },
+        {
+          key: "developer",
+          label: "Developers",
+          title: "You develop several units.",
+          text: "Kitchens, wardrobes and built-ins made to measure or as a repeatable package per unit type. Experience up to 58 apartments in one development.",
+          cta: "Request a package per unit type",
+          more: "Offer for developers",
         },
       ],
     },
     showroom: {
-      eyebrow: "Showroom Spreitenbach",
-      headline: "Experience materials. Explore spaces.",
-      intro: [
-        "The character of a material is best understood up close. Our planned showroom will bring kitchens, wardrobes, bathrooms and bespoke interiors together in carefully composed settings.",
-        "A place to explore materials, compare possibilities and develop ideas.",
-      ],
-      zonesLabel: "Areas",
-      cta: "Discover the showroom",
+      headline: "Showroom Spreitenbach",
+      text: "Compare kitchens, dressing rooms and materials on the original, not on a screen.",
       status: "In planning. Industriestrasse 160/162, 8957 Spreitenbach. Opening to be announced.",
+      cta: "To the showroom",
     },
     final: {
       headline: "Tell us about your project.",
       copy: "A single bespoke piece, a coherent interior concept or a larger package for several units: we reply with a first assessment.",
       primary: "Discuss your project",
-      secondary: "Architect and developer enquiries",
+      secondary: "Enquire as an architect",
+      tertiary: "Enquire as a developer",
     },
   },
   projects: {
     eyebrow: "Work",
-    headline: "Built, not just planned.",
+    headline: "Every image a finished commission.",
     intro: "What SARTO has already made, ordered by element rather than by building: kitchens, dressing rooms, bathrooms, doors and walls, wine cellars, offices. From a single piece in a villa to a series across 58 apartments, from one workshop.",
     note: "All photographs show executed work from the Limani workshop. Building type instead of address: our clients stay private.",
     experience: {
@@ -435,7 +431,7 @@ export const en: Dictionary = {
         "Behind SARTO stands Limani, a family business with its own production. Knowledge of timber, veneer and joint is passed on there: from hand to hand, from one generation to the next.",
         "SARTO is the brand you see. Limani is the workshop that builds. Complementary services are realised with selected partners, and we say openly what we do ourselves and what is made with partners.",
       ],
-      note: "Limani's history, location and key figures will be added once verified.",
+      note: "",
     },
     values: [
       { title: "Quiet confidence", text: "We do not need to be loud. The work speaks." },

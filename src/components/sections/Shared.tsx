@@ -12,10 +12,13 @@ export function ExpertiseGrid({
   locale,
   ctaLabel,
   exclude,
+  images,
 }: {
   locale: Locale;
   ctaLabel: string;
   exclude?: ExpertiseKey;
+  /** Photograph per product world, replacing the concept visual (homepage). */
+  images?: Partial<Record<ExpertiseKey, string>>;
 }) {
   const entries = getDictionary(locale).expertise.entries.filter((e) => e.key !== exclude);
   return (
@@ -24,7 +27,7 @@ export function ExpertiseGrid({
         <Reveal as="li" key={e.key} delay={i * 80}>
           <Link href={expertiseHref(locale, e.key)} className="group block">
             <div className="overflow-hidden">
-              <EditorialImage id={e.image} locale={locale} ratio="4 / 5" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.03]" />
+              <EditorialImage id={images?.[e.key] ?? e.image} locale={locale} ratio="4 / 5" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.03]" />
             </div>
             <h3 className="display mt-6 text-h3">{e.title}</h3>
             <p className="mt-2 max-w-xs text-[0.9375rem] text-charcoal/75">{e.short}</p>
@@ -155,31 +158,32 @@ export function WorkStrip({ locale }: { locale: Locale }) {
   );
 }
 
-/* ---------------- Audience split: architects / developers ---------------- */
-export function AudienceSplit({ locale }: { locale: Locale }) {
-  const a = getDictionary(locale).home.audiences;
+/* ---------------- Paths: private / architects / developers ---------------- */
+const pathSection = { private: null, professional: "professionals", developer: "developers" } as const;
+
+export function PathsGrid({ locale }: { locale: Locale }) {
+  const p = getDictionary(locale).home.paths;
   return (
-    <div className="grid gap-12 md:grid-cols-2 md:gap-8">
-      {a.cards.map((c, i) => (
-        <Reveal key={c.key} delay={i * 100}>
-          <Link href={href(locale, c.key)} className="group block">
-            <div className="overflow-hidden">
-              <EditorialImage
-                id={c.image}
-                locale={locale}
-                ratio="16 / 10"
-                sizes="(min-width:768px) 50vw, 100vw"
-                className="transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.03]"
-              />
+    <ul className="grid gap-y-14 md:grid-cols-3 md:gap-x-10">
+      {p.cards.map((c) => {
+        const more = pathSection[c.key];
+        return (
+          <li key={c.key} className="flex flex-col border-t border-charcoal/20 pt-7">
+            <p className="text-[0.8125rem] text-walnut">{c.label}</p>
+            <h3 className="display mt-3 text-h3">{c.title}</h3>
+            <p className="mt-4 max-w-sm flex-1 text-[0.9375rem] text-charcoal/75">{c.text}</p>
+            <div className="mt-8 flex flex-col items-start gap-4 md:min-h-[4.75rem]">
+              <Action href={`${href(locale, "contact")}?path=${c.key}`}>{c.cta}</Action>
+              {more && c.more && (
+                <Link href={href(locale, more)} className="link-line text-[0.875rem] text-charcoal/70">
+                  {c.more}
+                </Link>
+              )}
             </div>
-            <Eyebrow className="mt-8">{c.label}</Eyebrow>
-            <h3 className="display mt-3 text-h2">{c.title}</h3>
-            <p className="mt-4 max-w-md text-[0.9375rem] text-charcoal/75">{c.text}</p>
-            <span className="link-line mt-5 inline-block text-[0.875rem] font-medium">{c.cta}</span>
-          </Link>
-        </Reveal>
-      ))}
-    </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -190,12 +194,16 @@ export function FinalCta({
   copy,
   primary,
   secondary,
+  tertiary,
 }: {
   locale: Locale;
   headline: string;
   copy: string;
   primary: string;
+  /** Architects: opens the professional path. */
   secondary?: string;
+  /** Developers: opens the developer path. */
+  tertiary?: string;
 }) {
   return (
     <Section tone="cocoa">
@@ -213,6 +221,11 @@ export function FinalCta({
               {secondary && (
                 <Action href={`${href(locale, "contact")}?path=professional`} tone="light">
                   {secondary}
+                </Action>
+              )}
+              {tertiary && (
+                <Action href={`${href(locale, "contact")}?path=developer`} tone="light">
+                  {tertiary}
                 </Action>
               )}
             </div>

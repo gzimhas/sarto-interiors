@@ -74,7 +74,7 @@ export function ExpertiseIndexPage({ locale }: { locale: Locale }) {
         </Container>
       </Section>
 
-      <FinalCta locale={locale} headline={t.home.final.headline} copy={t.home.final.copy} primary={t.home.final.primary} secondary={t.home.final.secondary} />
+      <FinalCta locale={locale} headline={t.home.final.headline} copy={t.home.final.copy} primary={t.home.final.primary} secondary={t.home.final.secondary} tertiary={t.home.final.tertiary} />
     </>
   );
 }

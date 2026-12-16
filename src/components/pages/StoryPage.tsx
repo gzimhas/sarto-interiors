@@ -47,7 +47,7 @@ export function StoryPage({ locale }: { locale: Locale }) {
                   </p>
                 ))}
               </div>
-              <p className="mt-8 border-t border-ivory/15 pt-5 text-[0.8125rem] text-ivory/50">{s.limani.note}</p>
+              {s.limani.note && <p className="mt-8 border-t border-ivory/15 pt-5 text-[0.8125rem] text-ivory/50">{s.limani.note}</p>}
             </Reveal>
           </div>
         </Container>

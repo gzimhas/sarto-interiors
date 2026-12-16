@@ -39,10 +39,29 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
+  const a = site.contact.address;
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: site.name,
+    url: `${site.url}/${locale}`,
+    email: site.contact.email,
+    description: t.meta.description,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: a.street,
+      postalCode: a.zip,
+      addressLocality: a.city,
+      addressRegion: a.canton,
+      addressCountry: "CH",
+    },
+    parentOrganization: { "@type": "Organization", name: site.legalEntity },
+  };
 
   return (
     <html lang={htmlLang[locale]}>
       <body className="min-h-dvh">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         <a
           href="#main"
           className="eyebrow fixed left-4 top-4 z-[60] -translate-y-24 bg-ivory px-4 py-3 text-charcoal transition-transform focus:translate-y-0"
