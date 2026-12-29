@@ -277,6 +277,17 @@ export const de: Dictionary = {
       ],
       caption: "Visualisierungen des geplanten Showrooms in Spreitenbach.",
     },
+    qualities: {
+      headline: "Welche Front passt zu Ihrem Projekt?",
+      text: "Dekor, lackiertes MDF, Furnier oder Massivholz: Wir fertigen alle vier. In der Beratung legen wir die Muster nebeneinander, damit Sie den Unterschied sehen und fühlen.",
+      suitsLabel: "Passt gut",
+      items: [
+        { title: "Dekor", text: "Robust und pflegeleicht. Viele Farben und Holztöne, auch mit fühlbarer Maserung.", suits: "Für Mietwohnungen und Küchen, die viel aushalten müssen." },
+        { title: "MDF, lackiert", text: "Ruhige, glatte Flächen in Ihrer Farbe. Griffe fräsen wir auf Wunsch direkt in die Front.", suits: "Für Schränke und Küchen in einer klaren Farbe." },
+        { title: "Furnier", text: "Eine dünne Schicht aus echtem Holz, zum Beispiel Eiche oder Nussbaum. Die Maserung läuft auf Wunsch über die ganze Front.", suits: "Für Eigentumswohnungen und Häuser, in denen man echtes Holz sehen soll." },
+        { title: "Massivholz", text: "Durch und durch aus Holz. Jedes Stück hat seine eigene Zeichnung und lässt sich später auffrischen.", suits: "Für Einzelstücke, Kanten und Griffe." },
+      ],
+    },
     entries: [
       {
         key: "kitchens",

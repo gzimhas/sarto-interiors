@@ -23,7 +23,7 @@ const ZOOM = 2.3;
  * cabinet walls and looks at the materials up close. On narrow screens the
  * picture can be swiped sideways.
  */
-export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { locale: Locale; pictures: Record<string, TourPicture>; zones: ShowroomZone[]; swaps: Record<"office" | "consultation", Swap>; contact: string }) {
+export function ShowroomTour({ locale, pictures, zones, swaps, contact, fronts }: { locale: Locale; pictures: Record<string, TourPicture>; zones: ShowroomZone[]; swaps: Record<"office" | "consultation", Swap>; contact: string; fronts: string }) {
   const t = tourText[locale];
   const [at, setAt] = useState(TOUR_START);
   const [open, setOpen] = useState(false);
@@ -383,7 +383,13 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 text-[0.8125rem] leading-relaxed text-ivory/70">{t.materials.status}</p>
+              <p className="mt-6 text-[1rem] leading-relaxed">
+                {t.materials.range}{" "}
+                <Link href={fronts} className="underline underline-offset-4">
+                  {t.materials.compare}
+                </Link>
+              </p>
+              <p className="mt-4 text-[0.8125rem] leading-relaxed text-ivory/70">{t.materials.status}</p>
             </div>
           )}
 

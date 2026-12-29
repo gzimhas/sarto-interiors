@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n";
 export type Material = { part: string; name: string; note: string; x: number; y: number };
 type Entry = [x: number, y: number, partDe: string, partEn: string, name: string | [string, string], noteDe: string, noteEn: string];
 
-const herringbone = (x: number, y: number): Entry => [x, y, "Boden", "Floor", ["Dunkle Eiche, Fischgrat", "Dark oak, herringbone"], "Parkett, gebürstet, Stäbe von 19 × 98 cm", "Parquet, brushed, blocks of 19 × 98 cm"];
+const herringbone = (x: number, y: number): Entry => [x, y, "Boden", "Floor", ["Dunkle Eiche, Fischgrat", "Dark oak, herringbone"], "Parkett, gebürstet, Stäbe von 19 × 98 cm", "Parquet, brushed, blocks of 19 × 98 cm"];
 const chevron = (x: number, y: number): Entry => [x, y, "Boden", "Floor", ["Parkett, Chevron", "Parquet, chevron"], "Die Stäbe treffen sich in einer Spitze", "The blocks meet in a point"];
 const planksWide = (x: number, y: number): Entry => [x, y, "Boden", "Floor", ["Kalkeiche", "Limed oak"], "Dielen, 22 cm breit, astfrei", "Planks, 22 cm wide, free of knots"];
 const planks = (x: number, y: number): Entry => [x, y, "Boden", "Floor", ["Parkett, Dielen", "Parquet, planks"], "19 cm breit", "19 cm wide"];

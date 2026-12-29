@@ -113,6 +113,29 @@ export function ExpertiseDetailPage({ locale, entryKey }: { locale: Locale; entr
       )}
 
       {entryKey === "kitchens" && (
+        <Section id="fronten" tone="cocoa">
+          <Container>
+            <div className="grid gap-6 md:grid-cols-12 md:items-end">
+              <h2 className="text-h2 md:col-span-6">{e.qualities.headline}</h2>
+              <p className="max-w-lg text-[1rem] text-ivory/80 md:col-span-6">{e.qualities.text}</p>
+            </div>
+            <ul className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {e.qualities.items.map((q) => (
+                <li key={q.title} className="flex flex-col border-t border-ivory/30 pt-5">
+                  <h3 className="display text-h3">{q.title}</h3>
+                  <p className="mb-5 mt-3 text-[1rem] leading-relaxed text-ivory/80">{q.text}</p>
+                  <p className="mt-auto text-[0.9375rem] leading-relaxed">
+                    <span className="block text-[0.8125rem] text-ivory/70">{e.qualities.suitsLabel}</span>
+                    {q.suits}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      )}
+
+      {entryKey === "kitchens" && (
         <Section>
           <Container>
             <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">

@@ -278,6 +278,17 @@ export const en: Dictionary = {
       ],
       caption: "Visualisations of the planned showroom in Spreitenbach.",
     },
+    qualities: {
+      headline: "Which front suits your project?",
+      text: "Decor, lacquered MDF, veneer or solid timber: we make all four. When we advise you, we put the samples side by side so that you can see and feel the difference.",
+      suitsLabel: "Works well",
+      items: [
+        { title: "Decor", text: "Robust and easy to clean. Many colours and wood tones, also with a grain you can feel.", suits: "For rental apartments and kitchens that have to take a lot." },
+        { title: "MDF, lacquered", text: "Calm, smooth surfaces in your colour. On request we mill the handles straight into the front.", suits: "For wardrobes and kitchens in one clear colour." },
+        { title: "Veneer", text: "A thin layer of real wood, for example oak or walnut. On request the grain runs across the whole front.", suits: "For owner-occupied apartments and houses where real wood should be seen." },
+        { title: "Solid timber", text: "Wood all the way through. Every piece has its own figure and can be refreshed later.", suits: "For single pieces, edges and handles." },
+      ],
+    },
     entries: [
       {
         key: "kitchens",

@@ -66,7 +66,7 @@ export type TourText = {
   views: Record<string, string>;
   doors: { open: string; close: string };
   screen: { full: string; exit: string };
-  materials: { show: string; hide: string; points: string; title: string; hint: string; next: string; previous: string; close: string; status: string };
+  materials: { show: string; hide: string; points: string; title: string; hint: string; next: string; previous: string; close: string; status: string; range: string; compare: string };
   whole: { open: string; close: string };
   goTo: string;
   keep: string;
@@ -91,7 +91,7 @@ export const tourText: Record<Locale, TourText> = {
     views: { entrance: "Eingang", coats: "Garderobe", island: "An der Insel", passage: "Durchgang", vanity: "Am Waschtisch", cabinets: "Schrankwand", wc: "WC" },
     doors: { open: "Türen öffnen", close: "Türen schliessen" },
     screen: { full: "Vollbild", exit: "Vollbild verlassen" },
-    materials: { show: "Materialien zeigen", hide: "Materialien ausblenden", points: "Auf eine Zahl tippen, um das Material aus der Nähe zu sehen.", title: "Materialien in diesem Raum", hint: "Auf ein Material tippen, um es im Bild aus der Nähe zu sehen.", next: "Nächstes", previous: "Vorheriges", close: "Schliessen", status: "Materialauswahl nach dem Planungsstand vom 23.12.2026, Änderungen vorbehalten. Für Ihr Projekt stellen wir die Materialien mit Ihnen neu zusammen." },
+    materials: { show: "Materialien zeigen", hide: "Materialien ausblenden", points: "Auf eine Zahl tippen, um das Material aus der Nähe zu sehen.", title: "Materialien in diesem Raum", hint: "Auf ein Material tippen, um es im Bild aus der Nähe zu sehen.", next: "Nächstes", previous: "Vorheriges", close: "Schliessen", status: "Materialauswahl nach dem Planungsstand vom 23.12.2026, Änderungen vorbehalten. Für Ihr Projekt stellen wir die Materialien mit Ihnen neu zusammen.", range: "Fronten fertigen wir je nach Projekt in Dekor, lackiertem MDF, Furnier oder Massivholz.", compare: "Fronten vergleichen" },
     whole: { open: "Ganzes Bild", close: "Schliessen" },
     goTo: "Weiter zu",
     keep: "Merken",
@@ -114,7 +114,7 @@ export const tourText: Record<Locale, TourText> = {
     views: { entrance: "Entrance", coats: "Coats", island: "At the island", passage: "Passage", vanity: "At the vanity", cabinets: "Cabinet wall", wc: "WC" },
     doors: { open: "Open the doors", close: "Close the doors" },
     screen: { full: "Full screen", exit: "Leave full screen" },
-    materials: { show: "Show materials", hide: "Hide materials", points: "Tap a number to see the material up close.", title: "Materials in this room", hint: "Tap a material to see it up close in the picture.", next: "Next", previous: "Previous", close: "Close", status: "Materials as planned on 23.12.2026, subject to change. For your project we put the materials together with you." },
+    materials: { show: "Show materials", hide: "Hide materials", points: "Tap a number to see the material up close.", title: "Materials in this room", hint: "Tap a material to see it up close in the picture.", next: "Next", previous: "Previous", close: "Close", status: "Materials as planned on 23.12.2026, subject to change. For your project we put the materials together with you.", range: "Depending on the project we make fronts in decor, lacquered MDF, veneer or solid timber.", compare: "Compare fronts" },
     whole: { open: "Whole picture", close: "Close" },
     goTo: "On to",
     keep: "Keep",

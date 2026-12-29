@@ -6,7 +6,7 @@ import { Action, Container, Eyebrow, Section } from "../ui";
 import { getDictionary, images, site } from "@/content";
 import { tourFull, tourStops, tourText } from "@/content/tour";
 import type { Locale } from "@/lib/i18n";
-import { href } from "@/lib/routes";
+import { expertiseHref, href } from "@/lib/routes";
 
 export function ShowroomPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
@@ -33,7 +33,7 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
             <p className="max-w-lg text-[1rem] text-ivory/80 md:col-span-6">{tour.text}</p>
           </div>
         </Container>
-        <ShowroomTour locale={locale} pictures={pictures} zones={s.zones} swaps={t.swaps} contact={href(locale, "contact")} />
+        <ShowroomTour locale={locale} pictures={pictures} zones={s.zones} swaps={t.swaps} contact={href(locale, "contact")} fronts={`${expertiseHref(locale, "kitchens")}#fronten`} />
         <Container className="mt-12">
           <p className="max-w-2xl text-[0.8125rem] text-ivory/70">
             {s.status} {s.terrace}

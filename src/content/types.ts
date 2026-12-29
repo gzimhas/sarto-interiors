@@ -236,6 +236,7 @@ export type Dictionary = {
     headline: string;
     intro: string;
     series: { headline: string; text: string; cards: PictureCard[]; caption: string };
+    qualities: { headline: string; text: string; suitsLabel: string; items: { title: string; text: string; suits: string }[] };
     entries: ExpertiseEntry[];
     detailCta: string;
     otherLabel: string;
