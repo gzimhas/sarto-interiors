@@ -11,7 +11,7 @@ export const en: Dictionary = {
     homeTitle: "Joinery and interiors: kitchens and furniture made to measure · SARTO",
     titleTemplate: "%s · SARTO",
     description:
-      "SARTO designs, makes and installs kitchens, wardrobes and bathroom furniture to measure. From a single piece to a series, with the complete interior on request.",
+      "SARTO advises, designs, makes and installs: kitchens with appliances, wardrobes and bathroom furniture to measure. Interior design and complete fittings on request.",
     ogDescription: "Furniture made to measure. From a single piece to a series.",
   },
   nav: {
@@ -61,20 +61,20 @@ export const en: Dictionary = {
       eyebrow: "Joinery and interiors",
       headline: "Furniture made to measure.",
       headline2: "From a single piece to a series.",
-      sub: "We design, make and install kitchens, wardrobes and bathroom furniture. On request we also take on the interior design and supply the complete interior, from parquet and wall tiles to the taps.",
+      sub: "We design, make and install kitchens, wardrobes and bathroom furniture. We also advise you on interior design and, on request, supply appliances, taps, tiles and parquet.",
       primary: "Discuss your project",
       secondary: "See our work",
       cards: [
         {
           label: "Family house, one-off",
-          title: "A kitchen for this house.",
-          text: "For your home we make the kitchen to measure. You choose the fronts, the worktop and how the drawers are fitted out.",
+          title: "Your kitchen, from the plan to the oven.",
+          text: "We advise you on the layout and choose fronts, worktop and appliances with you. Then we make the kitchen, deliver it with the appliances and stay with you until handover.",
           image: "efh-kitchen",
         },
         {
           label: "Residential development, series",
           title: "A kitchen for every floor plan.",
-          text: "For your development we define the fit-out per apartment type. We adapt each kitchen to its floor plan and install it on site.",
+          text: "For every apartment type we agree the fit-out standard and the appliances with you. We adapt the kitchens to the floor plans, deliver them and install them by construction phase.",
           image: "ueberbauung58-kitchen-view",
         },
       ],
@@ -151,7 +151,7 @@ export const en: Dictionary = {
           key: "private",
           label: "Private",
           title: "What should fit into the room?",
-          text: "Show us the room in a photo or a plan. Together we work out which piece you need and whether we should also put together the floor, tiles and fittings for you.",
+          text: "Show us the room in a photo or a plan. We advise you on which piece will fit. On request we also put together appliances, floors, tiles and taps.",
           cta: "Discuss your project",
         },
         {
@@ -166,7 +166,7 @@ export const en: Dictionary = {
           key: "developer",
           label: "Developers",
           title: "What belongs in every apartment?",
-          text: "With floor plans, quantities and the fit-out standard you want, we cost the interior per apartment type. On request we show variants separately and plan installation by construction phase.",
+          text: "Send us floor plans and quantities. We cost kitchens with appliances, wardrobes and bathroom furniture per apartment type. On request we show variants separately. Installation is planned by construction phase.",
           cta: "Have an apartment type costed",
           more: "Offer for developers",
         },
@@ -180,7 +180,7 @@ export const en: Dictionary = {
     },
     final: {
       headline: "Tell us about your project.",
-      copy: "A single bespoke piece, a coherent interior concept or a larger package for several units: we reply with a first assessment.",
+      copy: "Whether it is a single piece, a whole apartment or a development: we reply with a first assessment.",
       primary: "Discuss your project",
       secondary: "Enquire as an architect",
       tertiary: "Enquire as a developer",
@@ -243,13 +243,13 @@ export const en: Dictionary = {
         },
         {
           label: "Interior design",
-          title: "The floor plan as a starting point",
-          text: "We plan with you where you cook, work and need storage. If your architect's design is already in place, we turn it into workshop drawings and show you material samples.",
+          title: "Advice from the first floor plan",
+          text: "Where do you cook, where do you work, what needs storage? We advise you on layout, materials and fittings and accompany your project until handover. If your architect's design is already in place, we turn it into workshop drawings.",
         },
         {
           label: "Fittings",
-          title: "From the kitchen front to the parquet",
-          text: "On request we supply the complete interior. That includes kitchens with appliances, worktops and taps, the fittings for bathroom and shower, and wall tiles, floor tiles and parquet.",
+          title: "From the appliances to the parquet",
+          text: "On request we also supply what does not come from the workshop: appliances, worktops and taps for the kitchen, the fittings for bathroom and shower, wall tiles, floor tiles and parquet.",
         },
         {
           label: "Execution",
@@ -261,7 +261,7 @@ export const en: Dictionary = {
     },
     series: {
       headline: "Made to measure. In series, too.",
-      text: "From a proven standard for rental apartments to an exclusive interior with selected veneer and natural stone. You choose the specification. We make every kitchen to the floor plan of its apartment.",
+      text: "From a proven standard for rental apartments to an exclusive interior with selected veneer and natural stone. You choose the specification and the appliances. We make every kitchen to the floor plan of its apartment.",
       cards: [
         {
           image: "sr-kueche-hell",
@@ -282,8 +282,8 @@ export const en: Dictionary = {
       {
         key: "kitchens",
         title: "Kitchens",
-        short: "Where design, function and everyday life come together.",
-        lede: "The kitchen is the most used room in the house. It has to work every day and look right for years.",
+        short: "How do you cook, and who helps? We plan the kitchen around that and, on request, supply it with all appliances.",
+        lede: "A kitchen has to work every day and still please you years later. We plan it with you, make it to measure and supply the right appliances on request.",
         materials: {
           title: "What we work with",
           text: "Oak and walnut, on equal terms, plus smoked oak: as veneer or solid timber, the choice follows light and room. Natural stone, ceramic and stainless steel for worktops. Lacquer with open or closed pore. Brass, bronze or blackened steel for handle profiles and edges.",
@@ -294,19 +294,19 @@ export const en: Dictionary = {
         },
         options: {
           title: "Your options",
-          items: ["Handleless with profile or push-to-open", "Fronts veneered in one continuous figure", "Lighting in the shadow gap", "Appliances integrated or deliberately visible"],
+          items: ["Handleless with profile or push-to-open", "Fronts veneered in one continuous figure", "Lighting in the shadow gap", "Appliances integrated or visible, supplied by us on request"],
         },
         execution: {
           title: "Execution",
-          text: "Site survey, workshop drawings with appliance schedule, coordination with plumbing and electrical. Manufacturing at Limani, inspection before dispatch, installation of the kitchen included. The quotation states who connects water and power.", // OP
+          text: "We measure on site, draw the kitchen with all its appliances and coordinate the connections with plumber and electrician. It is made at Limani and checked before dispatch. Installation is included. The quotation states who connects water and power.", // OP
         },
         image: "kitchen-light",
       },
       {
         key: "wardrobes",
         title: "Wardrobes & Dressing Rooms",
-        short: "Thoughtful storage, seamlessly integrated.",
-        lede: "A dressing room is a room, not a cupboard. It orders, displays and conceals, and it needs its own light.",
+        short: "We divide the wardrobe by what goes into it: coats, shirts, shoes, suitcases.",
+        lede: "What hangs, what lies flat, what should be seen? That decides rails, shelves, doors and light.",
         materials: {
           title: "What we work with",
           text: "Veneered fronts in walnut, oak or stained ash. Interiors in leather, felt, glass and metal. Fabric-lined back panels, mirrored surfaces, stone shelves.",
@@ -317,19 +317,19 @@ export const en: Dictionary = {
         },
         options: {
           title: "Your options",
-          items: ["Open shelving with lit edges", "Closed fronts with shadow gap", "Drawers divided to your wardrobe inventory", "Lifts, trouser pull-outs, jewellery inserts"],
+          items: ["Open shelving with lit edges", "Closed fronts with shadow gap", "Drawers divided to suit your wardrobe", "Lifts, trouser pull-outs, jewellery inserts"],
         },
         execution: {
           title: "Execution",
-          text: "Planning from the floor plan, internal layout from your wardrobe inventory, lighting with the electrician. Manufacturing at Limani, installation included. The quotation states who carries out the electrical connections.",
+          text: "We plan from the floor plan, divide the interior to suit your wardrobe and coordinate the light with the electrician. It is made at Limani, and installation is included. The quotation states who carries out the electrical connections.",
         },
         image: "wardrobe",
       },
       {
         key: "bathrooms",
         title: "Bathrooms",
-        short: "Refined forms, carefully considered materials and quiet functionality.",
-        lede: "In the bathroom, water, stone and timber meet. That calls for carriers that last and joints that stay tight.",
+        short: "Vanity, mirror cabinet and storage to measure. On request we plan the whole bathroom with you.",
+        lede: "Bathroom furniture stands in steam every day. That is why we choose carrier boards that tolerate moisture and pay attention to tight joints.",
         materials: {
           title: "What we work with",
           text: "Moisture-resistant carrier boards with veneer or lacquer. Natural stone, ceramic and solid surface for tops and basins. Hardware and handles in matched metals.",
@@ -344,15 +344,15 @@ export const en: Dictionary = {
         },
         execution: {
           title: "Execution",
-          text: "Coordination with plumbing design and tiler, workshop drawing with connections. Manufacturing at Limani, installation of the furniture included. Tiling and water connections are set out separately in the quotation.",
+          text: "We coordinate the furniture with plumbing design and tiler and draw in the connections. It is made at Limani, and installation of the furniture is included. Tiling and water connections are set out separately in the quotation.",
         },
         image: "bath",
       },
       {
         key: "interiors",
         title: "Architectural Interiors",
-        short: "Doors, wall panelling and bespoke joinery that become part of the architecture.",
-        lede: "Where furniture ends and architecture begins: wall systems, fitted pieces and doors in one line.",
+        short: "Wall panelling, doors, libraries and fitted pieces, made for the room they stand in.",
+        lede: "When door, wall panelling and shelving sit in one line, the room feels calm. That is why we plan all three together.",
         materials: {
           title: "What we work with",
           text: "Oak or walnut, veneered or solid, plus lacquered surfaces, stone, metal and textile. Acoustic surfaces where the room asks for them.",
@@ -367,7 +367,7 @@ export const en: Dictionary = {
         },
         execution: {
           title: "Execution",
-          text: "Planning with architect and site management, workshop drawings, sampling. Manufacturing at Limani, installation included.",
+          text: "We plan with architect and site management, produce the workshop drawings and present samples. It is made at Limani, and installation is included.",
         },
         image: "corridor",
       },
@@ -376,10 +376,10 @@ export const en: Dictionary = {
   professionals: {
     eyebrow: "For architects",
     headline: "Your vision. Our craftsmanship.",
-    lede: "A considered design deserves equally considered execution.",
+    lede: "You design. We resolve the technical details, make and install.",
     intro: [
-      "SARTO works alongside architects and interior designers to bring demanding interiors to life, from technical coordination and material sampling to manufacturing and installation.",
-      "Where an architect is in charge, we take on the parts you ask for and respect the design responsibility. Your standard remains the measure. Our craft makes it visible.",
+      "We turn your design into workshop drawings, present samples and coordinate the connections. Then we make and install. You decide which parts you hand over to us.",
+      "The design stays with you. If a detail cannot be built as drawn, we tell you before production and suggest a solution.",
     ],
     pillars: [
       { title: "One contact", text: "From drawing review to handover. Decisions are recorded in writing." },
@@ -387,7 +387,7 @@ export const en: Dictionary = {
       { title: "Sampling", text: "Real samples of veneer, stone, lacquer and metal. Sample boards for the client on request." },
       { title: "Dates", text: "Agreed dates for manufacturing and delivery, aligned with the construction programme." }, // OP
       { title: "Quality control", text: "Inspection before dispatch, documented." }, // OP
-      { title: "Installation", text: "Installing our furniture is part of the commission, coordinated with site management and adjacent trades." },
+      { title: "Installation", text: "Installing our furniture is part of the commission. We coordinate it with site management and the other trades." },
     ],
     example: {
       eyebrow: "Workshop drawings",
@@ -414,10 +414,10 @@ export const en: Dictionary = {
   developers: {
     eyebrow: "For developers",
     headline: "Made to measure. In series, too.",
-    lede: "From a proven standard for rental apartments to an exclusive interior with selected veneer and natural stone. You choose the specification. We make every kitchen to the floor plan of its apartment.",
+    lede: "From a proven standard for rental apartments to an exclusive interior with selected veneer and natural stone. You choose the specification and the appliances. We make every kitchen to the floor plan of its apartment.",
     intro: [
-      "Depending on the commission we deliver single bespoke elements, coherent interior concepts or larger packages across several units. Individual design where it creates value. Repeatable solutions where they give certainty.",
-      "One contact for the interior fit-out. One shared standard for the result. Which services SARTO provides itself and which are delivered through partners is agreed transparently for each project.",
+      "We fit out apartments with kitchens, appliances, wardrobes and bathroom furniture. On request, parquet, tiles and taps are added. You order individual parts or the whole package per apartment type.",
+      "You have one contact for the interior fit-out, from choosing materials to handover. The quotation states what we carry out ourselves and what a partner takes on.",
     ],
     variants: {
       eyebrow: "Fit-out standard",
@@ -466,45 +466,45 @@ export const en: Dictionary = {
         key: "residences",
         title: "Private Residences",
         text: "Villas, penthouses and high-quality individual properties.",
-        points: ["Individual design from concept stage", "Material quality sampled on the real thing", "Execution details that carry the design"],
+        points: ["Interior design and support on request", "Materials chosen from real samples", "Made one-off, down to the door and the shelf"],
         image: "villa-kitchen",
       },
       {
         key: "developments",
         title: "Residential Developments",
         text: "Apartment buildings, residential developments, multiple units.",
-        points: ["Standardisation where it makes sense", "Individualisation where it creates value", "Kitchen, wardrobe and bathroom packages per unit type"],
+        points: ["One fixed fit-out standard per apartment type", "Variants for buyers, priced separately", "Kitchens with appliances, wardrobes and bathroom furniture as a package"],
         image: "ueberbauung-04",
       },
       {
         key: "hospitality",
         title: "Hospitality & Commercial",
         text: "Hotels, serviced apartments, selected commercial spaces.",
-        points: ["Consistent material and execution standards", "Repeatable units across many rooms", "Coordination with operator and site management"],
+        points: ["The same materials and details in every room", "Furniture in series, adapted to the room layout", "Coordination with operator and site management"],
         image: "hotel-truss",
       },
     ],
     themesLabel: "What a project needs",
     themesHeadline: "Six things we solve for developers.",
     themes: [
-      { title: "Material quality", text: "Coordinated material palettes per unit type. Sampled on the real thing, not on screen." },
+      { title: "Material quality", text: "We put together suitable materials for every apartment type. Decisions are made with real samples." },
       { title: "Technical planning", text: "Workshop drawings, appliance schedules and connection plans based on the execution design." },
-      { title: "Sampling", text: "A clean sampling process with sample boards for buyers and clients." },
-      { title: "Efficient manufacturing", text: "Recurring elements produced in series, variants placed deliberately. Reliable unit costs." },
-      { title: "Repeatable units", text: "Kitchen, bathroom furniture and wardrobe package as a defined standard per unit type, with options for buyers." },
-      { title: "Project coordination", text: "Phased delivery and project-specific installation planning, aligned with site management and adjacent trades." },
+      { title: "Sampling", text: "Buyers and clients choose from the same sample boards. That makes clear what will be installed." },
+      { title: "Efficient manufacturing", text: "What repeats, we make in series. Costs are shown per apartment." },
+      { title: "Appliances", text: "We plan in oven, hob, fridge and dishwasher and, on request, supply them together with the kitchen." },
+      { title: "Project coordination", text: "We deliver by construction phase and coordinate installation with site management and the other trades." },
     ],
     process: {
       eyebrow: "Process",
       headline: "From project briefing to handover.",
       steps: [
         { n: "01", title: "Project briefing", text: "Building type, units, scope, realisation period. We establish what the project needs." },
-        { n: "02", title: "Concept and standards", text: "Material and fit-out standards per unit type, with defined options." },
+        { n: "02", title: "Concept and standards", text: "Materials, appliances and fit-out standard per apartment type, plus the options for buyers." },
         { n: "03", title: "Sampling and costing", text: "Sample boards, workshop drawings and a project-specific calculation per unit." },
         { n: "04", title: "Series production", text: "Production at Limani, recurring elements in series, inspection before dispatch." }, // OP
         { n: "05", title: "Phased delivery and installation", text: "Delivery to the construction programme, installation per phase, handover per unit." },
       ],
-      note: "Capacity, dates and scope are agreed per project. We make no blanket promises.",
+      note: "Dates, capacity and scope are agreed individually for each project.",
     },
     cta: {
       headline: "Place a project.",
@@ -526,7 +526,7 @@ export const en: Dictionary = {
       {
         eyebrow: "Joint",
         headline: "Where two surfaces meet.",
-        text: "Mitre, shadow gap, groove. The joint is the detail you only notice when it is missing.",
+        text: "Mitre, shadow gap, groove. The joint shows how carefully a piece was made.",
         image: "corner",
       },
       {
@@ -563,7 +563,7 @@ export const en: Dictionary = {
   story: {
     eyebrow: "Our story",
     headline: "The art of tailoring space.",
-    lede: "SARTO is the name. Limani is the workshop. Between them lies the conviction that a fitted interior is only finished when it belongs to the architecture.",
+    lede: "SARTO is the name, Limani the workshop. Together we design, make and install furniture that belongs to the house.",
     name: {
       headline: "The name.",
       text: [
@@ -581,10 +581,10 @@ export const en: Dictionary = {
       note: "",
     },
     values: [
-      { title: "Quiet confidence", text: "We do not need to be loud. The work speaks." },
-      { title: "Material understanding", text: "We know timber, stone and metal and what each does where." },
-      { title: "Architectural discipline", text: "Joints, lines and proportions follow the house, not the catalogue." },
-      { title: "Timeless form", text: "We build for decades, not for a season." },
+      { title: "Advice", text: "First we want to know how you use the room. Then we draw." },
+      { title: "Material understanding", text: "Timber moves, stone is heavy, dark lacquer shows fingerprints. We talk about that before you decide." },
+      { title: "Fit", text: "We align joints, lines and proportions with the house." },
+      { title: "Long use", text: "We build furniture meant to stay in the house for decades." },
     ],
     cta: "Discuss a project",
   },
@@ -632,7 +632,7 @@ export const en: Dictionary = {
   contact: {
     eyebrow: "Contact",
     headline: "Tell us about your project.",
-    lede: "A single bespoke piece, an interior concept or a package for several units. Choose the path that fits you.",
+    lede: "Whether it is a single piece, a whole apartment or a development: tell us what you have in mind.",
     form: {
       pathLabel: "Your enquiry",
       paths: {
@@ -653,7 +653,7 @@ export const en: Dictionary = {
       objectTypes: ["Villa / single property", "Apartment building", "Residential development", "Hotel / serviced apartments", "Commercial", "Other"],
       units: "Number of units",
       scope: "Desired scope",
-      scopes: ["Kitchens", "Wardrobes / dressing rooms", "Bathroom furniture", "Doors and wall panelling", "Parquet, tiles, taps", "Interior design / material concept"],
+      scopes: ["Kitchens", "Appliances", "Wardrobes / dressing rooms", "Bathroom furniture", "Doors and wall panelling", "Parquet, tiles, taps", "Interior design / material concept"],
       timeframe: "Planned realisation period",
       timeframes: ["Within 6 months", "6 to 12 months", "12 to 24 months", "Later / open"],
       costing: {
@@ -672,7 +672,7 @@ export const en: Dictionary = {
       },
       bathNote: "You would like to discuss the whole bathroom. The quotation states who lays the tiles and connects the taps.",
       need: "What would you like to discuss with us? (optional)",
-      needs: ["Furniture including installation", "Furniture and further fittings", "The complete interior concept", "Still open"],
+      needs: ["Furniture including installation", "Furniture and further fittings", "Interior design and complete fittings", "Still open"],
       message: "Description (optional)",
       messageHint: "Room, wishes, timeframe. Anything that helps us understand your project.",
       files: "Drawings or reference images (optional)",

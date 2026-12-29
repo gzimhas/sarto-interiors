@@ -10,7 +10,7 @@ export const de: Dictionary = {
     homeTitle: "Schreinerei und Innenausbau: Küchen und Möbel nach Mass · SARTO",
     titleTemplate: "%s · SARTO",
     description:
-      "SARTO plant, fertigt und montiert Küchen, Schränke und Badmöbel nach Mass. Vom Einzelstück bis zur Serie, auf Wunsch mit kompletter Innenausstattung.",
+      "SARTO berät, plant, fertigt und montiert: Küchen mit Elektrogeräten, Schränke und Badmöbel nach Mass. Auf Wunsch mit Innenarchitektur und kompletter Ausstattung.",
     ogDescription: "Möbel nach Mass. Vom Einzelstück bis zur Serie.",
   },
   nav: {
@@ -60,20 +60,20 @@ export const de: Dictionary = {
       eyebrow: "Schreinerei und Innenausbau",
       headline: "Möbel nach Mass.",
       headline2: "Vom Einzelstück bis zur Serie.",
-      sub: "Wir planen, fertigen und montieren Küchen, Schränke und Badmöbel. Auf Wunsch übernehmen wir auch die Innenarchitektur und liefern die komplette Innenausstattung, vom Parkett über die Wandplatten bis zur Armatur.",
+      sub: "Wir planen, fertigen und montieren Küchen, Schränke und Badmöbel. Dazu beraten wir Sie in der Innenarchitektur und liefern auf Wunsch auch Elektrogeräte, Armaturen, Platten und Parkett.",
       primary: "Projekt besprechen",
       secondary: "Arbeiten ansehen",
       cards: [
         {
           label: "Einfamilienhaus, Einzelanfertigung",
-          title: "Eine Küche für dieses Haus.",
-          text: "Für Ihr Zuhause fertigen wir die Küche nach Mass. Sie wählen die Fronten, die Abdeckung und die Ausstattung der Auszüge.",
+          title: "Ihre Küche, vom Plan bis zum Backofen.",
+          text: "Wir beraten Sie beim Grundriss und wählen mit Ihnen Fronten, Abdeckung und Elektrogeräte aus. Dann fertigen wir die Küche, liefern sie mit den Geräten und begleiten Sie bis zur Übergabe.",
           image: "efh-kitchen",
         },
         {
           label: "Wohnüberbauung, Serie",
           title: "Eine Küche für jeden Grundriss.",
-          text: "Für Ihre Überbauung legen wir den Ausbau je Wohnungstyp fest. Wir passen jede Küche an den jeweiligen Grundriss an und montieren sie vor Ort.",
+          text: "Für jeden Wohnungstyp legen wir mit Ihnen Ausbaustandard und Geräte fest. Die Küchen passen wir an die Grundrisse an, liefern sie und montieren sie nach Bauetappen.",
           image: "ueberbauung58-kitchen-view",
         },
       ],
@@ -150,7 +150,7 @@ export const de: Dictionary = {
           key: "private",
           label: "Privat",
           title: "Was soll im Raum Platz finden?",
-          text: "Zeigen Sie uns den Raum auf einem Foto oder einem Plan. Gemeinsam klären wir, welches Möbel Sie brauchen und ob wir auch Boden, Platten und Ausstattung für Sie zusammenstellen sollen.",
+          text: "Zeigen Sie uns den Raum auf einem Foto oder einem Plan. Wir beraten Sie, welches Möbel hineinpasst. Geräte, Böden, Platten und Armaturen stellen wir auf Wunsch gleich mit zusammen.",
           cta: "Projekt besprechen",
         },
         {
@@ -165,7 +165,7 @@ export const de: Dictionary = {
           key: "developer",
           label: "Entwickler",
           title: "Was gehört in jede Wohnung?",
-          text: "Mit Grundrissen, Stückzahlen und gewünschtem Ausbaustandard kalkulieren wir die Ausstattung je Wohnungstyp. Auf Wunsch weisen wir Varianten separat aus und planen die Montage nach Bauetappen.",
+          text: "Schicken Sie uns Grundrisse und Stückzahlen. Wir kalkulieren Küchen mit Geräten, Schränke und Badmöbel je Wohnungstyp. Auf Wunsch weisen wir Varianten separat aus. Die Montage planen wir nach Bauetappen.",
           cta: "Wohnungstyp kalkulieren lassen",
           more: "Angebot für Entwickler",
         },
@@ -179,7 +179,7 @@ export const de: Dictionary = {
     },
     final: {
       headline: "Erzählen Sie uns von Ihrem Vorhaben.",
-      copy: "Ein einzelner Einbau, ein zusammenhängendes Raumkonzept oder ein grösseres Leistungspaket: Wir melden uns mit einer ersten Einschätzung.",
+      copy: "Ob einzelnes Möbel, ganze Wohnung oder Überbauung: Wir melden uns mit einer ersten Einschätzung.",
       primary: "Privates Projekt besprechen",
       secondary: "Als Architekt anfragen",
       tertiary: "Als Entwickler anfragen",
@@ -242,13 +242,13 @@ export const de: Dictionary = {
         },
         {
           label: "Innenarchitektur",
-          title: "Der Grundriss als Ausgangspunkt",
-          text: "Wir planen mit Ihnen, wo Sie kochen, arbeiten und Stauraum brauchen. Steht der Entwurf Ihres Architekturbüros bereits, setzen wir ihn in Werkstattzeichnungen um und legen Ihnen Materialmuster vor.",
+          title: "Beratung ab dem ersten Grundriss",
+          text: "Wo kochen Sie, wo arbeiten Sie, was braucht Stauraum? Wir beraten Sie bei Raumaufteilung, Materialien und Ausstattung und begleiten Ihr Projekt bis zur Übergabe. Liegt schon ein Entwurf Ihres Architekturbüros vor, setzen wir ihn in Werkstattzeichnungen um.",
         },
         {
           label: "Ausstattung",
-          title: "Von der Küchenfront bis zum Parkett",
-          text: "Auf Wunsch liefern wir die komplette Innenausstattung. Dazu gehören Küchen mit Geräten, Abdeckungen und Armaturen, die Ausstattung für Bad und Dusche sowie Wandplatten, Bodenplatten und Parkett.",
+          title: "Vom Elektrogerät bis zum Parkett",
+          text: "Auf Wunsch liefern wir auch, was nicht aus der Schreinerei kommt: Elektrogeräte, Abdeckungen und Armaturen für die Küche, die Ausstattung für Bad und Dusche, Wandplatten, Bodenplatten und Parkett.",
         },
         {
           label: "Ausführung",
@@ -260,7 +260,7 @@ export const de: Dictionary = {
     },
     series: {
       headline: "Massarbeit. Auch in Serie.",
-      text: "Vom bewährten Standard für Mietwohnungen bis zum exklusiven Innenausbau mit ausgesuchtem Furnier und Naturstein. Sie wählen die Ausstattung. Wir fertigen jede Küche nach dem Grundriss der Wohnung.",
+      text: "Vom bewährten Standard für Mietwohnungen bis zum exklusiven Innenausbau mit ausgesuchtem Furnier und Naturstein. Sie wählen Ausstattung und Geräte. Wir fertigen jede Küche nach dem Grundriss der Wohnung.",
       cards: [
         {
           image: "sr-kueche-hell",
@@ -281,8 +281,8 @@ export const de: Dictionary = {
       {
         key: "kitchens",
         title: "Küchen",
-        short: "Mehr als ein Ort zum Kochen. Ein Raum, in dem Gestaltung, Funktion und Alltag zusammenfinden.",
-        lede: "Die Küche ist der meistgenutzte Raum im Haus. Sie muss täglich funktionieren und über Jahre gut aussehen.",
+        short: "Wie kochen Sie, und wer hilft mit? Danach planen wir die Küche und liefern sie auf Wunsch mit allen Elektrogeräten.",
+        lede: "Eine Küche muss jeden Tag funktionieren und auch nach Jahren noch gefallen. Wir planen sie mit Ihnen, fertigen sie nach Mass und liefern auf Wunsch die passenden Elektrogeräte.",
         materials: {
           title: "Womit wir arbeiten",
           text: "Eiche und Nussbaum, gleichwertig, dazu Räuchereiche: als Furnier oder Massivholz, die Wahl folgt Licht und Raum. Naturstein, Keramik und Edelstahl für Abdeckungen. Lack mit offener oder geschlossener Pore. Messing, Bronze oder Schwarzstahl für Griffprofile und Kanten.",
@@ -293,19 +293,19 @@ export const de: Dictionary = {
         },
         options: {
           title: "Ihre Optionen",
-          items: ["Grifflos mit Griffprofil oder Tip-on", "Fronten durchlaufend furniert", "Beleuchtung in der Schattenfuge", "Geräte integriert oder bewusst sichtbar"],
+          items: ["Grifflos mit Griffprofil oder Tip-on", "Fronten durchlaufend furniert", "Beleuchtung in der Schattenfuge", "Elektrogeräte integriert oder sichtbar, auf Wunsch von uns geliefert"],
         },
         execution: {
           title: "Umsetzung",
-          text: "Aufmass am Bau, Werkstattzeichnung mit Gerätespiegel, Abstimmung mit Sanitär und Elektro. Fertigung bei Limani, Prüfung vor Versand, Montage der Küche inklusive. Wer Wasser und Strom anschliesst, halten wir in der Offerte fest.", // OP
+          text: "Wir nehmen am Bau Mass, zeichnen die Küche mit allen Geräten und stimmen die Anschlüsse mit Sanitär und Elektro ab. Gefertigt wird bei Limani, geprüft vor dem Versand. Die Montage ist inbegriffen. Wer Wasser und Strom anschliesst, steht in der Offerte.", // OP
         },
         image: "kitchen-light",
       },
       {
         key: "wardrobes",
         title: "Ankleiden & Einbauschränke",
-        short: "Stauraum, der nicht wie Stauraum wirkt. Durchdacht bis ins Innere, abgestimmt auf den Raum.",
-        lede: "Eine Ankleide ist ein Raum, kein Schrank. Sie ordnet, zeigt und verbirgt, und sie braucht ein eigenes Licht.",
+        short: "Wir teilen den Schrank nach dem ein, was hineinkommt: Mäntel, Hemden, Schuhe, Koffer.",
+        lede: "Was hängt, was liegt, was soll man sehen? Danach richten sich Stangen, Fächer, Türen und Licht.",
         materials: {
           title: "Womit wir arbeiten",
           text: "Furnierte Fronten in Nussbaum, Eiche oder gebeizter Esche. Innenausbau in Leder, Filz, Glas und Metall. Stoffbespannte Rückwände, Spiegelflächen, Ablagen aus Stein.",
@@ -316,19 +316,19 @@ export const de: Dictionary = {
         },
         options: {
           title: "Ihre Optionen",
-          items: ["Offene Regale mit Lichtkanten", "Geschlossene Fronten mit Schattenfuge", "Schubladen nach Garderobeninventar eingeteilt", "Kleiderlifte, Hosenauszüge, Schmuckeinsätze"],
+          items: ["Offene Regale mit Lichtkanten", "Geschlossene Fronten mit Schattenfuge", "Schubladen passend zu Ihrer Garderobe eingeteilt", "Kleiderlifte, Hosenauszüge, Schmuckeinsätze"],
         },
         execution: {
           title: "Umsetzung",
-          text: "Planung ab Grundriss, Innenaufteilung nach Ihrem Garderobeninventar, Lichtplanung mit dem Elektriker. Fertigung bei Limani, Montage inklusive. Wer die Elektroanschlüsse ausführt, steht in der Offerte.",
+          text: "Wir planen ab Grundriss, teilen den Schrank nach Ihrer Garderobe ein und stimmen das Licht mit dem Elektriker ab. Gefertigt wird bei Limani, die Montage ist inbegriffen. Wer die Elektroanschlüsse ausführt, steht in der Offerte.",
         },
         image: "wardrobe",
       },
       {
         key: "bathrooms",
         title: "Badmöbel",
-        short: "Klare Formen, sorgfältig gewählte Materialien und Lösungen, die Ruhe in den Raum bringen.",
-        lede: "Im Bad treffen Wasser, Stein und Holz aufeinander. Das verlangt Trägermaterial, das hält, und Fugen, die dicht bleiben.",
+        short: "Waschtisch, Spiegelschrank und Stauraum nach Mass. Auf Wunsch planen wir das ganze Bad mit Ihnen.",
+        lede: "Ein Badmöbel steht jeden Tag im Dampf. Deshalb wählen wir Trägerplatten, die Feuchtigkeit vertragen, und achten auf dichte Fugen.",
         materials: {
           title: "Womit wir arbeiten",
           text: "Feuchtraumgeeignete Trägerplatten mit Furnier oder Lack. Naturstein, Keramik und Mineralwerkstoff für Abdeckungen und Becken. Beschläge und Griffe in abgestimmten Metallen.",
@@ -343,15 +343,15 @@ export const de: Dictionary = {
         },
         execution: {
           title: "Umsetzung",
-          text: "Abstimmung mit Sanitärplanung und Plattenleger, Werkstattzeichnung mit Anschlüssen. Fertigung bei Limani, Montage der Möbel inklusive. Plattenarbeiten und Wasseranschlüsse regeln wir separat in der Offerte.",
+          text: "Wir stimmen das Möbel mit Sanitärplanung und Plattenleger ab und zeichnen die Anschlüsse ein. Gefertigt wird bei Limani, die Montage der Möbel ist inbegriffen. Plattenarbeiten und Wasseranschlüsse regeln wir separat in der Offerte.",
         },
         image: "bath",
       },
       {
         key: "interiors",
         title: "Architektonischer Innenausbau",
-        short: "Wandverkleidungen, Türen, Einbauten und individuelle Möbel, die Architektur und Einrichtung miteinander verbinden.",
-        lede: "Wo Möbel aufhören und Architektur beginnt: Wandsysteme, Einbauten und Türen in einer Flucht.",
+        short: "Wandverkleidungen, Türen, Bibliotheken und Einbauten, gefertigt für den Raum, in dem sie stehen.",
+        lede: "Liegen Tür, Wandverkleidung und Regal in einer Flucht, wirkt der Raum ruhig. Dafür planen wir alle drei zusammen.",
         materials: {
           title: "Womit wir arbeiten",
           text: "Eiche oder Nussbaum, furniert oder massiv, dazu Lackoberflächen, Stein, Metall und Textil. Akustisch wirksame Flächen, wo der Raum es verlangt.",
@@ -366,7 +366,7 @@ export const de: Dictionary = {
         },
         execution: {
           title: "Umsetzung",
-          text: "Planung mit Architektur und Bauleitung, Werkstattzeichnung, Bemusterung. Fertigung bei Limani, Montage inklusive.",
+          text: "Wir planen mit Architektur und Bauleitung, erstellen die Werkstattzeichnungen und legen Muster vor. Gefertigt wird bei Limani, die Montage ist inbegriffen.",
         },
         image: "corridor",
       },
@@ -375,10 +375,10 @@ export const de: Dictionary = {
   professionals: {
     eyebrow: "Für Architekten",
     headline: "Ihr Entwurf. Unser Handwerk.",
-    lede: "Eine gute Idee verdient eine Ausführung, die ihr gerecht wird.",
+    lede: "Sie entwerfen. Wir klären die technischen Details, fertigen und montieren.",
     intro: [
-      "SARTO unterstützt Architekten und Innenarchitekten bei der Realisierung anspruchsvoller Innenausbauten. Von der technischen Abstimmung und Materialbemusterung über die Fertigung bis zur Montage.",
-      "Bei Projekten mit bestehender Architektur übernehmen wir die gewünschten Teilbereiche und respektieren die gestalterische Verantwortung. Ihr gestalterischer Anspruch bleibt der Massstab. Unser Handwerk macht ihn sichtbar.",
+      "Wir setzen Ihren Entwurf in Werkstattzeichnungen um, legen Muster vor und stimmen die Anschlüsse ab. Danach fertigen und montieren wir. Sie entscheiden, welche Teile Sie uns übergeben.",
+      "Die Gestaltung bleibt bei Ihnen. Lässt sich ein Detail so nicht bauen, melden wir es vor der Fertigung und schlagen eine Lösung vor.",
     ],
     pillars: [
       { title: "Ein Ansprechpartner", text: "Von der Planprüfung bis zur Übergabe. Entscheide werden schriftlich festgehalten." },
@@ -386,7 +386,7 @@ export const de: Dictionary = {
       { title: "Bemusterung", text: "Echte Muster von Furnier, Stein, Lack und Metall. Auf Wunsch Mustertafeln für die Bauherrschaft." },
       { title: "Termine", text: "Vereinbarte Daten für Fertigung und Lieferung, abgestimmt auf den Bauablauf." }, // OP
       { title: "Qualitätskontrolle", text: "Prüfung vor dem Versand, dokumentiert." }, // OP
-      { title: "Montage", text: "Die Montage unserer Möbel gehört zum Auftrag, abgestimmt mit Bauleitung und Nebengewerken." },
+      { title: "Montage", text: "Die Montage unserer Möbel gehört zum Auftrag. Wir stimmen sie mit der Bauleitung und den anderen Gewerken ab." },
     ],
     example: {
       eyebrow: "Werkplanung",
@@ -413,10 +413,10 @@ export const de: Dictionary = {
   developers: {
     eyebrow: "Für Entwickler",
     headline: "Massarbeit. Auch in Serie.",
-    lede: "Vom bewährten Standard für Mietwohnungen bis zum exklusiven Innenausbau mit ausgesuchtem Furnier und Naturstein. Sie wählen die Ausstattung. Wir fertigen jede Küche nach dem Grundriss der Wohnung.",
+    lede: "Vom bewährten Standard für Mietwohnungen bis zum exklusiven Innenausbau mit ausgesuchtem Furnier und Naturstein. Sie wählen Ausstattung und Geräte. Wir fertigen jede Küche nach dem Grundriss der Wohnung.",
     intro: [
-      "Je nach Auftrag realisieren wir einzelne massgefertigte Elemente, zusammenhängende Innenraumkonzepte oder grössere Leistungspakete über mehrere Wohneinheiten. Individuelle Gestaltung, wo sie Wert schafft. Wiederholbare Lösungen, wo sie Sicherheit geben.",
-      "Ein Ansprechpartner für den Innenausbau. Ein gemeinsamer Anspruch an das Ergebnis. Welche Leistungen SARTO selbst erbringt und welche über Partner erfolgen, wird je Projekt transparent vereinbart.",
+      "Wir statten Wohnungen mit Küchen, Elektrogeräten, Einbauschränken und Badmöbeln aus. Auf Wunsch kommen Parkett, Platten und Armaturen dazu. Sie bestellen einzelne Teile oder das ganze Paket je Wohnungstyp.",
+      "Für den Innenausbau haben Sie einen Ansprechpartner, von der Materialwahl bis zur Übergabe. In der Offerte steht, was wir selbst ausführen und was ein Partner übernimmt.",
     ],
     variants: {
       eyebrow: "Ausbaustandard",
@@ -465,45 +465,45 @@ export const de: Dictionary = {
         key: "residences",
         title: "Einzelobjekte",
         text: "Villen, Penthouses und hochwertige Einzelobjekte.",
-        points: ["Individuelle Gestaltung ab Konzept", "Materialqualität am Original bemustert", "Ausführungsdetails, die den Entwurf tragen"],
+        points: ["Innenarchitektur und Begleitung auf Wunsch", "Materialien am echten Muster ausgewählt", "Einzelanfertigung bis zur Tür und zum Regal"],
         image: "villa-kitchen",
       },
       {
         key: "developments",
         title: "Miet- und Eigentumswohnungen",
         text: "Mehrfamilienhäuser, Wohnüberbauungen, mehrere Einheiten.",
-        points: ["Standardisierung dort, wo sie sinnvoll ist", "Individualisierung dort, wo sie Wert schafft", "Küchen-, Schrank- und Badmöbelpakete je Wohnungstyp"],
+        points: ["Ein fester Ausbaustandard je Wohnungstyp", "Varianten für Käufer mit separat ausgewiesenem Preis", "Küchen mit Geräten, Schränke und Badmöbel als Paket"],
         image: "ueberbauung-04",
       },
       {
         key: "hospitality",
         title: "Hotel und Gewerbe",
         text: "Hotels, Serviced Apartments, ausgewählte Gewerbeflächen.",
-        points: ["Einheitliche Material- und Ausführungsstandards", "Wiederholbare Einheiten über mehrere Räume", "Abstimmung mit Betreiber und Bauleitung"],
+        points: ["Gleiche Materialien und Details in allen Zimmern", "Möbel in Serie, angepasst an den Zimmergrundriss", "Abstimmung mit Betreiber und Bauleitung"],
         image: "hotel-truss",
       },
     ],
     themesLabel: "Was ein Projekt braucht",
     themesHeadline: "Sechs Dinge, die wir für Entwickler lösen.",
     themes: [
-      { title: "Materialqualität", text: "Abgestimmte Materialwelten je Wohnungstyp. Bemustert am Original, nicht am Bildschirm." },
+      { title: "Materialqualität", text: "Für jeden Wohnungstyp stellen wir passende Materialien zusammen. Entschieden wird am echten Muster." },
       { title: "Technische Planung", text: "Werkstattzeichnungen, Gerätespiegel und Anschlusspläne auf Basis der Ausführungsplanung." },
-      { title: "Bemusterung", text: "Ein sauberer Bemusterungsprozess mit Mustertafeln für Käufer und Bauherrschaft." },
-      { title: "Wirtschaftliche Fertigung", text: "Wiederkehrende Elemente in Serie gefertigt, Varianten gezielt gesetzt. Belastbare Stückkosten je Einheit." },
-      { title: "Wiederholbare Einheiten", text: "Küche, Badmöbel und Schrankpaket als definierter Standard pro Wohnungstyp, mit Optionen für Käufer." },
-      { title: "Projektkoordination", text: "Phasenweise Lieferung und projektbezogene Montageplanung, abgestimmt mit Bauleitung und Nebengewerken." },
+      { title: "Bemusterung", text: "Käufer und Bauherrschaft wählen anhand derselben Mustertafeln. So ist klar, was später eingebaut wird." },
+      { title: "Wirtschaftliche Fertigung", text: "Was sich wiederholt, fertigen wir in Serie. Die Kosten weisen wir je Wohnung aus." },
+      { title: "Elektrogeräte", text: "Backofen, Kochfeld, Kühlschrank und Geschirrspüler planen wir mit ein und liefern sie auf Wunsch zusammen mit der Küche." },
+      { title: "Projektkoordination", text: "Wir liefern nach Bauetappen und stimmen die Montage mit der Bauleitung und den anderen Gewerken ab." },
     ],
     process: {
       eyebrow: "Ablauf",
       headline: "Vom Projektgespräch zur Übergabe.",
       steps: [
         { n: "01", title: "Projektgespräch", text: "Objekttyp, Einheiten, Leistungsumfang, Realisierungszeitraum. Wir klären, was das Projekt braucht." },
-        { n: "02", title: "Konzept und Standards", text: "Material- und Ausbaustandards je Wohnungstyp, mit definierten Optionen." },
+        { n: "02", title: "Konzept und Standards", text: "Materialien, Geräte und Ausbaustandard je Wohnungstyp, dazu die Optionen für Käufer." },
         { n: "03", title: "Bemusterung und Kalkulation", text: "Mustertafeln, Werkstattzeichnungen und eine projektbezogene Kalkulation je Einheit." },
         { n: "04", title: "Fertigung in Serie", text: "Produktion bei Limani, wiederkehrende Elemente in Serie, Prüfung vor Versand." }, // OP
         { n: "05", title: "Phasenweise Lieferung und Montage", text: "Lieferung nach Bauprogramm, Montage je Etappe, Übergabe pro Einheit." },
       ],
-      note: "Kapazität, Termine und Leistungsumfang werden projektbezogen vereinbart. Wir machen keine pauschalen Zusagen.",
+      note: "Termine, Kapazität und Leistungsumfang vereinbaren wir für jedes Projekt einzeln.",
     },
     cta: {
       headline: "Ein Projekt einordnen.",
@@ -525,7 +525,7 @@ export const de: Dictionary = {
       {
         eyebrow: "Verbindung",
         headline: "Wo zwei Flächen sich treffen.",
-        text: "Gehrung, Schattenfuge, Nut. Die Verbindung ist das Detail, das man erst bemerkt, wenn es fehlt.",
+        text: "Gehrung, Schattenfuge, Nut. An der Verbindung sieht man, wie sauber gearbeitet wurde.",
         image: "corner",
       },
       {
@@ -562,7 +562,7 @@ export const de: Dictionary = {
   story: {
     eyebrow: "Über SARTO",
     headline: "Die Kunst, Räume zu schneidern.",
-    lede: "SARTO ist der Name. Limani ist die Werkstatt. Dazwischen liegt die Überzeugung, dass ein Einbau erst fertig ist, wenn er zur Architektur gehört.",
+    lede: "SARTO ist der Name, Limani die Werkstatt. Zusammen planen, fertigen und montieren wir Möbel, die zum Haus gehören.",
     name: {
       headline: "Der Name.",
       text: [
@@ -580,10 +580,10 @@ export const de: Dictionary = {
       note: "",
     },
     values: [
-      { title: "Ruhige Sicherheit", text: "Wir müssen nicht laut sein. Die Arbeit spricht." },
-      { title: "Materialverstand", text: "Wir kennen Holz, Stein und Metall und wissen, was sie an welchem Ort tun." },
-      { title: "Architektonische Disziplin", text: "Fugen, Fluchten, Proportionen folgen dem Haus, nicht dem Katalog." },
-      { title: "Zeitlose Form", text: "Wir bauen für Jahrzehnte, nicht für eine Saison." },
+      { title: "Beratung", text: "Zuerst wollen wir wissen, wie Sie den Raum nutzen. Danach zeichnen wir." },
+      { title: "Materialverstand", text: "Holz arbeitet, Stein ist schwer, auf dunklem Lack sieht man Fingerabdrücke. Darüber sprechen wir, bevor Sie sich entscheiden." },
+      { title: "Passform", text: "Fugen, Fluchten und Proportionen richten wir nach dem Haus." },
+      { title: "Lange Nutzung", text: "Wir bauen Möbel, die über Jahrzehnte im Haus bleiben sollen." },
     ],
     cta: "Projekt besprechen",
   },
@@ -631,7 +631,7 @@ export const de: Dictionary = {
   contact: {
     eyebrow: "Kontakt",
     headline: "Erzählen Sie uns von Ihrem Vorhaben.",
-    lede: "Ein einzelner Einbau, ein Raumkonzept oder ein Leistungspaket für mehrere Einheiten. Wählen Sie den Weg, der zu Ihnen passt.",
+    lede: "Ob einzelnes Möbel, ganze Wohnung oder Überbauung: Schreiben Sie uns, was Sie vorhaben.",
     form: {
       pathLabel: "Ihr Anliegen",
       paths: {
@@ -652,7 +652,7 @@ export const de: Dictionary = {
       objectTypes: ["Villa / Einzelobjekt", "Mehrfamilienhaus", "Wohnüberbauung", "Hotel / Serviced Apartments", "Gewerbe", "Anderes"],
       units: "Anzahl Einheiten",
       scope: "Gewünschter Leistungsumfang",
-      scopes: ["Küchen", "Einbauschränke / Ankleiden", "Badmöbel", "Türen und Wandverkleidungen", "Parkett, Platten, Armaturen", "Innenarchitektur / Materialkonzept"],
+      scopes: ["Küchen", "Elektrogeräte", "Einbauschränke / Ankleiden", "Badmöbel", "Türen und Wandverkleidungen", "Parkett, Platten, Armaturen", "Innenarchitektur / Materialkonzept"],
       timeframe: "Geplanter Realisierungszeitraum",
       timeframes: ["Innerhalb von 6 Monaten", "6 bis 12 Monate", "12 bis 24 Monate", "Später / offen"],
       costing: {
@@ -671,7 +671,7 @@ export const de: Dictionary = {
       },
       bathNote: "Sie möchten das ganze Bad besprechen. In der Offerte halten wir fest, wer die Platten verlegt und die Armaturen anschliesst.",
       need: "Was möchten Sie mit uns besprechen? (optional)",
-      needs: ["Möbel inklusive Montage", "Möbel und weitere Ausstattung", "Das gesamte Raumkonzept", "Noch offen"],
+      needs: ["Möbel inklusive Montage", "Möbel und weitere Ausstattung", "Innenarchitektur und ganze Ausstattung", "Noch offen"],
       message: "Beschreibung (optional)",
       messageHint: "Raum, Wünsche, Zeitrahmen. Alles, was uns hilft, Ihr Vorhaben zu verstehen.",
       files: "Pläne oder Referenzbilder (optional)",
