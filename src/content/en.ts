@@ -118,7 +118,7 @@ export const en: Dictionary = {
     },
     work: {
       headline: "What we have built.",
-      intro: "From a wine cellar in a villa to a residential development with several apartment types. Every image shows finished work from Limani's workshop.",
+      intro: "From a wine cellar in a villa to a development with 58 apartments. Every image shows finished work from Limani's workshop.",
       cta: "See all work",
     },
     joint: {
@@ -203,7 +203,7 @@ export const en: Dictionary = {
   projects: {
     eyebrow: "Work",
     headline: "Every image a finished commission.",
-    intro: "What SARTO has already made, ordered by element rather than by building: kitchens, dressing rooms, bathrooms, doors and walls, wine cellars, offices. From a single piece in a villa to a series for a whole development, from one workshop.",
+    intro: "What SARTO has already made, ordered by element rather than by building: kitchens, dressing rooms, bathrooms, doors and walls, wine cellars, offices. From a single piece in a villa to a series across 58 apartments, from one workshop.",
     back: "All work",
     next: "Next:",
     pictures: (n) => `${n} pictures`,
@@ -211,7 +211,7 @@ export const en: Dictionary = {
     note: "All photographs show executed work from the Limani workshop. Building type instead of address: our clients stay private.",
     experience: {
       label: "Experience",
-      items: ["Villas and chalets", "Residential developments with several apartment types", "Hotel conversion and listed old-town houses", "More than 15 office and commercial spaces"],
+      items: ["Villas and chalets", "Residential developments up to 58 apartments", "Hotel conversion and listed old-town houses", "More than 15 office and commercial spaces"],
     },
     groups: {
       kitchens: { title: "Kitchens", intro: "Handleless or with a profile, island or run, walnut, oak, lacquer or black. Stone on the island, stone on the wall, light under the wall units." },

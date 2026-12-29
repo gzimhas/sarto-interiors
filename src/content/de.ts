@@ -117,7 +117,7 @@ export const de: Dictionary = {
     },
     work: {
       headline: "Was wir eingebaut haben.",
-      intro: "Vom Weinkeller in der Villa bis zur Wohnüberbauung mit mehreren Wohnungstypen. Alle Bilder zeigen ausgeführte Arbeiten aus der Fertigung von Limani.",
+      intro: "Vom Weinkeller in der Villa bis zur Überbauung mit 58 Wohnungen. Alle Bilder zeigen ausgeführte Arbeiten aus der Fertigung von Limani.",
       cta: "Alle Arbeiten ansehen",
     },
     joint: {
@@ -202,7 +202,7 @@ export const de: Dictionary = {
   projects: {
     eyebrow: "Arbeiten",
     headline: "Jedes Bild ein ausgeführter Auftrag.",
-    intro: "Was SARTO bereits gefertigt hat, geordnet nach Element statt nach Objekt: Küchen, Ankleiden, Bäder, Türen und Wände, Weinkeller, Büros. Vom Einzelstück in der Villa bis zur Serie für eine ganze Überbauung, aus einer Fertigung.",
+    intro: "Was SARTO bereits gefertigt hat, geordnet nach Element statt nach Objekt: Küchen, Ankleiden, Bäder, Türen und Wände, Weinkeller, Büros. Vom Einzelstück in der Villa bis zur Serie über 58 Wohnungen, aus einer Fertigung.",
     back: "Alle Arbeiten",
     next: "Weiter:",
     pictures: (n) => `${n} Bilder`,
@@ -210,7 +210,7 @@ export const de: Dictionary = {
     note: "Alle Aufnahmen zeigen ausgeführte Arbeiten aus der Fertigung von Limani. Objektart statt Adresse: Unsere Bauherren bleiben privat.",
     experience: {
       label: "Erfahrung",
-      items: ["Villen und Chalets", "Wohnüberbauungen mit mehreren Wohnungstypen", "Hotelumnutzung und denkmalgeschützte Altstadthäuser", "Über 15 Büro- und Gewerbeflächen"],
+      items: ["Villen und Chalets", "Wohnüberbauungen bis 58 Wohnungen", "Hotelumnutzung und denkmalgeschützte Altstadthäuser", "Über 15 Büro- und Gewerbeflächen"],
     },
     groups: {
       kitchens: { title: "Küchen", intro: "Grifflos oder mit Profil, Insel oder Zeile, Nussbaum, Eiche, Lack oder Schwarz. Stein auf der Insel, Stein an der Wand, Licht unter dem Hängeschrank." },
