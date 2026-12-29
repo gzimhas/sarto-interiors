@@ -59,7 +59,7 @@ const concept = (id: string, w: number, h: number, surface: Surface, de: string,
 
 /** Showroom visualisations, design status 23.12.2026. Always labelled as visuals. */
 const showroom = (id: string, file: string, w: number, h: number, de: string, en: string) =>
-  img(id, { status: "CONCEPT_IMAGE", src: `/images/showroom/${file}.jpg`, w, h, surface: "cocoa", alt: { de, en }, brief: "Replace with a photograph once the showroom is built." });
+  img(id, { status: "CONCEPT_IMAGE", src: `/images/raeume/${file}.jpg`, w, h, surface: "cocoa", alt: { de, en }, brief: "Replace with a photograph once the showroom is built." });
 
 /** Real photographs of executed work (reference projects). */
 const real = (id: string, w: number, h: number, surface: Surface, de: string, en: string) =>
@@ -98,23 +98,42 @@ export const images: Record<string, ImageAsset> = Object.fromEntries(
 
     /* Planned showroom, Spreitenbach */
     showroom("sr-uebersicht", "uebersicht", 1711, 919, "Schrägansicht des Showrooms mit der Raumfolge vom Eingang bis zur Terrasse.", "Angled view of the showroom with the sequence of rooms from entrance to terrace."),
-    showroom("sr-eingang", "eingang", 2000, 1125, "Vom Eingang führt der Blick zwischen Weinkeller und Sitznische hindurch zum Mustertisch.", "From the entrance the view leads between wine cellar and seating niche to the sample table."),
-    showroom("sr-garderobe", "garderobe", 1400, 1870, "Helle Schrankfront mit schwarzem Griff und gepolsterter Sitznische neben der Tür.", "Light cabinet front with black handle and upholstered seating niche beside the door."),
-    showroom("sr-weinkeller", "weinkeller", 2000, 1497, "Hinter einer Glaswand leuchten die Regale des Weinkellers über einer gepolsterten Bank.", "Behind a glass wall the wine cellar shelves glow above a bench."),
-    showroom("sr-materialbibliothek", "materialbibliothek", 2000, 1333, "Grosser Mustertisch mit Sitzplätzen vor raumhohen Vorhängen.", "Large sample table with seating in front of full-height curtains."),
+    showroom("sr-eingang", "eingang", 1678, 937, "Vom Eingang führt der Blick zwischen Weinkeller und Sitznische hindurch zum Mustertisch.", "From the entrance the view leads between wine cellar and seating niche to the sample table."),
+    showroom("sr-garderobe", "garderobe", 1122, 1402, "Helle Schrankfront mit schwarzem Griff und gepolsterter Sitznische neben der Tür.", "Light cabinet front with black handle and upholstered seating niche beside the door."),
+    showroom("sr-weinkeller", "weinkeller", 1448, 1086, "Hinter einer Glaswand leuchten die Regale des Weinkellers über einer gepolsterten Bank.", "Behind a glass wall the wine cellar shelves glow above a bench."),
+    showroom("sr-materialbibliothek", "materialbibliothek", 1500, 1049, "Grosser Mustertisch mit Sitzplätzen vor raumhohen Vorhängen.", "Large sample table with seating in front of full-height curtains."),
     showroom("sr-kueche-dunkel", "kueche-dunkel", 1672, 941, "Dunkle Küchenzeile mit heller Abdeckung und verglastem Regal in der Insel.", "Dark kitchen run with light worktop and glazed shelf in the island."),
-    showroom("sr-kueche-ansicht", "kueche-ansicht", 2000, 1327, "Seitlicher Blick auf die Insel mit Kochfeld und die dahinterliegende Arbeitsnische.", "Side view of the island with hob and the working niche behind it."),
-    showroom("sr-beratung-geschlossen", "beratung-geschlossen", 2000, 1269, "Geschlossene Holzfront hinter dem Besprechungstisch.", "Closed timber front behind the meeting table."),
-    showroom("sr-beratung-offen", "beratung-offen", 2000, 1269, "Die Holzfront ist zur Seite geschoben und gibt den Bildschirm frei.", "The timber front is pushed aside and reveals the screen."),
-    showroom("sr-ankleide", "ankleide", 2000, 1333, "Beleuchtete Kleiderschränke hinter Glas und eine freistehende Schubladeninsel.", "Lit wardrobes behind glass and a freestanding drawer island."),
-    showroom("sr-buero-geschlossen", "buero-geschlossen", 2000, 1125, "Geschlossene Schrankwand hinter dem runden Tisch, rechts ein offenes Musterregal.", "Closed cabinet wall behind the round table, open sample shelf on the right."),
-    showroom("sr-buero-offen", "buero-offen", 2000, 1125, "Die Schranktüren sind seitlich eingeschoben. Die Kaffeenische ist frei.", "The cabinet doors are pushed into the sides. The coffee niche is open."),
-    showroom("sr-schlafzimmer", "schlafzimmer", 2000, 1125, "Schlafzimmer mit Einbauten zu beiden Seiten des Bettes und Schminkplatz rechts.", "Bedroom with fitted furniture on both sides of the bed and a dressing table on the right."),
+    showroom("sr-kueche-ansicht", "kueche-ansicht", 1526, 1031, "Seitlicher Blick auf die Insel mit Kochfeld und die dahinterliegende Arbeitsnische.", "Side view of the island with hob and the working niche behind it."),
+    showroom("sr-beratung-geschlossen", "beratung-geschlossen", 1574, 999, "Geschlossene Holzfront hinter dem Besprechungstisch.", "Closed timber front behind the meeting table."),
+    showroom("sr-beratung-offen", "beratung-offen", 1575, 999, "Die Holzfront ist zur Seite geschoben und gibt den Bildschirm frei.", "The timber front is pushed aside and reveals the screen."),
+    showroom("sr-ankleide", "ankleide", 1536, 1024, "Beleuchtete Kleiderschränke hinter Glas und eine freistehende Schubladeninsel.", "Lit wardrobes behind glass and a freestanding drawer island."),
+    showroom("sr-buero-geschlossen", "buero-geschlossen", 1670, 942, "Geschlossene Schrankwand hinter dem runden Tisch, rechts ein offenes Musterregal.", "Closed cabinet wall behind the round table, open sample shelf on the right."),
+    showroom("sr-buero-offen", "buero-offen", 1670, 942, "Die Schranktüren sind seitlich eingeschoben. Die Kaffeenische ist frei.", "The cabinet doors are pushed into the sides. The coffee niche is open."),
+    showroom("sr-schlafzimmer", "schlafzimmer", 1678, 937, "Schlafzimmer mit Einbauten zu beiden Seiten des Bettes und Schminkplatz rechts.", "Bedroom with fitted furniture on both sides of the bed and a dressing table on the right."),
     showroom("sr-kueche-hell", "kueche-hell", 1536, 1024, "Helle Küche mit Insel, schwarzen Griffleisten und Hochschränken an der Rückwand.", "Light kitchen with island, black handle profiles and tall units along the back wall."),
-    showroom("sr-reduit", "reduit", 1400, 2100, "Blick ins Reduit mit Waschturm, Hochschrank und freier Arbeitsfläche links.", "View into the utility room with laundry tower, tall cupboard and free worktop on the left."),
-    showroom("sr-dusche", "dusche", 2000, 1125, "Dusche mit farbiger Plattenwand und seitlich angeordnetem Waschtisch.", "Shower with coloured tiled wall and vanity to the side."),
+    showroom("sr-reduit", "reduit", 1024, 1536, "Blick ins Reduit mit Waschturm, Hochschrank und freier Arbeitsfläche links.", "View into the utility room with laundry tower, tall cupboard and free worktop on the left."),
+    showroom("sr-dusche", "dusche", 1670, 942, "Dusche mit farbiger Plattenwand und seitlich angeordnetem Waschtisch.", "Shower with coloured tiled wall and vanity to the side."),
     showroom("sr-bad-moebel", "bad-moebel-detail", 2000, 1126, "Doppelwaschtisch mit heller Abdeckung, zwei Armaturen und Schubladen in Nussbaumdekor.", "Double vanity with light top, two taps and drawers in walnut decor."),
-    showroom("sr-bad-raum", "bad-raum", 2000, 1125, "Links der Doppelwaschtisch, rechts die Badewanne. Dazwischen liegen das Bodenmosaik und die Wandnische.", "Double vanity on the left, bathtub on the right. Between them the floor mosaic and the wall niche."),
+    showroom("sr-bad-raum", "bad-raum", 1670, 942, "Links der Doppelwaschtisch, rechts die Badewanne. Dazwischen liegen das Bodenmosaik und die Wandnische.", "Double vanity on the left, bathtub on the right. Between them the floor mosaic and the wall niche."),
+    showroom("sr-waschtisch", "waschtisch", 932, 1688, "Waschtisch von vorne: Doppelbecken in hellem Stein, Fronten in Nussbaumdekor, darüber ein breiter Spiegelschrank.", "Vanity from the front: double basin in light stone, fronts in walnut decor, wide mirror cabinet above."),
+    showroom("sr-schrankwand", "schrankwand", 1670, 942, "Dunkle Schrankwand über die ganze Raumbreite, davor links die helle Kücheninsel und rechts das Bett.", "Dark cabinet wall across the full width of the room, light kitchen island on the left and bed on the right."),
+    showroom("sr-wc", "wc", 1448, 1086, "Waschtisch zwischen zwei Glastüren: links die Dusche, rechts das WC.", "Vanity between two glass doors: shower on the left, WC on the right."),
+    /* Widescreen frames of the tour: identical to the first and last frames of the clips */
+    showroom("tour-entrance", "rundgang/entrance", 1920, 1080, "Vom Eingang führt der Blick zwischen Weinkeller und Sitznische hindurch zum Mustertisch.", "From the entrance the view leads between wine cellar and seating niche to the sample table."),
+    showroom("tour-library", "rundgang/library", 1920, 1080, "Grosser Mustertisch mit Sitzplätzen vor raumhohen Vorhängen.", "Large sample table with seating in front of full-height curtains."),
+    showroom("tour-kitchen-2", "rundgang/kitchen-2", 1920, 1080, "Dunkle Küchenzeile mit heller Abdeckung und verglastem Regal in der Insel.", "Dark kitchen run with light worktop and glazed shelf in the island."),
+    showroom("tour-consultation", "rundgang/consultation", 1920, 1080, "Geschlossene Holzfront hinter dem Besprechungstisch.", "Closed timber front behind the meeting table."),
+    showroom("tour-consultation-open", "rundgang/consultation-open", 1920, 1080, "Die Holzfront ist zur Seite geschoben und gibt den Bildschirm frei.", "The timber front is pushed aside and reveals the screen."),
+    showroom("tour-office", "rundgang/office", 1920, 1080, "Geschlossene Schrankwand hinter dem runden Tisch, rechts ein offenes Musterregal.", "Closed cabinet wall behind the round table, open sample shelf on the right."),
+    showroom("tour-office-open", "rundgang/office-open", 1920, 1080, "Die Schranktüren sind seitlich eingeschoben. Die Kaffeenische ist frei.", "The cabinet doors are pushed into the sides. The coffee niche is open."),
+    showroom("tour-wardrobe", "rundgang/wardrobe", 1920, 1080, "Beleuchtete Kleiderschränke hinter Glas und eine freistehende Schubladeninsel.", "Lit wardrobes behind glass and a freestanding drawer island."),
+    showroom("tour-bedroom", "rundgang/bedroom", 1920, 1080, "Schlafzimmer mit Einbauten zu beiden Seiten des Bettes und Schminkplatz rechts.", "Bedroom with fitted furniture on both sides of the bed and a dressing table on the right."),
+    showroom("tour-kitchen-1", "rundgang/kitchen-1", 1920, 1080, "Helle Küche mit Insel, schwarzen Griffleisten und Hochschränken an der Rückwand.", "Light kitchen with island, black handle profiles and tall units along the back wall."),
+    showroom("tour-bath", "rundgang/bath", 1920, 1080, "Links der Doppelwaschtisch, rechts die Badewanne. Dazwischen liegen das Bodenmosaik und die Wandnische.", "Double vanity on the left, bathtub on the right. Between them the floor mosaic and the wall niche."),
+    showroom("tour-wine", "rundgang/wine", 1920, 1080, "Hinter einer Glaswand leuchten die Regale des Weinkellers über einer gepolsterten Bank.", "Behind a glass wall the wine cellar shelves glow above a bench."),
+    showroom("tour-cabinets", "rundgang/cabinets", 1920, 1080, "Dunkle Schrankwand über die ganze Raumbreite, davor links die helle Kücheninsel und rechts das Bett.", "Dark cabinet wall across the full width of the room, light kitchen island on the left and bed on the right."),
+    showroom("tour-doors", "rundgang/doors", 1080, 1440, "Hohe Doppeltür in dunklem Holz mit Glasfeldern. Dahinter sieht man Musterregal und Ankleide.", "Tall double door in dark timber with glass panels. Behind it the sample shelf and the dressing room."),
+    showroom("tour-doors-open", "rundgang/doors-open", 1080, 1440, "Die Doppeltür steht offen. Der Blick geht links zum Musterregal und rechts zur beleuchteten Ankleide.", "The double door stands open. The view leads to the sample shelf on the left and the lit dressing room on the right."),
 
     /* Reference: family house (efh) */
     real("efh-wardrobe", 1600, 1200, "cocoa", "Einfamilienhaus: Schrankwand in dunkler Eiche mit Glastüren und beleuchteten Fächern", "Family house: dark oak wardrobe wall with glass doors and lit compartments"),

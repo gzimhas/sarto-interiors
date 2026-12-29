@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     // Reference photographs served from the group CMS (hotel conversion, old-town house).
     remotePatterns: [{ protocol: "https", hostname: "cms.smzh.ch", pathname: "/uploads/**" }],
   },
+  async headers() {
+    // The clips of the showroom tour are large and rarely change.
+    return [{ source: "/videos/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] }];
+  },
   async redirects() {
     // German (Swiss) is the default language.
     return [{ source: "/", destination: "/de", permanent: false }];
