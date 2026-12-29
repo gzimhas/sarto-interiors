@@ -45,6 +45,9 @@ export function Header({ locale, labels, menu, close, cta, switchLabel }: Props)
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const menuBox = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -67,13 +70,38 @@ export function Header({ locale, labels, menu, close, cta, switchLabel }: Props)
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeBtn.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const opener = menuBtn.current;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab") return;
+      const items = menuBox.current?.querySelectorAll<HTMLElement>("a[href], button");
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      opener?.focus({ preventScroll: true });
     };
   }, [open]);
+
+  /* Sticky bars below (work filter) sit under the header while it is visible. */
+  useEffect(() => {
+    const set = () =>
+      document.documentElement.style.setProperty("--header-offset", hidden ? "0px" : `${bar.current?.offsetHeight ?? 0}px`);
+    set();
+    window.addEventListener("resize", set);
+    return () => window.removeEventListener("resize", set);
+  }, [hidden]);
 
   const overlay = isHome && !scrolled && !open;
   const tone = overlay ? "text-ivory" : "text-charcoal";
@@ -84,6 +112,7 @@ export function Header({ locale, labels, menu, close, cta, switchLabel }: Props)
   return (
     <>
       <header
+        ref={bar}
         className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,color] duration-500 ease-editorial ${tone} ${bg} ${
           hidden ? "-translate-y-full" : "translate-y-0"
         }`}
@@ -130,6 +159,7 @@ export function Header({ locale, labels, menu, close, cta, switchLabel }: Props)
               {cta}
             </Link>
             <button
+              ref={menuBtn}
               type="button"
               onClick={() => setOpen(true)}
               aria-expanded={open}
@@ -149,6 +179,8 @@ export function Header({ locale, labels, menu, close, cta, switchLabel }: Props)
       {/* Full-screen menu */}
       <div
         id="site-menu"
+        ref={menuBox}
+        inert={!open}
         role="dialog"
         aria-modal="true"
         aria-label={menu}

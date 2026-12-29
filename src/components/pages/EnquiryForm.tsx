@@ -22,10 +22,23 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
   const [path, setPath] = useState<Path>(initial);
   const showroom = params.get("type") === "showroom";
   const topicIndex = TOPICS.indexOf(params.get("topic") as (typeof TOPICS)[number]);
-  const topic = topicIndex >= 0 ? f.projectTypes[topicIndex] : "";
+  /* Kept apart, so switching roles neither invents nor loses a choice. */
+  const [projectType, setProjectType] = useState(topicIndex >= 0 ? f.projectTypes[topicIndex] : "");
+  const [objectType, setObjectType] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
+
+  /** The address follows the visible role; no personal data goes into it. */
+  function choosePath(p: Path) {
+    setPath(p);
+    const q = new URLSearchParams(window.location.search);
+    q.set("path", p);
+    const key = TOPICS[f.projectTypes.indexOf(projectType)];
+    if (p !== "developer" && key) q.set("topic", key);
+    else q.delete("topic");
+    window.history.replaceState(null, "", `${window.location.pathname}?${q}`);
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -57,7 +70,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
 
   const field =
     "w-full border-0 border-b border-charcoal/30 bg-transparent px-0 py-3 text-[1rem] text-charcoal placeholder:text-charcoal/35 focus:border-charcoal focus:outline-none focus-visible:outline-none";
-  const label = "eyebrow block text-charcoal/60";
+  const label = "eyebrow block text-charcoal/70";
   const isPro = path !== "private";
   const isDev = path === "developer";
 
@@ -135,9 +148,9 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
                   active ? "border-charcoal" : "border-charcoal/20 hover:border-charcoal/50"
                 }`}
               >
-                <input type="radio" name="path-choice" value={p} checked={active} onChange={() => setPath(p)} className="sr-only" />
+                <input type="radio" name="path-choice" value={p} checked={active} onChange={() => choosePath(p)} className="sr-only" />
                 <span className="display block text-[1.4rem] leading-tight">{f.paths[p].label}</span>
-                <span className="mt-1 block text-[0.8125rem] text-charcoal/65">{f.paths[p].text}</span>
+                <span className="mt-1 block text-[0.8125rem] text-charcoal/70">{f.paths[p].text}</span>
               </label>
             );
           })}
@@ -165,17 +178,17 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
 
         {isDev ? (
           <>
-            <Select id={id("objectType")} name="objectType" label={f.objectType} options={f.objectTypes} cls={field} required />
+            <Select key="objectType" value={objectType} onChange={setObjectType} id={id("objectType")} name="objectType" label={f.objectType} options={f.objectTypes} cls={field} required />
             <Field id={id("units")} label={f.units}>
               <input id={id("units")} name="units" type="number" min={1} inputMode="numeric" className={field} />
-              <p className="mt-2 text-[0.75rem] text-charcoal/50">{f.unitsHint}</p>
+              <p className="mt-2 text-[0.75rem] text-charcoal/70">{f.unitsHint}</p>
             </Field>
             <Select id={id("timeframe")} name="timeframe" label={f.timeframe} options={f.timeframes} cls={field} />
             <Select id={id("stage")} name="stage" label={f.stage} options={f.stages} cls={field} />
           </>
         ) : (
           <>
-            <Select id={id("type")} name="projectType" label={f.projectType} options={f.projectTypes} cls={field} defaultValue={topic} />
+            <Select key="projectType" value={projectType} onChange={setProjectType} id={id("type")} name="projectType" label={f.projectType} options={f.projectTypes} cls={field} />
             <Select id={id("stage")} name="stage" label={f.stage} options={f.stages} cls={field} />
           </>
         )}
@@ -211,7 +224,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
           accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
           className="mt-3 block w-full text-[0.875rem] text-charcoal/70 file:mr-4 file:border file:border-charcoal/30 file:bg-transparent file:px-4 file:py-2 file:text-[0.75rem] file:tracking-[0.06em] file:text-charcoal"
         />
-        <p className="mt-2 text-[0.75rem] text-charcoal/50">{f.filesHint}</p>
+        <p className="mt-2 text-[0.75rem] text-charcoal/70">{f.filesHint}</p>
       </div>
 
       {/* Honeypot: hidden from people, filled by bots. */}
@@ -232,7 +245,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
         </button>
         {errorNote}
       </div>
-      <p className="text-[0.75rem] text-charcoal/45">* {f.required}</p>
+      <p className="text-[0.75rem] text-charcoal/70">* {f.required}</p>
     </form>
   );
 }
@@ -240,7 +253,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
 function Field({ id, label, required, children }: { id: string; label: string; required?: boolean; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="eyebrow block text-charcoal/60">
+      <label htmlFor={id} className="eyebrow block text-charcoal/70">
         {label} {required && <span aria-hidden="true">*</span>}
       </label>
       {children}
@@ -255,7 +268,8 @@ function Select({
   options,
   cls,
   required = false,
-  defaultValue = "",
+  value,
+  onChange,
 }: {
   id: string;
   name: string;
@@ -263,12 +277,13 @@ function Select({
   options: string[];
   cls: string;
   required?: boolean;
-  defaultValue?: string;
+  value?: string;
+  onChange?: (v: string) => void;
 }) {
   return (
     <Field id={id} label={label} required={required}>
       <div className="relative">
-        <select id={id} name={name} required={required} defaultValue={defaultValue} className={`${cls} appearance-none pr-8`}>
+        <select id={id} name={name} required={required} {...(onChange ? { value: value ?? "", onChange: (e) => onChange(e.target.value) } : { defaultValue: "" })} className={`${cls} appearance-none pr-8`}>
           <option value="" disabled={required}>
             –
           </option>
@@ -286,7 +301,7 @@ function Select({
 
 function Caret() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 12 12" className="pointer-events-none absolute right-0 top-1/2 h-3 w-3 -translate-y-1/2 text-charcoal/60">
+    <svg aria-hidden="true" viewBox="0 0 12 12" className="pointer-events-none absolute right-0 top-1/2 h-3 w-3 -translate-y-1/2 text-charcoal/70">
       <path d="M1 4l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1" />
     </svg>
   );

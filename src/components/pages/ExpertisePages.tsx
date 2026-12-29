@@ -37,7 +37,7 @@ export function ExpertiseIndexPage({ locale }: { locale: Locale }) {
                     <div className="sm:col-span-5">
                       <RoleTag role={r} label={e.areas.roles[r].title} />
                     </div>
-                    <p className="text-[0.875rem] text-charcoal/65 sm:col-span-7">{e.areas.roles[r].text}</p>
+                    <p className="text-[0.875rem] text-charcoal/70 sm:col-span-7">{e.areas.roles[r].text}</p>
                   </li>
                 ))}
               </ul>
@@ -46,7 +46,7 @@ export function ExpertiseIndexPage({ locale }: { locale: Locale }) {
               <ol className="border-t border-charcoal/15">
                 {e.areas.items.map((a, i) => (
                   <Reveal as="li" key={a.n} delay={i * 50} className="grid gap-3 border-b border-charcoal/15 py-6 md:grid-cols-12 md:gap-6">
-                    <span className="display text-[1.3rem] text-charcoal/40 md:col-span-1">{a.n}</span>
+                    <span className="display text-[1.3rem] text-charcoal/70 md:col-span-1">{a.n}</span>
                     <div className="md:col-span-11">
                       <div className="flex flex-wrap items-baseline justify-between gap-3">
                         <h3 className="display text-h3">{a.title}</h3>
@@ -57,7 +57,7 @@ export function ExpertiseIndexPage({ locale }: { locale: Locale }) {
                   </Reveal>
                 ))}
               </ol>
-              <p className="mt-6 max-w-lg text-[0.8125rem] text-charcoal/55">{e.areas.note}</p>
+              <p className="mt-6 max-w-lg text-[0.8125rem] text-charcoal/70">{e.areas.note}</p>
             </div>
           </div>
         </Container>

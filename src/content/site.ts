@@ -619,7 +619,7 @@ export const workGroups: WorkGroup[] = [
   { id: "interiors", images: ["villa-hall", "efh-corridor", "villa-gallery", "chalet-door", "efh-switch", "villa-shelves", "villa-entrance", "villa-living", "altstadt-living", "hotel-truss", "ueberbauung58-divider", "ueberbauung58-shelf"] },
   { id: "wine", images: ["villa-wine", "efh-bar"] },
   { id: "workplace", images: ["office-shelving", "office-kitchen", "office-meeting", "office-entrance", "office-dark", "office-hall", "office-open", "office-windows"] },
-  { id: "series", images: ["ueberbauung58-living", "ueberbauung58-kitchen-l", "mfh9-08", "ueberbauung-04", "hotel-living", "mfh-09", "mfh9-10", "ueberbauung-09"] },
+  { id: "series", images: ["ueberbauung58-divider", "ueberbauung58-living", "ueberbauung58-kitchen-l", "mfh9-08", "ueberbauung-04", "hotel-living", "mfh-09", "mfh9-10", "ueberbauung-09"] },
 ];
 
 /** Homepage strip: one image per theme, linking into the work page. */

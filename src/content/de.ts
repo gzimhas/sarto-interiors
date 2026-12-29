@@ -67,7 +67,7 @@ export const de: Dictionary = {
     },
     work: {
       headline: "Was wir eingebaut haben.",
-      intro: "Vom Weinkeller in der Villa bis zum Raumteiler in 58 Wohnungen. Alle Bilder zeigen ausgeführte Arbeiten aus der Fertigung von Limani.",
+      intro: "Vom Weinkeller in der Villa bis zur Überbauung mit 58 Wohnungen. Alle Bilder zeigen ausgeführte Arbeiten aus der Fertigung von Limani.",
       cta: "Alle Arbeiten ansehen",
     },
     joint: {
@@ -549,7 +549,7 @@ export const de: Dictionary = {
       address: "Showroom und Beratung",
       email: "E-Mail",
       phone: "Telefon",
-      hours: "Nach Vereinbarung",
+      hours: "In Planung",
       showroom: "Showroom in Planung, Besuche nach Eröffnung.",
     },
     showroomCta: "Zum Showroom",

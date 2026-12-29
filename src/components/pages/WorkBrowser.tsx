@@ -1,28 +1,47 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Group = { id: string; title: string; count: number; content: ReactNode };
 
 /**
  * Element filter for the work page. All groups by default; a choice shows one
- * group. Links from the homepage (#wine, #series ...) open with that group.
+ * group. Links open a group (#series) or one photograph in it
+ * (#series/ueberbauung58-divider). Scrolling waits until the filter is applied,
+ * otherwise the browser keeps a position far below the shortened list.
  * Without JavaScript every group is shown.
  */
 export function WorkBrowser({ groups, label, all }: { groups: Group[]; label: string; all: string }) {
   const [active, setActive] = useState<string | null>(null);
+  const [target, setTarget] = useState<{ group: string; image?: string } | null>(null);
+  const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fromHash = () => {
-      const id = window.location.hash.slice(1);
-      if (groups.some((g) => g.id === id)) setActive(id);
+      const [id, image] = decodeURIComponent(window.location.hash.slice(1)).split("/");
+      if (!groups.some((g) => g.id === id)) return;
+      setActive(id);
+      setTarget({ group: id, image });
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
   }, [groups]);
 
+  useEffect(() => {
+    if (!target || active !== target.group) return;
+    const frame = requestAnimationFrame(() => {
+      const figure = target.image
+        ? list.current?.querySelector<HTMLElement>(`[data-work="${CSS.escape(target.image)}"]`)
+        : null;
+      (figure ?? list.current)?.scrollIntoView({ block: "start", behavior: "instant" });
+      figure?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active, target]);
+
   const choose = (id: string | null) => {
+    setTarget(null);
     setActive(id);
     const url = id ? `#${id}` : window.location.pathname + window.location.search;
     window.history.replaceState(null, "", url);
@@ -36,9 +55,9 @@ export function WorkBrowser({ groups, label, all }: { groups: Group[]; label: st
 
   return (
     <>
-      <nav aria-label={label} className="sticky top-0 z-30 border-b border-charcoal/10 bg-ivory/95 backdrop-blur-[2px]">
+      <nav aria-label={label} className="sticky top-[var(--header-offset,0px)] z-30 border-b transition-[top] duration-500 ease-editorial border-charcoal/10 bg-ivory/95 backdrop-blur-[2px]">
         <div className="mx-auto flex w-full max-w-[1480px] items-center gap-2 overflow-x-auto px-gutter py-3 [scrollbar-width:none]">
-          <span className="mr-2 hidden shrink-0 text-[0.8125rem] text-charcoal/55 md:inline">{label}</span>
+          <span className="mr-2 hidden shrink-0 text-[0.8125rem] text-charcoal/70 md:inline">{label}</span>
           <button type="button" className={chip(active === null)} aria-pressed={active === null} onClick={() => choose(null)}>
             {all}
           </button>
@@ -56,7 +75,7 @@ export function WorkBrowser({ groups, label, all }: { groups: Group[]; label: st
           ))}
         </div>
       </nav>
-      <div id="work-list" className="scroll-mt-16">
+      <div id="work-list" ref={list} className="scroll-mt-36">
         {groups
           .filter((g) => active === null || g.id === active)
           .map((g) => (

@@ -73,7 +73,7 @@ export function DevelopersPage({ locale }: { locale: Locale }) {
           <ul className="grid gap-x-10 gap-y-10 border-t border-charcoal/15 pt-12 sm:grid-cols-2 lg:grid-cols-3">
             {d.themes.map((th, i) => (
               <Reveal as="li" key={th.title} delay={i * 60}>
-                <span className="display text-[1.2rem] text-charcoal/45">0{i + 1}</span>
+                <span className="display text-[1.2rem] text-charcoal/70">0{i + 1}</span>
                 <h3 className="display mt-2 text-h3">{th.title}</h3>
                 <p className="mt-3 max-w-sm text-[0.9375rem] text-charcoal/75">{th.text}</p>
               </Reveal>

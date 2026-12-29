@@ -44,11 +44,11 @@ function WorkFigure({ id, locale, index }: { id: string; locale: Locale; index: 
   const sizes = wide ? "(min-width:768px) 58vw, 100vw" : "(min-width:768px) 36vw, 100vw";
   return (
     <Reveal as="li" delay={(index % 3) * 80} className={slot(index)}>
-      <figure>
+      <figure data-work={id} tabIndex={-1} className="scroll-mt-40 focus:outline-none">
         <EditorialImage id={id} locale={locale} ratio={ratio} sizes={sizes} />
         <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
           <span className="text-[0.875rem] text-charcoal/75">{workCaption(id, locale)}</span>
-          <span className="eyebrow text-charcoal/40">{workContext(id, locale)}</span>
+          <span className="eyebrow text-charcoal/70">{workContext(id, locale)}</span>
         </figcaption>
       </figure>
     </Reveal>

@@ -28,7 +28,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
               <Eyebrow>{c.direct.headline}</Eyebrow>
               <dl className="mt-6 space-y-5 text-[0.9375rem]">
                 <div>
-                  <dt className="text-charcoal/50">{c.direct.address}</dt>
+                  <dt className="text-charcoal/70">{c.direct.address}</dt>
                   <dd>
                     SARTO · {site.legalEntity}
                     <br />
@@ -36,10 +36,10 @@ export function ContactPage({ locale }: { locale: Locale }) {
                     <br />
                     {a.zip} {a.city}
                   </dd>
-                  <dd className="mt-1 text-[0.8125rem] text-charcoal/55">{c.direct.showroom}</dd>
+                  <dd className="mt-1 text-[0.8125rem] text-charcoal/70">{c.direct.showroom}</dd>
                 </div>
                 <div>
-                  <dt className="text-charcoal/50">{c.direct.email}</dt>
+                  <dt className="text-charcoal/70">{c.direct.email}</dt>
                   <dd>
                     <a href={`mailto:${site.contact.email}`} className="link-line [overflow-wrap:anywhere]">
                       {site.contact.email.split("@")[0]}@<wbr />
@@ -49,12 +49,12 @@ export function ContactPage({ locale }: { locale: Locale }) {
                 </div>
                 {site.contact.phone !== "TO_VERIFY" && (
                   <div>
-                    <dt className="text-charcoal/50">{c.direct.phone}</dt>
+                    <dt className="text-charcoal/70">{c.direct.phone}</dt>
                     <dd>{v(site.contact.phone)}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-charcoal/50">{t.nav.labels.showroom}</dt>
+                  <dt className="text-charcoal/70">{t.nav.labels.showroom}</dt>
                   <dd>
                     {c.direct.hours}
                     <br />

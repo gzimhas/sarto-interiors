@@ -61,7 +61,7 @@ export function CraftPage({ locale }: { locale: Locale }) {
           <ol className="grid gap-x-8 gap-y-10 border-t border-charcoal/15 pt-10 sm:grid-cols-2 lg:grid-cols-5">
             {c.production.steps.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 60}>
-                <span className="display text-[1.4rem] text-charcoal/45">0{i + 1}</span>
+                <span className="display text-[1.4rem] text-charcoal/70">0{i + 1}</span>
                 <h3 className="display mt-3 text-[1.45rem] leading-tight">{s.title}</h3>
                 <p className="mt-3 text-[0.9375rem] text-charcoal/70">{s.text}</p>
               </Reveal>

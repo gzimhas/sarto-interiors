@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
    ------------------------------------------------------------------ */
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`eyebrow text-charcoal/55 ${className}`}>{children}</p>;
+  return <p className={`eyebrow text-charcoal/70 ${className}`}>{children}</p>;
 }
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {

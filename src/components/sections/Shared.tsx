@@ -43,7 +43,7 @@ export function ExpertiseGrid({
 const roleTone: Record<ServiceRole, string> = {
   crafted: "border-walnut text-walnut",
   designed: "border-charcoal/50 text-charcoal/80",
-  delivered: "border-taupe text-charcoal/60",
+  delivered: "border-taupe text-charcoal/70",
 };
 
 export function RoleTag({ role, label, dark = false }: { role: ServiceRole; label: string; dark?: boolean }) {
@@ -65,7 +65,7 @@ export function RoleTag({ role, label, dark = false }: { role: ServiceRole; labe
 export function ProcessList({ steps, note, tone = "ivory" }: { steps: ProcessStep[]; note?: string; tone?: "ivory" | "cocoa" }) {
   const line = tone === "cocoa" ? "border-ivory/15" : "border-charcoal/15";
   const muted = tone === "cocoa" ? "text-ivory/65" : "text-charcoal/70";
-  const num = tone === "cocoa" ? "text-ivory/40" : "text-charcoal/45";
+  const num = tone === "cocoa" ? "text-ivory/40" : "text-charcoal/70";
   return (
     <div>
       <ol className={`border-t ${line}`}>
@@ -85,7 +85,7 @@ export function ProcessList({ steps, note, tone = "ivory" }: { steps: ProcessSte
 /* ---------------- Facts strip ---------------- */
 export function FactsStrip({ facts, tone = "ivory" }: { facts: { value: string; label: string }[]; tone?: "ivory" | "cocoa" }) {
   const line = tone === "cocoa" ? "border-ivory/15" : "border-charcoal/15";
-  const muted = tone === "cocoa" ? "text-ivory/60" : "text-charcoal/60";
+  const muted = tone === "cocoa" ? "text-ivory/60" : "text-charcoal/70";
   return (
     <dl className={`grid grid-cols-2 border-t ${line} md:grid-cols-4`}>
       {facts.map((f, i) => (
@@ -113,7 +113,7 @@ export function ZoneList({ zones, locale, compact = false }: { zones: ShowroomZo
           )}
           <div className="mt-5 flex items-baseline justify-between gap-4">
             <h3 className="display text-[1.5rem] leading-tight">{z.title}</h3>
-            {z.area && <span className="eyebrow shrink-0 text-charcoal/45">{z.area}</span>}
+            {z.area && <span className="eyebrow shrink-0 text-charcoal/70">{z.area}</span>}
           </div>
           <p className="mt-2 text-[0.9375rem] text-charcoal/70">{z.text}</p>
         </Reveal>
@@ -134,7 +134,7 @@ export function WorkStrip({ locale }: { locale: Locale }) {
         return (
           <Reveal as="li" key={w.image} delay={i * 80} className={col}>
             <article>
-              <Link href={`${href(locale, "projects")}#${w.group}`} className="group block">
+              <Link href={`${href(locale, "projects")}#${w.group}/${w.image}`} className="group block">
                 <div className="overflow-hidden">
                   <EditorialImage
                     id={w.image}
@@ -146,7 +146,7 @@ export function WorkStrip({ locale }: { locale: Locale }) {
                 </div>
                 <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <h3 className="display text-h3">{t.projects.groups[w.group].title}</h3>
-                  <p className="eyebrow text-charcoal/45">{workContext(w.image, locale)}</p>
+                  <p className="eyebrow text-charcoal/70">{workContext(w.image, locale)}</p>
                 </div>
                 <p className="mt-2 max-w-md text-[0.9375rem] text-charcoal/70">{workCaption(w.image, locale)}</p>
               </Link>

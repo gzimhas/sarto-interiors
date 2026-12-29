@@ -65,7 +65,7 @@ export const en: Dictionary = {
     },
     work: {
       headline: "What we have built.",
-      intro: "From a wine cellar in a villa to a room divider in 58 apartments. Every image shows finished work from Limani's workshop.",
+      intro: "From a wine cellar in a villa to a development with 58 apartments. Every image shows finished work from Limani's workshop.",
       cta: "See all work",
     },
     joint: {
@@ -547,7 +547,7 @@ export const en: Dictionary = {
       address: "Showroom and consultation",
       email: "Email",
       phone: "Phone",
-      hours: "By appointment",
+      hours: "In planning",
       showroom: "Showroom in planning, visits after opening.",
     },
     showroomCta: "To the showroom",

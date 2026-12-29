@@ -20,7 +20,7 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
           <Reveal>
             <EditorialImage id="showroom-axo" locale={locale} ratio="2 / 1" sizes="100vw" priority />
           </Reveal>
-          <p className="mt-5 max-w-2xl text-[0.8125rem] text-charcoal/55">{s.status}</p>
+          <p className="mt-5 max-w-2xl text-[0.8125rem] text-charcoal/70">{s.status}</p>
           <div className="mt-16">
             <FactsStrip facts={s.facts} />
           </div>
@@ -46,7 +46,7 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
               <div className="relative w-full overflow-hidden border border-charcoal/10 bg-white" style={{ aspectRatio: "2404 / 865" }}>
                 <Image src="/images/showroom-plan.jpg" alt={s.planCaption} fill sizes="100vw" className="object-contain" />
               </div>
-              <figcaption className="mt-4 text-[0.75rem] text-charcoal/55">{s.planCaption}</figcaption>
+              <figcaption className="mt-4 text-[0.75rem] text-charcoal/70">{s.planCaption}</figcaption>
             </figure>
           </Reveal>
 
