@@ -68,6 +68,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
         <div className="mt-20 flex flex-col-reverse items-start justify-between gap-6 border-t border-ivory/15 pt-6 text-[0.75rem] text-ivory/50 sm:flex-row sm:items-center">
           <div className="space-y-1">
+            <p className="max-w-xl">{t.footer.pictures}</p>
             <p>{t.footer.entity}</p>
             <p>
               © {year} {site.legalEntity}. {t.footer.rights} <span className="italic">{t.footer.limani}</span>

@@ -191,43 +191,71 @@
 
 /* ------------------------------------------------------------------
    Leitmotiv «Vom Strich zur Fuge» (homepage v6).
-   One page-load moment (hero line) and one scroll scene (LineToJoint).
-   Both collapse to a still image with reduced motion.
+   One scroll scene (LineToJoint). It collapses to a still image with reduced motion.
    ------------------------------------------------------------------ */
 @layer components {
-.hero-lead,
-.hero-joint {
-  position: absolute;
-  width: 1px;
-  background: var(--color-taupe);
-  transform-origin: top center;
-  pointer-events: none;
-}
-.hero-lead {
-  height: 3.5rem;
-  transform: scaleY(0);
-  animation: line-draw 700ms var(--ease-editorial) 250ms forwards;
-}
-@media (min-width: 48rem) {
-  .hero-lead { height: 12vh; }
-}
-.hero-joint {
-  transform: scaleY(0);
-  animation:
-    line-draw 1100ms var(--ease-editorial) 950ms forwards,
-    line-handover 1200ms ease-in-out 2700ms forwards;
-}
-@keyframes line-draw { to { transform: scaleY(1); } }
-@keyframes line-handover { to { opacity: 0; } }
-
 .joint-scene path,
 .joint-scene line,
 .joint-scene polyline {
   vector-effect: non-scaling-stroke;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-lead { transform: none; animation: none; }
-  .hero-joint { display: none; }
 }
+
+/* ------------------------------------------------------------------
+   Showroom tour. The frame is a size container: the scene always covers
+   it, and what does not fit in width can be scrolled (looking around).
+   ------------------------------------------------------------------ */
+.tour-frame {
+  position: relative;
+  height: min(78svh, 56vw);
+  min-height: 27rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  container-type: size;
+}
+.tour-backdrop { position: absolute; inset: -4rem; z-index: -1; background-size: cover; background-position: center; filter: blur(38px) brightness(0.28) saturate(0.8); }
+.tour-frame::-webkit-scrollbar { display: none; }
+.tour-scene {
+  position: relative;
+  aspect-ratio: var(--r);
+  height: 100cqh;
+  margin-inline: auto;
+  overflow: clip; /* labels near the edge must not lengthen the scroll area */
+}
+/* Landscape pictures fill the width; portrait ones stand on the dark ground. */
+@container (min-aspect-ratio: 1/1) {
+  .tour-scene {
+    --w: max(100cqh * var(--r), min(100cqw, 100cqh * var(--r) * var(--z)));
+    width: var(--w);
+    height: auto;
+    margin-top: calc((100cqh - var(--w) / var(--r)) / 2);
+  }
+}
+.tour-arrive { animation: tour-arrive 900ms var(--ease-editorial); }
+.tour-leaving { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; background: transparent; animation: tour-out 850ms ease-in forwards; }
+.tour-walk { animation: tour-walk 850ms cubic-bezier(0.5, 0, 0.75, 0.6) forwards; }
+@keyframes tour-arrive { from { transform: scale(1.05); } to { transform: none; } }
+@keyframes tour-out { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tour-walk { to { transform: scale(2.1); } }
+
+.tour-exit, .tour-touch { position: absolute; z-index: 2; transform: translate(-50%, -50%); cursor: pointer; white-space: nowrap; font-size: 0.875rem; }
+.tour-exit { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; min-width: 3rem; color: var(--color-ivory); }
+.tour-exit[data-side="left"] { align-items: flex-start; transform: translate(-1.5rem, -50%); }
+.tour-exit[data-side="right"] { align-items: flex-end; transform: translate(calc(-100% + 1.5rem), -50%); }
+.tour-dot { width: 2.75rem; height: 2.75rem; border: 1.5px solid var(--color-ivory); border-radius: 50%; background: rgba(32, 25, 21, 0.45); display: grid; place-items: center; transition: background 300ms, transform 300ms; }
+.tour-dot::after { content: ""; width: 0.6rem; height: 0.6rem; border: solid var(--color-ivory); border-width: 1.5px 0 0 1.5px; transform: translateY(0.12rem) rotate(45deg); }
+.tour-exit:hover .tour-dot { background: var(--color-walnut); transform: scale(1.08); }
+.tour-name { background: rgba(32, 25, 21, 0.82); padding: 0.25rem 0.6rem; }
+.tour-touch { background: var(--color-ivory); color: var(--color-charcoal); padding: 0.65rem 1rem; box-shadow: 0 2px 14px rgba(32, 25, 21, 0.35); }
+.tour-touch:hover { background: var(--color-taupe-soft); }
+.tour-exit:focus-visible, .tour-touch:focus-visible { outline: 2px solid var(--color-ivory); outline-offset: 4px; }
+.tour-pin { position: absolute; width: 1.75rem; height: 1.75rem; transform: translate(-50%, -50%); display: grid; place-items: center; cursor: pointer; }
+.tour-pin::before { content: ""; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--color-cocoa); background: var(--color-ivory); transition: transform 300ms, background 300ms; }
+.tour-pin[data-seen]::before { background: var(--color-taupe); }
+.tour-pin[data-here]::before { background: var(--color-walnut); transform: scale(1.6); box-shadow: 0 0 0 4px rgba(107, 74, 53, 0.3); }
+@media (prefers-reduced-motion: reduce) {
+  .tour-arrive, .tour-walk { animation: none; }
+  .tour-leaving { animation-duration: 250ms; }
 }

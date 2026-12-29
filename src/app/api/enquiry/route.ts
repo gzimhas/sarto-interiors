@@ -80,6 +80,7 @@ export async function POST(req: Request) {
     phone: str("phone"),
     company: str("company"),
     location,
+    need: str("need"),
     projectType: str("projectType"),
     objectType: str("objectType"),
     units: str("units"),

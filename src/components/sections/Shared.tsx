@@ -5,7 +5,7 @@ import { Action, Container, Eyebrow, Section } from "../ui";
 import type { Locale } from "@/lib/i18n";
 import { expertiseHref, href, type ExpertiseKey } from "@/lib/routes";
 import { getDictionary, workCaption, workContext, workHighlights } from "@/content";
-import type { ProcessStep, Project, ServiceRole, ShowroomZone } from "@/content/types";
+import type { ProcessStep, ShowroomZone } from "@/content/types";
 
 /* ---------------- Expertise grid (home + expertise index) ---------------- */
 export function ExpertiseGrid({
@@ -39,25 +39,19 @@ export function ExpertiseGrid({
   );
 }
 
-/* ---------------- Role tag (Crafted by us / Designed with us / Delivered together) ---------------- */
-const roleTone: Record<ServiceRole, string> = {
-  crafted: "border-walnut text-walnut",
-  designed: "border-charcoal/50 text-charcoal/80",
-  delivered: "border-taupe text-charcoal/70",
-};
-
-export function RoleTag({ role, label, dark = false }: { role: ServiceRole; label: string; dark?: boolean }) {
-  const tone = dark
-    ? role === "crafted"
-      ? "border-ivory/80 text-ivory"
-      : role === "designed"
-        ? "border-ivory/50 text-ivory/80"
-        : "border-ivory/30 text-ivory/60"
-    : roleTone[role];
+/* ---------------- The offer in four parts (expertise page) ---------------- */
+export function OfferList({ locale }: { locale: Locale }) {
+  const { items } = getDictionary(locale).expertise.areas;
   return (
-    <span className={`eyebrow inline-block border px-2 py-1 text-[0.6rem] ${tone}`}>
-      {label}
-    </span>
+    <ul className="border-t border-charcoal/20">
+      {items.map((a) => (
+        <li key={a.label} className="grid gap-3 border-b border-charcoal/20 py-8 md:grid-cols-12 md:gap-8">
+          <p className="text-[0.875rem] text-walnut md:col-span-3 md:pt-2">{a.label}</p>
+          <h2 className="display text-h3 md:col-span-4">{a.title}</h2>
+          <p className="max-w-xl text-[1rem] text-charcoal/80 md:col-span-5">{a.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -79,22 +73,6 @@ export function ProcessList({ steps, note, tone = "ivory" }: { steps: ProcessSte
       </ol>
       {note && <p className={`mt-6 max-w-2xl text-[0.8125rem] ${muted}`}>{note}</p>}
     </div>
-  );
-}
-
-/* ---------------- Facts strip ---------------- */
-export function FactsStrip({ facts, tone = "ivory" }: { facts: { value: string; label: string }[]; tone?: "ivory" | "cocoa" }) {
-  const line = tone === "cocoa" ? "border-ivory/15" : "border-charcoal/15";
-  const muted = tone === "cocoa" ? "text-ivory/60" : "text-charcoal/70";
-  return (
-    <dl className={`grid grid-cols-2 border-t ${line} md:grid-cols-4`}>
-      {facts.map((f, i) => (
-        <Reveal as="div" key={f.label} delay={i * 60} className={`border-b ${line} py-8 pr-6 ${i % 2 === 1 ? "pl-6 md:pl-0" : ""} md:border-b-0 md:border-r md:last:border-r-0 md:pl-6 md:first:pl-0`}>
-          <dd className="display text-[2.6rem] leading-none md:text-[3.2rem]">{f.value}</dd>
-          <dt className={`mt-3 text-[0.8125rem] ${muted}`}>{f.label}</dt>
-        </Reveal>
-      ))}
-    </dl>
   );
 }
 

@@ -43,6 +43,23 @@ export function ProfessionalsPage({ locale }: { locale: Locale }) {
         </Container>
       </Section>
 
+      {/* Workshop drawing, shown on one real planning question */}
+      <Section>
+        <Container>
+          <div className="grid gap-10 md:grid-cols-12 md:items-center">
+            <figure className="md:col-span-7">
+              <EditorialImage id="sr-kueche-ansicht" locale={locale} ratio="3 / 2" sizes="(min-width:768px) 58vw, 100vw" />
+              <figcaption className="mt-3 text-[0.75rem] text-charcoal/70">{p.example.caption}</figcaption>
+            </figure>
+            <div className="md:col-span-4 md:col-start-9">
+              <Eyebrow>{p.example.eyebrow}</Eyebrow>
+              <h2 className="mt-6 text-h2">{p.example.headline}</h2>
+              <p className="mt-6 text-[1rem] text-charcoal/80">{p.example.text}</p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       <Section tone="cocoa">
         <Container>
           <Reveal className="mb-12">

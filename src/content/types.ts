@@ -63,8 +63,10 @@ export type Project = {
 
 export type ProcessStep = { n: string; title: string; text: string };
 
-/** Transparency model: what SARTO does itself, with partners, or delivers together. */
-export type ServiceRole = "crafted" | "designed" | "delivered";
+/** Two states of the same room, switched by one button. */
+export type Swap = { title: string; text: string; open: string; close: string };
+/** Picture with label, title and text. */
+export type PictureCard = { label: string; title: string; text: string; image: string };
 
 export type ExpertiseEntry = {
   key: ExpertiseKey;
@@ -112,6 +114,9 @@ export type ContactFields = {
   scopes: string[];
   timeframe: string;
   timeframes: string[];
+  /** Furniture only, further fittings, complete interior, or open. */
+  need: string;
+  needs: string[];
   message: string;
   messageHint: string;
   files: string;
@@ -169,7 +174,25 @@ export type Dictionary = {
     pendingNote: string;
   };
   home: {
-    hero: { headline: string; sub: string; primary: string; secondary: string };
+    hero: {
+      eyebrow: string;
+      headline: string;
+      headline2: string;
+      sub: string;
+      primary: string;
+      secondary: string;
+      cards: PictureCard[];
+      closing: string[];
+    };
+    bath: {
+      headline: string;
+      switchLabel: string;
+      piece: { tab: string; text: string; cta: string };
+      room: { tab: string; text: string; cta: string };
+      partsLabel: string;
+      parts: { key: string; title: string; text: string }[];
+      caption: string;
+    };
     work: { headline: string; intro: string; cta: string };
     joint: {
       headline: string;
@@ -188,6 +211,7 @@ export type Dictionary = {
     showroom: { headline: string; text: string; status: string; cta: string };
     final: { headline: string; copy: string; primary: string; secondary: string; tertiary: string };
   };
+  swaps: { office: Swap; consultation: Swap };
   projects: {
     eyebrow: string;
     headline: string;
@@ -205,6 +229,7 @@ export type Dictionary = {
     eyebrow: string;
     headline: string;
     intro: string;
+    series: { headline: string; text: string; cards: PictureCard[]; caption: string };
     entries: ExpertiseEntry[];
     detailCta: string;
     otherLabel: string;
@@ -214,9 +239,8 @@ export type Dictionary = {
       label: string;
       headline: string;
       intro: string;
-      roles: Record<ServiceRole, { title: string; text: string }>;
-      items: { n: string; title: string; text: string; role: ServiceRole }[];
-      note: string;
+      items: { label: string; title: string; text: string }[];
+      cta: string;
     };
   };
   professionals: {
@@ -225,6 +249,7 @@ export type Dictionary = {
     lede: string;
     intro: string[];
     pillars: { title: string; text: string }[];
+    example: { eyebrow: string; headline: string; text: string; caption: string };
     collaboration: { eyebrow: string; headline: string; steps: ProcessStep[] };
     cta: { headline: string; text: string; button: string };
   };
@@ -233,6 +258,21 @@ export type Dictionary = {
     headline: string;
     lede: string;
     intro: string[];
+    variants: {
+      eyebrow: string;
+      headline: string;
+      text: string;
+      switchLabel: string;
+      options: { tab: string; name: string; rows: string[]; price: string }[];
+      changesLabel: string;
+      changes: string[];
+      priceLabel: string;
+      sameLabel: string;
+      same: string[];
+      note: string;
+      cta: string;
+      drawing: string;
+    };
     segmentsLabel: string;
     segments: { key: string; title: string; text: string; points: string[]; image: string }[];
     themesLabel: string;
@@ -263,18 +303,12 @@ export type Dictionary = {
     headline: string;
     lede: string;
     status: string;
-    factsLabel: string;
-    facts: { value: string; label: string }[];
+    choices: { title: string; text: string }[];
+    movingLabel: string;
     zonesLabel: string;
     zones: ShowroomZone[];
-    planLabel: string;
-    planCaption: string;
-    materialsLabel: string;
-    materials: string[];
-    partnersLabel: string;
-    partners: string[];
-    experience: { headline: string; text: string[] };
-    visit: { headline: string; text: string; button: string; addressLabel: string; mapLabel: string };
+    terrace: string;
+    visit: { headline: string; text: string; button: string; project: string; addressLabel: string; mapLabel: string };
   };
   contact: {
     eyebrow: string;
@@ -297,5 +331,6 @@ export type Dictionary = {
     rights: string;
     limani: string;
     entity: string;
+    pictures: string;
   };
 };

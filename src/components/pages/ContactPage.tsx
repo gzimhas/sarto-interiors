@@ -21,7 +21,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
           <div className="grid gap-16 border-t border-charcoal/15 pt-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <Suspense fallback={null}>
-                <EnquiryForm locale={locale} f={c.form} />
+                <EnquiryForm locale={locale} f={c.form} rooms={Object.fromEntries(t.showroom.zones.map((z) => [z.id, z.title]))} />
               </Suspense>
             </div>
             <aside className="lg:col-span-4 lg:col-start-9">

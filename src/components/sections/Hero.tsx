@@ -1,72 +1,53 @@
-import Image from "next/image";
 import Link from "next/link";
+import { EditorialImage } from "../EditorialImage";
+import { getDictionary } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
-import { getDictionary, images } from "@/content";
 
 /**
- * Hero v6: the claim beside a finished piece of work.
- *
- * The one page-load moment of the site: a drafting line drops from above the
- * photograph and runs down the joint between two oak doors, then the part over
- * the photograph fades and the real joint remains («Vom Strich zur Fuge»).
- *
- * The photograph is shown uncropped (4:3, same as the file), so the joint
- * position in percent holds at every width. Measured on efh-wardrobe.jpg
- * (1600 x 1200): joint at x 936 to 940, doors from y 304 to 1120.
+ * Hero v7 (29.12.2026): joinery first.
+ * One sentence of offer, then two finished kitchens side by side: the one-off
+ * for a house and the series for a development. Both are photographs.
  */
-const PHOTO = "efh-wardrobe";
-const JOINT = { x: 58.6, top: 25.3, bottom: 6.7 }; // percent of the photograph
-
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).home.hero;
-  const photo = images[PHOTO];
-
   return (
-    <section className="relative overflow-hidden bg-cocoa text-ivory">
-      <div className="mx-auto grid w-full max-w-[1480px] px-gutter pb-14 pt-32 md:min-h-[100svh] md:grid-cols-12 md:items-end md:gap-x-8 md:pb-20 md:pt-40">
-        <div className="md:col-span-5 md:pb-10">
-          <h1 className="text-hero max-w-[9ch]">{t.headline}</h1>
-          <p className="mt-8 max-w-sm text-[1.0625rem] leading-relaxed text-ivory/80">{t.sub}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href={href(locale, "projects")} className="link-line text-[0.9375rem] font-medium">
+    <section className="bg-cocoa text-ivory">
+      <div className="mx-auto w-full max-w-[1480px] px-gutter pb-14 pt-28 md:pb-20 md:pt-36">
+        <p className="eyebrow text-ivory/75">{t.eyebrow}</p>
+        <h1 className="mt-5 text-h1">
+          {t.headline} <span className="block italic">{t.headline2}</span>
+        </h1>
+        <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-end">
+          <p className="max-w-2xl text-[1.0625rem] leading-relaxed text-ivory/85 md:col-span-7">{t.sub}</p>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-5 md:justify-end">
+            <Link href={href(locale, "contact")} className="border border-ivory bg-ivory px-6 py-3.5 text-[0.875rem] font-medium text-charcoal transition-colors hover:bg-transparent hover:text-ivory">
               {t.primary}
             </Link>
-            <Link
-              href={href(locale, "contact")}
-              className="border border-ivory/50 px-5 py-3 text-[0.8125rem] tracking-[0.04em] transition-colors hover:border-ivory hover:bg-ivory/10 focus-visible:border-ivory"
-            >
+            <Link href={href(locale, "projects")} className="link-line text-[0.9375rem] font-medium">
               {t.secondary}
             </Link>
           </div>
         </div>
 
-        <figure className="relative mt-20 md:col-span-7 md:-mr-gutter md:mt-0">
-          <div className="relative w-full bg-cocoa-soft" style={{ aspectRatio: "4 / 3" }}>
-            {photo?.src && (
-              <Image
-                src={photo.src}
-                alt={photo.alt[locale]}
-                fill
-                priority
-                sizes="(min-width:768px) 60vw, 100vw"
-                className="object-cover"
-              />
-            )}
-            {/* Drafting line above the photograph, kept after the sequence. */}
-            <span
-              aria-hidden="true"
-              className="hero-lead"
-              style={{ left: `calc(${JOINT.x}% - 0.5px)`, bottom: "100%" }}
-            />
-            {/* The same line over the photograph: drawn, then handed over to the real joint. */}
-            <span
-              aria-hidden="true"
-              className="hero-joint"
-              style={{ left: `calc(${JOINT.x}% - 0.5px)`, top: 0, bottom: `${JOINT.bottom}%` }}
-            />
-          </div>
-        </figure>
+        <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {t.cards.map((c) => (
+            <li key={c.image}>
+              <EditorialImage id={c.image} locale={locale} ratio="4 / 3" sizes="(min-width:768px) 50vw, 100vw" priority settle={false} />
+              <p className="mt-5 text-[0.8125rem] text-taupe">{c.label}</p>
+              <h2 className="display mt-2 text-h3">{c.title}</h2>
+              <p className="mt-3 max-w-lg text-[0.9375rem] text-ivory/80">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p className="display mt-14 border-t border-ivory/20 pt-8 text-h3 italic">
+          {t.closing.map((l) => (
+            <span key={l} className="block">
+              {l}
+            </span>
+          ))}
+        </p>
       </div>
     </section>
   );

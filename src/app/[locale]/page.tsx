@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BathSwitch, SwapView } from "@/components/Interactive";
 import { Hero } from "@/components/sections/Hero";
 import { LineToJoint } from "@/components/sections/LineToJoint";
 import { ExpertiseGrid, FinalCta, PathsGrid, WorkStrip } from "@/components/sections/Shared";
 import { Action, Container, Section } from "@/components/ui";
-import { getDictionary, images } from "@/content";
+import { getDictionary, images, picture } from "@/content";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
@@ -29,9 +30,9 @@ const jointLabels = {
 } as const;
 
 /**
- * Homepage v6 (Dec 2026): proof first.
- * Hero with a finished piece · experience · work · «Vom Strich zur Fuge» ·
- * product worlds in photographs · three ways in · showroom · contact.
+ * Homepage v7 (29.12.2026): joinery first, the complete interior as an extra.
+ * Hero with two finished kitchens · experience · one piece or the whole
+ * bathroom · work · «Vom Strich zur Fuge» · offer · three ways in · showroom.
  */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -63,8 +64,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Container>
       </section>
 
-      {/* Work: proof before promise */}
+      {/* One piece, or the whole room */}
       <Section>
+        <Container>
+          <BathSwitch t={h.bath} piece={picture("sr-bad-moebel", locale)} room={picture("sr-bad-raum", locale)} contact={href(locale, "contact")} />
+        </Container>
+      </Section>
+
+      {/* Work: proof before promise */}
+      <Section tone="ivory-deep">
         <Container>
           <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
             <h2 className="text-h2 md:col-span-6">{h.work.headline}</h2>
@@ -113,10 +121,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Section tone="ivory-deep">
         <Container>
           <div className="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
-            <h2 className="text-h2 md:col-span-6">{h.expertise.headline}</h2>
-            <p className="max-w-md text-[0.9375rem] text-charcoal/70 md:col-span-5 md:col-start-8">{h.expertise.intro}</p>
+            <h2 className="text-h2 md:col-span-6">{t.expertise.areas.headline}</h2>
+            <p className="max-w-md text-[0.9375rem] text-charcoal/70 md:col-span-5 md:col-start-8">{t.expertise.areas.intro}</p>
           </div>
           <ExpertiseGrid locale={locale} ctaLabel={h.expertise.cta} images={expertisePhotos} />
+          <ul className="mt-16 grid gap-x-8 gap-y-6 border-t border-charcoal/20 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+            {t.expertise.areas.items.map((a) => (
+              <li key={a.label}>
+                <p className="text-[0.8125rem] text-walnut">{a.label}</p>
+                <p className="mt-1 max-w-[16rem] text-[1rem] leading-snug">{a.title}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10">
+            <Action href={href(locale, "expertise")}>{t.expertise.areas.cta}</Action>
+          </div>
         </Container>
       </Section>
 
@@ -128,19 +147,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Container>
       </Section>
 
-      {/* Showroom: one honest line until it opens */}
-      <section className="bg-ivory-deep py-14 text-charcoal md:py-16">
-        <Container className="grid gap-6 md:grid-cols-12 md:items-baseline">
-          <h2 className="display text-h3 md:col-span-4">{h.showroom.headline}</h2>
-          <div className="md:col-span-5">
-            <p className="text-[0.9375rem] text-charcoal/80">{h.showroom.text}</p>
-            <p className="mt-2 text-[0.8125rem] text-charcoal/70">{h.showroom.status}</p>
-          </div>
-          <div className="md:col-span-3 md:justify-self-end">
-            <Action href={href(locale, "showroom")}>{h.showroom.cta}</Action>
+      {/* Showroom: a wall to open, clearly labelled as planned */}
+      <Section tone="ivory-deep">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-4">
+              <h2 className="text-h2">{h.showroom.headline}</h2>
+              <p className="mt-6 max-w-md text-[1.0625rem] text-charcoal/85">{h.showroom.text}</p>
+              <p className="mt-4 max-w-md text-[0.875rem] text-charcoal/70">{h.showroom.status}</p>
+              <Action href={`${href(locale, "showroom")}#rundgang`} className="mt-8">
+                {h.showroom.cta}
+              </Action>
+            </div>
+            <div className="lg:col-span-8">
+              <SwapView t={t.swaps.office} closed={picture("sr-buero-geschlossen", locale)} open={picture("sr-buero-offen", locale)} ratio="1670 / 941" sizes="(min-width:1024px) 66vw, 100vw" />
+            </div>
           </div>
         </Container>
-      </section>
+      </Section>
 
       <FinalCta
         locale={locale}

@@ -1,4 +1,5 @@
 import { EditorialImage } from "../EditorialImage";
+import { VariantCompare } from "../Interactive";
 import { Reveal } from "../Reveal";
 import { PageIntro, ProcessList } from "../sections/Shared";
 import { Action, Container, Eyebrow, Section } from "../ui";
@@ -34,6 +35,20 @@ export function DevelopersPage({ locale }: { locale: Locale }) {
           </div>
         </Container>
       </div>
+
+      {/* Same plan, two specifications: what an extra costs per apartment */}
+      <Section tone="ivory-deep">
+        <Container>
+          <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-6">
+              <Eyebrow>{d.variants.eyebrow}</Eyebrow>
+              <h2 className="mt-6 text-h2">{d.variants.headline}</h2>
+            </div>
+            <p className="max-w-lg text-[1rem] text-charcoal/80 md:col-span-6">{d.variants.text}</p>
+          </div>
+          <VariantCompare t={d.variants} contact={href(locale, "contact")} />
+        </Container>
+      </Section>
 
       {/* Three project worlds */}
       <Section>

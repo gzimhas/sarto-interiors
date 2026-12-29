@@ -8,11 +8,11 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   meta: {
     siteName: "SARTO",
-    homeTitle: "Bespoke interiors: kitchens, dressing rooms, built-ins · SARTO",
+    homeTitle: "Joinery and interiors: kitchens and furniture made to measure · SARTO",
     titleTemplate: "%s · SARTO",
     description:
-      "SARTO brings together interior architecture, considered materials and bespoke joinery. Kitchens, wardrobes, bathroom furniture and architectural interiors from our own workshop. Showroom in Spreitenbach near Zurich.",
-    ogDescription: "Built, not just drawn. Kitchens, dressing rooms and interiors made to measure.",
+      "SARTO designs, makes and installs kitchens, wardrobes and bathroom furniture to measure. From a single piece to a series, with the complete interior on request.",
+    ogDescription: "Furniture made to measure. From a single piece to a series.",
   },
   nav: {
     labels: {
@@ -58,10 +58,63 @@ export const en: Dictionary = {
   },
   home: {
     hero: {
-      headline: "Built, not just drawn.",
-      sub: "Kitchens, dressing rooms and interiors made to measure. Drawn for your architecture, made in our own workshop.",
-      primary: "See finished work",
-      secondary: "Discuss your project",
+      eyebrow: "Joinery and interiors",
+      headline: "Furniture made to measure.",
+      headline2: "From a single piece to a series.",
+      sub: "We design, make and install kitchens, wardrobes and bathroom furniture. On request we also take on the interior design and supply the complete interior, from parquet and wall tiles to the taps.",
+      primary: "Discuss your project",
+      secondary: "See our work",
+      cards: [
+        {
+          label: "Family house, one-off",
+          title: "A kitchen for this house.",
+          text: "For your home we make the kitchen to measure. You choose the fronts, the worktop and how the drawers are fitted out.",
+          image: "efh-kitchen",
+        },
+        {
+          label: "Residential development, series",
+          title: "A kitchen for every floor plan.",
+          text: "For your development we define the fit-out per apartment type. We adapt each kitchen to its floor plan and install it on site.",
+          image: "ueberbauung58-kitchen-view",
+        },
+      ],
+      closing: [
+        "You choose the fit-out standard.",
+        "We work with the same precision in every apartment.",
+      ],
+    },
+    bath: {
+      headline: "A vanity unit. Or the whole bathroom.",
+      switchLabel: "Choose a view",
+      piece: {
+        tab: "Just the furniture",
+        text: "What should be within reach in the morning? Where do two people need room? We plan the vanity and its drawers around your habits. We make the piece to measure and install it in your home.",
+        cta: "Enquire about bathroom furniture",
+      },
+      room: {
+        tab: "The whole bathroom",
+        text: "On request we plan your entire bathroom. Together we choose the taps, the wall tiles and the floor, and we supply the fittings right through to the mirror and the bathtub.",
+        cta: "Discuss a whole bathroom",
+      },
+      partsLabel: "What goes with it",
+      parts: [
+        {
+          key: "tap",
+          title: "Tap",
+          text: "Spout and basin need to match, so the water lands where you wash your hands.",
+        },
+        {
+          key: "wall",
+          title: "Wall tile",
+          text: "The format decides where the joints run at the mirror and the niche.",
+        },
+        {
+          key: "floor",
+          title: "Floor",
+          text: "Lay the mosaic next to the cabinet front and the hallway parquet. You see how the colours meet at the door.",
+        },
+      ],
+      caption: "Visualisation of the planned showroom in Spreitenbach.",
     },
     work: {
       headline: "What we have built.",
@@ -97,33 +150,33 @@ export const en: Dictionary = {
         {
           key: "private",
           label: "Private",
-          title: "You are building or renovating.",
-          text: "Tell us about the room and send a photo or a plan. We reply with a first assessment.",
-          cta: "Discuss a private project",
+          title: "What should fit into the room?",
+          text: "Show us the room in a photo or a plan. Together we work out which piece you need and whether we should also put together the floor, tiles and fittings for you.",
+          cta: "Discuss your project",
         },
         {
           key: "professional",
           label: "Architects",
-          title: "You design for clients.",
-          text: "We review your design technically, sample on the original material and submit shop drawings for approval. Your design remains the benchmark.",
-          cta: "Request a plan review",
+          title: "Your design. Our craft.",
+          text: "Send us your design. We check dimensions, connections and materials. Before production you receive the workshop drawings for approval. We coordinate installation with your site management.",
+          cta: "Request a drawing review",
           more: "Working with architects",
         },
         {
           key: "developer",
           label: "Developers",
-          title: "You develop several units.",
-          text: "Kitchens, wardrobes and built-ins made to measure or as a repeatable package per unit type. Experience up to 58 apartments in one development.",
-          cta: "Request a package per unit type",
+          title: "What belongs in every apartment?",
+          text: "With floor plans, quantities and the fit-out standard you want, we cost the interior per apartment type. On request we show variants separately and plan installation by construction phase.",
+          cta: "Have an apartment type costed",
           more: "Offer for developers",
         },
       ],
     },
     showroom: {
-      headline: "Showroom Spreitenbach",
-      text: "Compare kitchens, dressing rooms and materials on the original, not on a screen.",
-      status: "In planning. Industriestrasse 160/162, 8957 Spreitenbach. Opening to be announced.",
-      cta: "To the showroom",
+      headline: "Where is the coffee machine?",
+      text: "Behind the cabinet wall. One pull, and the doors slide away into the side of the cabinet. After the break you close them and the worktop is gone again.",
+      status: "You will be able to see this wall in our showroom in Spreitenbach. It is in planning.",
+      cta: "Walk through the showroom",
     },
     final: {
       headline: "Tell us about your project.",
@@ -131,6 +184,20 @@ export const en: Dictionary = {
       primary: "Discuss your project",
       secondary: "Enquire as an architect",
       tertiary: "Enquire as a developer",
+    },
+  },
+  swaps: {
+    office: {
+      title: "Where is the coffee machine?",
+      text: "One pull, and the doors slide away into the side of the cabinet. The coffee niche is open. After the break you close the doors and the worktop disappears again.",
+      open: "Open the niche",
+      close: "Close the niche",
+    },
+    consultation: {
+      title: "One wall for two conversations.",
+      text: "For a presentation you slide the panels aside. When you talk at the table, the screen disappears behind the timber wall again.",
+      open: "Show the screen",
+      close: "Hide the screen",
     },
   },
   projects: {
@@ -151,35 +218,63 @@ export const en: Dictionary = {
       interiors: { title: "Doors, walls and built-ins", intro: "Full-height doors flush with the wall. Panelling in which switches and services disappear. Shelving, libraries, room dividers." },
       wine: { title: "Wine cellar and bar", intro: "Bottle walls in blackened steel, bars in dark wood, wine coolers behind glass." },
       workplace: { title: "Office and reception", intro: "One fit-out system for meeting rooms, pantries, cloakrooms and reception: lit shelving walls, ventilation grilles for the services, acoustic slats, glass doors." },
-      series: { title: "In series", intro: "The same detail in 58 apartments, adapted to every floor plan. Kitchens, bathrooms and built-ins as a standard that looks bespoke." },
+      series: { title: "In series", intro: "Together we define the fit-out standard for each apartment type. Then we measure on site, make the kitchens, wardrobes and bathroom furniture, and install them in the agreed construction phases. That way the interior fits every apartment, even where the floor plan changes." },
     },
   },
   expertise: {
     eyebrow: "Expertise",
-    headline: "From concept to crafted reality.",
-    intro: "Interior architecture, considered materials and bespoke craftsmanship. SARTO develops individual interior concepts, advises on materials and accompanies the agreed work through to completion, with its own joinery workshop and selected specialist partners.",
+    headline: "From a wardrobe to a whole apartment.",
+    intro: "Perhaps the hallway only lacks a wardrobe. Perhaps you are moving into a new apartment. We plan a single piece with you or, on request, fit out every room.",
     detailCta: "Discuss a project",
     otherLabel: "Other areas",
     worldsLabel: "Four product worlds",
     worldsHeadline: "Made to measure. Down to the detail.",
     areas: {
-      label: "Six areas of service",
-      headline: "What we do ourselves. And what we deliver with partners.",
-      intro: "SARTO is a partner for the concept, design and realisation of bespoke interiors. We do not need to carry out every trade ourselves. Our strength lies in connecting interior design, material expertise, our own manufacturing and coordinated execution. We say openly where each part comes from.",
-      roles: {
-        crafted: { title: "Crafted by us", text: "Our own joinery workshop and bespoke fitted interiors." },
-        designed: { title: "Designed with us", text: "Interior architecture, planning and material concepts, with in-house or external specialists depending on the project." },
-        delivered: { title: "Delivered together", text: "Complementary services, delivery and installation with selected partners." },
-      },
+      label: "What we offer",
+      headline: "From a wardrobe to a whole apartment.",
+      intro: "Perhaps the hallway only lacks a wardrobe. Perhaps you are moving into a new apartment. We plan a single piece with you or, on request, fit out every room.",
       items: [
-        { n: "01", title: "Interior Architecture & Design", text: "Spatial concepts, layout optimisation, design, visualisations and the development of individual interior solutions.", role: "designed" },
-        { n: "02", title: "Materials & Finishes", text: "Material concepts, surfaces, veneers, stone, hardware, colours and coordinated material palettes. Sampled on the real thing.", role: "designed" },
-        { n: "03", title: "Bespoke Manufacturing", text: "Our own production of kitchens, dressing rooms, fitted wardrobes, bathroom furniture and further bespoke joinery through Limani.", role: "crafted" },
-        { n: "04", title: "Project Coordination", text: "Execution planning, technical coordination, sampling, production preparation and coordination of the agreed scope.", role: "designed" },
-        { n: "05", title: "Installation & Execution", text: "Delivery, professional installation, quality control and handover. Our own team or qualified installation partners.", role: "delivered" },
-        { n: "06", title: "Complementary Solutions", text: "Complementary products and trades through selected partners, coordinated per project.", role: "delivered" },
+        {
+          label: "Joinery",
+          title: "Furniture made to measure, installation included",
+          text: "We make kitchens, hallway wardrobes, dressing rooms, fitted cupboards and bathroom furniture to suit your floor plan. We also design, supply and install doors, wall panelling, shelving and individual pieces.",
+        },
+        {
+          label: "Interior design",
+          title: "The floor plan as a starting point",
+          text: "We plan with you where you cook, work and need storage. If your architect's design is already in place, we turn it into workshop drawings and show you material samples.",
+        },
+        {
+          label: "Fittings",
+          title: "From the kitchen front to the parquet",
+          text: "On request we supply the complete interior. That includes kitchens with appliances, worktops and taps, the fittings for bathroom and shower, and wall tiles, floor tiles and parquet.",
+        },
+        {
+          label: "Execution",
+          title: "Who carries out which work?",
+          text: "Your quotation shows what we supply and install. For laying parquet and tiles, and for plumbing and electrical connections, we agree in advance who carries out the work.",
+        },
       ],
-      note: "SARTO does not automatically provide all interior trades and does not act as a general contractor. Which services we provide ourselves and which are delivered with partners is set out in writing before a project starts.",
+      cta: "All services",
+    },
+    series: {
+      headline: "Made to measure. In series, too.",
+      text: "From a proven standard for rental apartments to an exclusive interior with selected veneer and natural stone. You choose the specification. We make every kitchen to the floor plan of its apartment.",
+      cards: [
+        {
+          image: "sr-kueche-hell",
+          label: "Light island kitchen",
+          title: "A slender line.",
+          text: "Black handle profiles structure the light fronts. The slim worktop keeps the island looking light.",
+        },
+        {
+          image: "sr-kueche-dunkel",
+          label: "Dark island kitchen",
+          title: "A strong edge.",
+          text: "The light edge, six centimetres high, stands out from the dark fronts. A glazed shelf opens towards the room.",
+        },
+      ],
+      caption: "Visualisations of the planned showroom in Spreitenbach.",
     },
     entries: [
       {
@@ -201,7 +296,7 @@ export const en: Dictionary = {
         },
         execution: {
           title: "Execution",
-          text: "Site survey, workshop drawings with appliance schedule, coordination with plumbing and electrical. Manufacturing at Limani, inspection before dispatch, installation coordinated with the site. Scope agreed per project.", // OP
+          text: "Site survey, workshop drawings with appliance schedule, coordination with plumbing and electrical. Manufacturing at Limani, inspection before dispatch, installation of the kitchen included. The quotation states who connects water and power.", // OP
         },
         image: "kitchen-light",
       },
@@ -224,7 +319,7 @@ export const en: Dictionary = {
         },
         execution: {
           title: "Execution",
-          text: "Planning from the floor plan, internal layout from your wardrobe inventory, lighting with the electrician. Manufacturing at Limani, installation coordinated on site. Scope agreed per project.",
+          text: "Planning from the floor plan, internal layout from your wardrobe inventory, lighting with the electrician. Manufacturing at Limani, installation included. The quotation states who carries out the electrical connections.",
         },
         image: "wardrobe",
       },
@@ -247,7 +342,7 @@ export const en: Dictionary = {
         },
         execution: {
           title: "Execution",
-          text: "Coordination with plumbing design and tiler, workshop drawing with connections. Manufacturing at Limani, installation coordinated. Scope agreed per project.",
+          text: "Coordination with plumbing design and tiler, workshop drawing with connections. Manufacturing at Limani, installation of the furniture included. Tiling and water connections are set out separately in the quotation.",
         },
         image: "bath",
       },
@@ -270,7 +365,7 @@ export const en: Dictionary = {
         },
         execution: {
           title: "Execution",
-          text: "Planning with architect and site management, workshop drawings, sampling. Manufacturing at Limani, installation coordinated. Scope agreed per project.",
+          text: "Planning with architect and site management, workshop drawings, sampling. Manufacturing at Limani, installation included.",
         },
         image: "corridor",
       },
@@ -281,7 +376,7 @@ export const en: Dictionary = {
     headline: "Your vision. Our craftsmanship.",
     lede: "A considered design deserves equally considered execution.",
     intro: [
-      "SARTO works alongside architects and interior designers to bring demanding interiors to life, from technical coordination and material sampling to manufacturing and agreed installation.",
+      "SARTO works alongside architects and interior designers to bring demanding interiors to life, from technical coordination and material sampling to manufacturing and installation.",
       "Where an architect is in charge, we take on the parts you ask for and respect the design responsibility. Your standard remains the measure. Our craft makes it visible.",
     ],
     pillars: [
@@ -290,8 +385,14 @@ export const en: Dictionary = {
       { title: "Sampling", text: "Real samples of veneer, stone, lacquer and metal. Sample boards for the client on request." },
       { title: "Dates", text: "Agreed dates for manufacturing and delivery, aligned with the construction programme." }, // OP
       { title: "Quality control", text: "Inspection before dispatch, documented." }, // OP
-      { title: "Installation", text: "Our own team or qualified installation partners, coordinated with site management and adjacent trades." },
+      { title: "Installation", text: "Installing our furniture is part of the commission, coordinated with site management and adjacent trades." },
     ],
+    example: {
+      eyebrow: "Workshop drawings",
+      headline: "Does the cut-out fit?",
+      text: "For this island we check, before releasing the worktop, that the cut-out suits the hob and that the base unit leaves room for its five control knobs. Only then do we release the drawing for production.",
+      caption: "Planning example from the Spreitenbach showroom. Visualisation.",
+    },
     collaboration: {
       eyebrow: "Process",
       headline: "How we work with you.",
@@ -310,12 +411,53 @@ export const en: Dictionary = {
   },
   developers: {
     eyebrow: "For developers",
-    headline: "Distinctive by design. Considered at scale.",
-    lede: "From exclusive individual residences to larger residential developments: SARTO combines design, material expertise and bespoke interiors with project-specific planning and manufacturing.",
+    headline: "Made to measure. In series, too.",
+    lede: "From a proven standard for rental apartments to an exclusive interior with selected veneer and natural stone. You choose the specification. We make every kitchen to the floor plan of its apartment.",
     intro: [
       "Depending on the commission we deliver single bespoke elements, coherent interior concepts or larger packages across several units. Individual design where it creates value. Repeatable solutions where they give certainty.",
       "One contact for the interior fit-out. One shared standard for the result. Which services SARTO provides itself and which are delivered through partners is agreed transparently for each project.",
     ],
+    variants: {
+      eyebrow: "Fit-out standard",
+      headline: "One floor plan. Two specifications.",
+      text: "With the same kitchen plan, dimensions, layout and installation stay the same. Only the parts you want to change will change. The quotation shows what that costs per apartment and across the whole project.",
+      switchLabel: "Choose a variant",
+      options: [
+        {
+          tab: "Variant A",
+          name: "Standard fit-out",
+          rows: [
+            "Light decor, matt",
+            "Quartz composite, slim edge",
+          ],
+          price: "Base price per apartment",
+        },
+        {
+          tab: "Variant B",
+          name: "Upgraded fit-out",
+          rows: [
+            "Walnut veneer",
+            "Natural stone, strong edge",
+          ],
+          price: "Extra cost per apartment, shown separately",
+        },
+      ],
+      changesLabel: "What changes",
+      changes: [
+        "Front",
+        "Worktop",
+      ],
+      priceLabel: "In the quotation",
+      sameLabel: "What stays the same",
+      same: [
+        "Floor plan and dimensions",
+        "Layout and appliance positions",
+        "Delivery and installation by construction phase",
+      ],
+      note: "Example with a schematic elevation. Materials and variants are defined for each project.",
+      cta: "Have an apartment type costed",
+      drawing: "Elevation of a kitchen run with tall units, base units and worktop",
+    },
     segmentsLabel: "Three project worlds",
     segments: [
       {
@@ -432,7 +574,7 @@ export const en: Dictionary = {
       text: [
         "Behind SARTO stands Limani, a family business with its own production. Knowledge of timber, veneer and joint is passed on there: from hand to hand, from one generation to the next.",
         "It began in 1959 with a small carpentry workshop. After years in the furniture trade, the family has been making furniture in its own workshop again since 2002.",
-        "SARTO is the brand you see. Limani is the workshop that builds. Complementary services are realised with selected partners, and we say openly what we do ourselves and what is made with partners.",
+        "SARTO designs your furniture and takes care of delivery and installation. It is made in the Limani joinery. On request we plan the entire interior with you and supply the fittings.",
       ],
       note: "",
     },
@@ -446,48 +588,41 @@ export const en: Dictionary = {
   },
   showroom: {
     eyebrow: "Showroom Spreitenbach",
-    headline: "Experience materials. Explore spaces.",
-    lede: "The SARTO showroom at Industriestrasse 160/162 in Spreitenbach is conceived as a house, not an exhibition: rooms to walk through, where material, workmanship and the finished solution can be judged in one place.",
-    status: "In planning. Details are based on the POSTARCH design proposal (14 Oct 2026) and may change. Opening to be announced.",
-    factsLabel: "Facts",
-    facts: [
-      { value: "12", label: "areas to walk through" },
-      { value: "2", label: "kitchens in two material worlds" },
-      { value: "18 m²", label: "material library" },
-      { value: "12", label: "seats at the courtyard table" },
+    headline: "Which front suits your floor?",
+    lede: "Our showroom is taking shape in Spreitenbach. You will be able to compare two kitchens, open the cabinets of the dressing room and see how stone, timber and taps work together in the bathroom.",
+    status: "In planning. Visualisations based on the design status of 23 December 2026, subject to change. We will announce the opening.",
+    choices: [
+      {
+        title: "Compare at one table.",
+        text: "Lay a kitchen front next to your parquet. Choose a worktop and hold the tap beside it. Often a single change of material alters the effect of the whole room.",
+      },
+      {
+        title: "Four floors, four effects.",
+        text: "A wide plank gives a room a different direction from a herringbone floor. Two plank widths, chevron and herringbone are planned for Spreitenbach.",
+      },
     ],
-    zonesLabel: "Areas",
+    movingLabel: "Try it out",
+    zonesLabel: "Twelve areas and a terrace",
     zones: [
-      { id: "kitchen-2", title: "Kitchen in walnut and stone", text: "Dark walnut fronts, island with stone top, appliances by Miele and Bora, tap by Gessi.", area: "19 m²", surface: "walnut-dark", image: "hero-kitchen" },
-      { id: "kitchen-1", title: "Kitchen in light lacquer", text: "A calm run with tall units, ceramic worktop. The second material world, deliberately different.", area: "13 m²", surface: "ivory", image: "kitchen-light" },
-      { id: "wardrobe", title: "Walk-in dressing room", text: "Fronts in a sablé tone, glass doors, island with glass top and lit compartments.", area: "15 m²", surface: "cocoa", image: "wardrobe" },
-      { id: "bedroom", title: "Sleeping and storage", text: "Wardrobe wall with mirrored doors, dressing table with stone top and jewellery inserts.", area: "16 m²", surface: "oak", image: "bedroom" },
-      { id: "library", title: "Material library", text: "Veneers, stones, lacquers, metals and hardware to touch. With a stone sample table.", area: "18 m²", surface: "stone-light", image: "samples-dark" },
-      { id: "bath", title: "Bathroom", text: "Freestanding bath, double vanity in stone with walnut base, mirror cabinets.", area: "7 m²", surface: "stone", image: "bath" },
-      { id: "shower", title: "Shower and WC", text: "Stone on wall and floor, vanity with mirror cabinet. The compact solution.", surface: "stone", image: "shower" },
-      { id: "wine", title: "Wine cellar", text: "Walnut shelving, three Miele wine coolers behind glass.", area: "8 m²", surface: "walnut-dark", image: "wine" },
-      { id: "office", title: "Study", text: "Walnut wall panelling, stone shelving, pocket door. Interiors as they occur in a house.", area: "12 m²", surface: "walnut", image: "door" },
-      { id: "consultation", title: "Consultation", text: "Oval table, media wall, cloakroom. Where projects are discussed and samples decided.", area: "14 m²", surface: "walnut", image: "dining-wine" },
-      { id: "utility", title: "Utility", text: "Miele washer and dryer, travertine top. Even the back room is designed.", area: "4 m²", surface: "ivory" },
-      { id: "courtyard", title: "Courtyard", text: "Olive tree, table for twelve, outdoor kitchen with grill. The showroom does not end at the door.", surface: "stone-light", image: "olive" },
+      { id: "entrance", title: "Entrance and wardrobe", text: "A seating niche for putting on your shoes. A drawer below, a full-height cupboard beside it.", surface: "ivory", image: "sr-garderobe" },
+      { id: "wine", title: "Wine cellar", text: "Behind glass: lit bottle shelves, a worktop and space for wine coolers.", surface: "walnut-dark", image: "sr-weinkeller" },
+      { id: "library", title: "Material library", text: "At the large table you compare your chosen front with the worktop, the wall tile and the parquet.", surface: "stone-light", image: "sr-materialbibliothek" },
+      { id: "kitchen-2", title: "Dark island kitchen", text: "The light edge, six centimetres high, stands out from the dark fronts. A glazed shelf opens towards the room.", surface: "walnut-dark", image: "sr-kueche-dunkel" },
+      { id: "consultation", title: "Consultation", text: "Sliding panels open the view of the screen. After the presentation they close into a timber wall again.", surface: "walnut", image: "sr-beratung-geschlossen" },
+      { id: "wardrobe", title: "Dressing room", text: "Clothes and compartments are lit behind the glass fronts. The island in the middle holds the small things.", surface: "cocoa", image: "sr-ankleide" },
+      { id: "office", title: "Study", text: "Doors that slide into the side reveal the coffee niche. With the cabinet closed, the worktop stays hidden.", surface: "walnut", image: "sr-buero-offen" },
+      { id: "bedroom", title: "Bedroom", text: "One cabinet wall combines storage and dressing table. The sliding door reveals either the niche or the shelves.", surface: "oak", image: "sr-schlafzimmer" },
+      { id: "kitchen-1", title: "Light island kitchen", text: "Black handle profiles structure the light fronts. The slim worktop keeps the island looking light.", surface: "ivory", image: "sr-kueche-hell" },
+      { id: "utility", title: "Utility room", text: "Laundry tower and tall cupboard stand side by side. Opposite, a worktop remains free for sorting and folding.", surface: "ivory", image: "sr-reduit" },
+      { id: "shower", title: "Shower and WC", text: "The wall-hung vanity keeps the floor clear. A coloured tiled wall sets the shower apart from the rest of the room.", surface: "stone", image: "sr-dusche" },
+      { id: "bath", title: "Bathroom", text: "The light top of the double vanity meets fronts in walnut decor. A niche sits in the wall opposite the door.", surface: "stone", image: "sr-bad-raum" },
     ],
-    planLabel: "Floor plan",
-    planCaption: "POSTARCH design proposal, 14 Oct 2026. Not to scale, subject to change.",
-    materialsLabel: "Materials in the showroom",
-    materials: ["Cleaf Fronda S156 (walnut)", "Cleaf Sablé LR27", "Cleaf Ovatta UB19", "Mirage Taj Mahal", "Mirage Travertine", "Cosentino Dekton Nomak", "Éclos Eclectic Veins"],
-    partnersLabel: "Appliances and fittings",
-    partners: ["Miele", "Bora", "Gessi", "Dornbracht", "Grohe", "Flammkraft"],
-    experience: {
-      headline: "Conceived as a house.",
-      text: [
-        "No furniture in rows. You walk through a kitchen with a window, a dressing room with a door, a bathroom with running water.",
-        "That lets you judge what cannot be judged on screen: touch, light on a surface, the joint in raking light.",
-      ],
-    },
+    terrace: "The terrace completes the tour. Its furnishing is still being planned.",
     visit: {
-      headline: "Private visit.",
-      text: "Visits are by appointment, with time for your project. Leave us your details and we will be in touch to arrange a date once the showroom opens.",
+      headline: "Bring your floor plan.",
+      text: "The showroom is in planning. We will be in touch as soon as visits are possible. If you would like to discuss a project today, you can send us your floor plan.",
       button: "Register interest",
+      project: "Discuss a project now",
       addressLabel: "Address",
       mapLabel: "Open map",
     },
@@ -516,9 +651,11 @@ export const en: Dictionary = {
       objectTypes: ["Villa / single property", "Apartment building", "Residential development", "Hotel / serviced apartments", "Commercial", "Other"],
       units: "Number of units",
       scope: "Desired scope",
-      scopes: ["Kitchens", "Wardrobes / dressing rooms", "Bathroom furniture", "Architectural interiors", "Interior architecture / material concept", "Installation"],
+      scopes: ["Kitchens", "Wardrobes / dressing rooms", "Bathroom furniture", "Doors and wall panelling", "Parquet, tiles, taps", "Interior design / material concept"],
       timeframe: "Planned realisation period",
       timeframes: ["Within 6 months", "6 to 12 months", "12 to 24 months", "Later / open"],
+      need: "What would you like to discuss with us? (optional)",
+      needs: ["Furniture including installation", "Furniture and further fittings", "The complete interior concept", "Still open"],
       message: "Description (optional)",
       messageHint: "Room, wishes, timeframe. Anything that helps us understand your project.",
       files: "Drawings or reference images (optional)",
@@ -590,12 +727,13 @@ export const en: Dictionary = {
   },
   footer: {
     claim: "The craft of finished spaces.",
-    statement: "Bespoke interiors. Craft with character.",
+    statement: "Joinery and interiors. From a single piece to a series.",
     navLabel: "Navigation",
     legalLabel: "Legal",
     contactLabel: "Contact",
     rights: "All rights reserved.",
     limani: "Manufacturing heritage by Limani.",
     entity: "SARTO is a brand of Fernsicht Immobilien AG.",
+    pictures: "The showroom is in planning and shown as a visualisation. Under “Work” you see photographs of completed projects.",
   },
 };

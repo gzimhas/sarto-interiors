@@ -22,7 +22,8 @@ type Props = {
 
 /**
  * Image placement system.
- * REAL: photograph, no label. CONCEPT_IMAGE: visual with a discreet label.
+ * REAL: photograph. CONCEPT_IMAGE: visual; the footer and the showroom page
+ * say so once for the whole site (decision 29.12.2026), not on every picture.
  * REAL_IMAGE_REQUIRED: a labelled material surface, never a fake photograph.
  */
 export function EditorialImage({
@@ -55,7 +56,6 @@ export function EditorialImage({
           sizes={sizes}
           className={`object-cover ${settle ? "img-settle" : ""}`}
         />
-        {asset.status === "CONCEPT_IMAGE" && !unlabelled && <Label text={t.visual} />}
       </div>
     );
     if (withCredit && asset.credit) {

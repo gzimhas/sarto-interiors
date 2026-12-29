@@ -1,9 +1,9 @@
-import Image from "next/image";
-import { EditorialImage } from "../EditorialImage";
 import { Reveal } from "../Reveal";
-import { FactsStrip, PageIntro, ZoneList } from "../sections/Shared";
+import { ShowroomTour } from "../ShowroomTour";
+import { PageIntro, ZoneList } from "../sections/Shared";
 import { Action, Container, Eyebrow, Section } from "../ui";
-import { getDictionary, site } from "@/content";
+import { getDictionary, images, site } from "@/content";
+import { tourStops, tourText } from "@/content/tour";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 
@@ -11,88 +11,51 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const s = t.showroom;
   const a = site.contact.address;
+  const tour = tourText[locale];
+  const ids = ["sr-uebersicht", ...Object.values(tourStops).flatMap((x) => (x.open ? [x.image, x.open.image] : [x.image]))];
+  const pictures = Object.fromEntries(
+    ids.map((id) => {
+      const i = images[id];
+      return [id, { src: i.src ?? "", alt: i.alt[locale], width: i.width ?? 16, height: i.height ?? 9 }];
+    }),
+  );
   return (
     <>
       <PageIntro eyebrow={s.eyebrow} headline={s.headline} lede={s.lede} />
 
-      <div className="bg-ivory pb-section">
-        <Container>
-          <Reveal>
-            <EditorialImage id="showroom-axo" locale={locale} ratio="2 / 1" sizes="100vw" priority />
-          </Reveal>
-          <p className="mt-5 max-w-2xl text-[0.8125rem] text-charcoal/70">{s.status}</p>
-          <div className="mt-16">
-            <FactsStrip facts={s.facts} />
+      {/* The tour: rooms, two walls to open, a selection that goes into the enquiry */}
+      <section id="rundgang" className="scroll-mt-16 bg-cocoa pb-section pt-16 text-ivory md:pt-20">
+        <Container className="mb-10">
+          <div className="grid gap-5 md:grid-cols-12 md:items-end">
+            <h2 className="text-h2 md:col-span-6">{tour.headline}</h2>
+            <p className="max-w-lg text-[1rem] text-ivory/80 md:col-span-6">{tour.text}</p>
           </div>
         </Container>
-      </div>
+        <ShowroomTour locale={locale} pictures={pictures} zones={s.zones} swaps={t.swaps} contact={href(locale, "contact")} />
+        <Container className="mt-12">
+          <p className="max-w-2xl text-[0.8125rem] text-ivory/70">{s.status}</p>
+        </Container>
+      </section>
 
-      {/* Zones */}
       <Section>
         <Container>
-          <Reveal className="mb-12">
-            <Eyebrow>{s.zonesLabel}</Eyebrow>
-          </Reveal>
-          <ZoneList zones={s.zones} locale={locale} />
+          <ul className="grid gap-x-10 gap-y-10 md:grid-cols-2">
+            {s.choices.map((c) => (
+              <li key={c.title} className="border-t border-charcoal/20 pt-6">
+                <h2 className="display text-h3">{c.title}</h2>
+                <p className="mt-3 max-w-lg text-[1rem] text-charcoal/80">{c.text}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
 
-      {/* Plan */}
+      {/* Areas */}
       <Section tone="ivory-deep">
         <Container>
-          <Reveal>
-            <Eyebrow className="mb-8">{s.planLabel}</Eyebrow>
-            <figure>
-              <div className="relative w-full overflow-hidden border border-charcoal/10 bg-white" style={{ aspectRatio: "2404 / 865" }}>
-                <Image src="/images/showroom-plan.jpg" alt={s.planCaption} fill sizes="100vw" className="object-contain" />
-              </div>
-              <figcaption className="mt-4 text-[0.75rem] text-charcoal/70">{s.planCaption}</figcaption>
-            </figure>
-          </Reveal>
-
-          <div className="mt-20 grid gap-12 md:grid-cols-12">
-            <Reveal className="md:col-span-6">
-              <Eyebrow>{s.materialsLabel}</Eyebrow>
-              <ul className="mt-5 border-t border-charcoal/15">
-                {s.materials.map((m) => (
-                  <li key={m} className="border-b border-charcoal/15 py-3 text-[0.9375rem] text-charcoal/80">
-                    {m}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal className="md:col-span-5 md:col-start-8" delay={80}>
-              <Eyebrow>{s.partnersLabel}</Eyebrow>
-              <ul className="mt-5 border-t border-charcoal/15">
-                {s.partners.map((p) => (
-                  <li key={p} className="border-b border-charcoal/15 py-3 text-[0.9375rem] text-charcoal/80">
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
-
-      {/* Experience */}
-      <Section>
-        <Container>
-          <div className="grid gap-12 md:grid-cols-12 md:items-center">
-            <Reveal className="md:col-span-6">
-              <EditorialImage id="wardrobe" locale={locale} ratio="4 / 3" sizes="(min-width:768px) 50vw, 100vw" />
-            </Reveal>
-            <Reveal className="md:col-span-5 md:col-start-8" delay={80}>
-              <h2 className="text-h2">{s.experience.headline}</h2>
-              <div className="mt-6 space-y-4">
-                {s.experience.text.map((p) => (
-                  <p key={p} className="text-lede text-charcoal/85">
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </Reveal>
-          </div>
+          <h2 className="mb-12 text-h2">{s.zonesLabel}</h2>
+          <ZoneList zones={s.zones} locale={locale} />
+          <p className="mt-14 border-t border-charcoal/20 pt-6 text-[0.9375rem] text-charcoal/80">{s.terrace}</p>
         </Container>
       </Section>
 
@@ -106,7 +69,7 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
             <div className="md:col-span-4 md:col-start-9">
               <p className="text-[1rem] text-ivory/75">{s.visit.text}</p>
               <div className="mt-6">
-                <Eyebrow className="text-ivory/40">{s.visit.addressLabel}</Eyebrow>
+                <Eyebrow className="text-ivory/70">{s.visit.addressLabel}</Eyebrow>
                 <p className="mt-2 text-[0.9375rem] text-ivory/85">
                   SARTO Showroom
                   <br />
@@ -121,6 +84,11 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
               <Action href={`${href(locale, "contact")}?path=private&type=showroom`} tone="light" className="mt-8">
                 {s.visit.button}
               </Action>
+              <div className="mt-5">
+                <Action href={`${href(locale, "contact")}?path=private`} tone="light">
+                  {s.visit.project}
+                </Action>
+              </div>
             </div>
           </Reveal>
         </Container>

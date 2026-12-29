@@ -6,6 +6,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import type { ContactFields } from "@/content/types";
 import type { Locale } from "@/lib/i18n";
 import { site } from "@/content/site";
+import { tourText } from "@/content/tour";
 import { href } from "@/lib/routes";
 
 type Path = "private" | "professional" | "developer";
@@ -15,7 +16,10 @@ const PATHS: Path[] = ["private", "professional", "developer"];
 /** Product pages pass ?topic=<expertise key>; it preselects the project type. */
 const TOPICS = ["kitchens", "wardrobes", "bathrooms", "interiors"] as const;
 
-export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields }) {
+/** ?need=<key> preselects what the enquiry is about; order as in f.needs. */
+const NEEDS = ["furniture", "outfit", "concept", "open"];
+
+export function EnquiryForm({ locale, f, rooms }: { locale: Locale; f: ContactFields; rooms: Record<string, string> }) {
   const params = useSearchParams();
   const fromQuery = params.get("path");
   const initial: Path = PATHS.includes(fromQuery as Path) ? (fromQuery as Path) : "private";
@@ -25,7 +29,10 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
   /* Kept apart, so switching roles neither invents nor loses a choice. */
   const [projectType, setProjectType] = useState(topicIndex >= 0 ? f.projectTypes[topicIndex] : "");
   const [objectType, setObjectType] = useState("");
+  const [need, setNeed] = useState(f.needs[NEEDS.indexOf(params.get("need") ?? "")] ?? "");
   const [status, setStatus] = useState<Status>("idle");
+  /* ?keep=<zone ids> comes from the showroom tour; unknown ids are ignored. */
+  const keptRooms = (params.get("keep") ?? "").split(",").filter((k) => Object.hasOwn(rooms, k)).map((k) => rooms[k]);
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
 
@@ -194,6 +201,18 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
         )}
       </div>
 
+      <fieldset>
+        <legend className={label}>{f.need}</legend>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {f.needs.map((n) => (
+            <label key={n} className="flex cursor-pointer items-center gap-3 text-[0.9375rem] text-charcoal/80">
+              <input type="radio" name="need" value={n} checked={need === n} onChange={() => setNeed(n)} className="h-4 w-4 accent-charcoal" />
+              {n}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       {isDev && (
         <fieldset>
           <legend className={label}>{f.scope}</legend>
@@ -209,7 +228,7 @@ export function EnquiryForm({ locale, f }: { locale: Locale; f: ContactFields })
       )}
 
       <Field id={id("message")} label={f.message}>
-        <textarea id={id("message")} name="message" rows={5} placeholder={f.messageHint} className={`${field} resize-y`} />
+        <textarea id={id("message")} name="message" rows={5} defaultValue={keptRooms.length ? `${tourText[locale].message} ${keptRooms.join(", ")}.\n` : undefined} placeholder={f.messageHint} className={`${field} resize-y`} />
       </Field>
 
       <div>

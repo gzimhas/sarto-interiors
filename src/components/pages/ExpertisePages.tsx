@@ -1,65 +1,35 @@
 import { EditorialImage } from "../EditorialImage";
 import { Reveal } from "../Reveal";
-import { ExpertiseGrid, FinalCta, PageIntro, RoleTag } from "../sections/Shared";
+import { BathSwitch } from "../Interactive";
+import { ExpertiseGrid, FinalCta, OfferList, PageIntro } from "../sections/Shared";
 import { Action, Container, Eyebrow, Section } from "../ui";
-import { getDictionary } from "@/content";
-import type { ServiceRole } from "@/content/types";
+import { getDictionary, picture } from "@/content";
 import type { Locale } from "@/lib/i18n";
 import { href, type ExpertiseKey } from "@/lib/routes";
 
 export function ExpertiseIndexPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const e = t.expertise;
-  const roles = Object.keys(e.areas.roles) as ServiceRole[];
   return (
     <>
       <PageIntro eyebrow={e.eyebrow} headline={e.headline} lede={e.intro} />
 
       <div className="bg-ivory pb-section">
         <Container>
-          <Reveal>
-            <EditorialImage id="kitchen-light" locale={locale} ratio="21 / 9" sizes="100vw" priority />
-          </Reveal>
+          <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-3">
+            {["sr-ankleide", "sr-weinkeller", "sr-dusche"].map((id, i) => (
+              <li key={id}>
+                <EditorialImage id={id} locale={locale} ratio="4 / 3" sizes="(min-width:640px) 33vw, 100vw" priority={i === 0} />
+              </li>
+            ))}
+          </ul>
         </Container>
       </div>
 
-      {/* Six areas with the transparency model */}
-      <Section tone="ivory-deep" className="pt-0">
+      {/* The offer in four parts: joinery first */}
+      <Section tone="ivory-deep">
         <Container>
-          <div className="grid gap-12 border-t border-charcoal/15 pt-14 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
-              <Eyebrow>{e.areas.label}</Eyebrow>
-              <h2 className="mt-6 text-h2">{e.areas.headline}</h2>
-              <p className="mt-8 max-w-md text-[1rem] text-charcoal/75">{e.areas.intro}</p>
-              <ul className="mt-10 space-y-5 border-t border-charcoal/15 pt-8">
-                {roles.map((r) => (
-                  <li key={r} className="grid gap-2 sm:grid-cols-12 sm:gap-4">
-                    <div className="sm:col-span-5">
-                      <RoleTag role={r} label={e.areas.roles[r].title} />
-                    </div>
-                    <p className="text-[0.875rem] text-charcoal/70 sm:col-span-7">{e.areas.roles[r].text}</p>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <ol className="border-t border-charcoal/15">
-                {e.areas.items.map((a, i) => (
-                  <Reveal as="li" key={a.n} delay={i * 50} className="grid gap-3 border-b border-charcoal/15 py-6 md:grid-cols-12 md:gap-6">
-                    <span className="display text-[1.3rem] text-charcoal/70 md:col-span-1">{a.n}</span>
-                    <div className="md:col-span-11">
-                      <div className="flex flex-wrap items-baseline justify-between gap-3">
-                        <h3 className="display text-h3">{a.title}</h3>
-                        <RoleTag role={a.role} label={e.areas.roles[a.role].title} />
-                      </div>
-                      <p className="mt-2 max-w-lg text-[0.9375rem] text-charcoal/70">{a.text}</p>
-                    </div>
-                  </Reveal>
-                ))}
-              </ol>
-              <p className="mt-6 max-w-lg text-[0.8125rem] text-charcoal/70">{e.areas.note}</p>
-            </div>
-          </div>
+          <OfferList locale={locale} />
         </Container>
       </Section>
 
@@ -126,7 +96,7 @@ export function ExpertiseDetailPage({ locale, entryKey }: { locale: Locale; entr
             </div>
             <div className="md:col-span-7">
               <p className="text-lede text-charcoal/85">{entry.execution.text}</p>
-              <Action href={`${href(locale, "contact")}?path=private&topic=${entryKey}`} className="mt-10">
+              <Action href={`${href(locale, "contact")}?path=private&topic=${entryKey}&need=furniture`} className="mt-10">
                 {e.detailCta}
               </Action>
             </div>
@@ -134,7 +104,37 @@ export function ExpertiseDetailPage({ locale, entryKey }: { locale: Locale; entr
         </Container>
       </Section>
 
-      <Section>
+      {entryKey === "bathrooms" && (
+        <Section>
+          <Container>
+            <BathSwitch t={t.home.bath} piece={picture("sr-bad-moebel", locale)} room={picture("sr-bad-raum", locale)} contact={href(locale, "contact")} />
+          </Container>
+        </Section>
+      )}
+
+      {entryKey === "kitchens" && (
+        <Section>
+          <Container>
+            <div className="mb-12 grid gap-6 md:grid-cols-12 md:items-end">
+              <h2 className="text-h2 md:col-span-6">{e.series.headline}</h2>
+              <p className="max-w-lg text-[1rem] text-charcoal/80 md:col-span-6">{e.series.text}</p>
+            </div>
+            <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+              {e.series.cards.map((c) => (
+                <li key={c.image}>
+                  <EditorialImage id={c.image} locale={locale} ratio="3 / 2" sizes="(min-width:768px) 50vw, 100vw" />
+                  <p className="mt-5 text-[0.8125rem] text-walnut">{c.label}</p>
+                  <h3 className="display mt-2 text-h3">{c.title}</h3>
+                  <p className="mt-3 max-w-md text-[0.9375rem] text-charcoal/75">{c.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-[0.75rem] text-charcoal/70">{e.series.caption}</p>
+          </Container>
+        </Section>
+      )}
+
+      <Section tone={entryKey === "bathrooms" || entryKey === "kitchens" ? "ivory-deep" : "ivory"}>
         <Container>
           <Eyebrow className="mb-10">{e.otherLabel}</Eyebrow>
           <ExpertiseGrid locale={locale} ctaLabel={t.common.readMore} exclude={entryKey} />

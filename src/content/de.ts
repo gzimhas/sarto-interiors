@@ -1,20 +1,17 @@
 import type { Dictionary } from "./types";
 
 /**
- * Deutsche Textfassung v3 (redaktionelle Leitfassung, 19.10.2026) plus
- * Positionierung «Von der Idee bis zum fertigen Raum» mit dem Rollenmodell
- * Crafted by us / Designed with us / Delivered together.
- * Operative Zusagen sind mit «OP» kommentiert und brauchen die Freigabe von
- * Limani, bevor die Seite öffentlich geht (COPY_REVIEW.md).
+ * Deutsche Textfassung v4 (29.12.2026): Schreinerei zuerst, komplette
+ * Innenausstattung als Zusatz. Operative Zusagen sind mit «OP» kommentiert.
  */
 export const de: Dictionary = {
   meta: {
     siteName: "SARTO",
-    homeTitle: "Innenausbau nach Mass: Küchen, Ankleiden, Einbauten · SARTO",
+    homeTitle: "Schreinerei und Innenausbau: Küchen und Möbel nach Mass · SARTO",
     titleTemplate: "%s · SARTO",
     description:
-      "SARTO verbindet Innenarchitektur, Materialgestaltung und massgefertigten Innenausbau. Küchen, Ankleiden, Badmöbel und Einbauten mit eigener Fertigung. Showroom in Spreitenbach.",
-    ogDescription: "Gebaut, nicht nur geplant. Küchen, Ankleiden und Innenausbau nach Mass.",
+      "SARTO plant, fertigt und montiert Küchen, Schränke und Badmöbel nach Mass. Vom Einzelstück bis zur Serie, auf Wunsch mit kompletter Innenausstattung.",
+    ogDescription: "Möbel nach Mass. Vom Einzelstück bis zur Serie.",
   },
   nav: {
     labels: {
@@ -60,10 +57,63 @@ export const de: Dictionary = {
   },
   home: {
     hero: {
-      headline: "Gebaut, nicht nur geplant.",
-      sub: "Küchen, Ankleiden und Innenausbau nach Mass. Gezeichnet für Ihre Architektur, gefertigt in eigener Werkstatt.",
-      primary: "Ausgeführte Arbeiten ansehen",
-      secondary: "Projekt besprechen",
+      eyebrow: "Schreinerei und Innenausbau",
+      headline: "Möbel nach Mass.",
+      headline2: "Vom Einzelstück bis zur Serie.",
+      sub: "Wir planen, fertigen und montieren Küchen, Schränke und Badmöbel. Auf Wunsch übernehmen wir auch die Innenarchitektur und liefern die komplette Innenausstattung, vom Parkett über die Wandplatten bis zur Armatur.",
+      primary: "Projekt besprechen",
+      secondary: "Arbeiten ansehen",
+      cards: [
+        {
+          label: "Einfamilienhaus, Einzelanfertigung",
+          title: "Eine Küche für dieses Haus.",
+          text: "Für Ihr Zuhause fertigen wir die Küche nach Mass. Sie wählen die Fronten, die Abdeckung und die Ausstattung der Auszüge.",
+          image: "efh-kitchen",
+        },
+        {
+          label: "Wohnüberbauung, Serie",
+          title: "Eine Küche für jeden Grundriss.",
+          text: "Für Ihre Überbauung legen wir den Ausbau je Wohnungstyp fest. Wir passen jede Küche an den jeweiligen Grundriss an und montieren sie vor Ort.",
+          image: "ueberbauung58-kitchen-view",
+        },
+      ],
+      closing: [
+        "Sie wählen den Ausbaustandard.",
+        "Wir arbeiten in jeder Wohnung mit derselben Präzision.",
+      ],
+    },
+    bath: {
+      headline: "Ein Badmöbel. Oder das ganze Bad.",
+      switchLabel: "Ansicht wählen",
+      piece: {
+        tab: "Nur das Möbel",
+        text: "Was soll morgens griffbereit sein? Wo braucht es Platz für zwei? Wir planen den Waschtisch und die Schubladen nach Ihren Gewohnheiten. Das Möbel fertigen wir nach Mass und montieren es bei Ihnen.",
+        cta: "Badmöbel anfragen",
+      },
+      room: {
+        tab: "Das ganze Bad",
+        text: "Auf Wunsch planen wir Ihr ganzes Bad. Wir wählen mit Ihnen die Armaturen, die Wandplatten und den Boden aus und liefern die Ausstattung bis zum Spiegel und zur Badewanne.",
+        cta: "Ganzes Bad besprechen",
+      },
+      partsLabel: "Was dazugehört",
+      parts: [
+        {
+          key: "tap",
+          title: "Armatur",
+          text: "Auslauf und Becken sollen zusammenpassen, damit das Wasser dort auftrifft, wo Sie die Hände waschen.",
+        },
+        {
+          key: "wall",
+          title: "Wandplatte",
+          text: "Das Format bestimmt, wo die Fugen am Spiegel und an der Nische verlaufen.",
+        },
+        {
+          key: "floor",
+          title: "Boden",
+          text: "Legen Sie das Mosaik neben die Schrankfront und das Parkett im Gang. So sehen Sie, wie die Farben an der Tür aufeinandertreffen.",
+        },
+      ],
+      caption: "Visualisierung des geplanten Showrooms in Spreitenbach.",
     },
     work: {
       headline: "Was wir eingebaut haben.",
@@ -99,33 +149,33 @@ export const de: Dictionary = {
         {
           key: "private",
           label: "Privat",
-          title: "Sie bauen oder renovieren.",
-          text: "Erzählen Sie uns vom Raum und schicken Sie ein Foto oder einen Plan mit. Wir melden uns mit einer ersten Einschätzung.",
-          cta: "Privates Projekt besprechen",
+          title: "Was soll im Raum Platz finden?",
+          text: "Zeigen Sie uns den Raum auf einem Foto oder einem Plan. Gemeinsam klären wir, welches Möbel Sie brauchen und ob wir auch Boden, Platten und Ausstattung für Sie zusammenstellen sollen.",
+          cta: "Projekt besprechen",
         },
         {
           key: "professional",
           label: "Architekten",
-          title: "Sie planen für Bauherren.",
-          text: "Wir prüfen Ihren Entwurf technisch, bemustern am Original und legen Werkstattzeichnungen zur Freigabe vor. Ihr Entwurf bleibt der Massstab.",
+          title: "Ihr Entwurf. Unser Handwerk.",
+          text: "Schicken Sie uns Ihren Entwurf. Wir prüfen Masse, Anschlüsse und Materialien. Vor der Fertigung erhalten Sie die Werkstattzeichnungen zur Freigabe. Die Montage stimmen wir mit der Bauleitung ab.",
           cta: "Planprüfung anfragen",
           more: "Zusammenarbeit mit Architekten",
         },
         {
           key: "developer",
           label: "Entwickler",
-          title: "Sie entwickeln mehrere Einheiten.",
-          text: "Küchen, Schränke und Einbauten massgefertigt oder als wiederholbares Paket je Wohnungstyp. Erfahrung bis 58 Wohnungen in einer Überbauung.",
-          cta: "Paket je Wohnungstyp anfragen",
+          title: "Was gehört in jede Wohnung?",
+          text: "Mit Grundrissen, Stückzahlen und gewünschtem Ausbaustandard kalkulieren wir die Ausstattung je Wohnungstyp. Auf Wunsch weisen wir Varianten separat aus und planen die Montage nach Bauetappen.",
+          cta: "Wohnungstyp kalkulieren lassen",
           more: "Angebot für Entwickler",
         },
       ],
     },
     showroom: {
-      headline: "Showroom Spreitenbach",
-      text: "Küchen, Ankleiden und Materialien am Original vergleichen, statt am Bildschirm.",
-      status: "In Planung. Industriestrasse 160/162, 8957 Spreitenbach. Eröffnung wird bekannt gegeben.",
-      cta: "Zum Showroom",
+      headline: "Wo ist die Kaffeemaschine?",
+      text: "Hinter der Schrankwand. Ein Griff, und die Türen verschwinden seitlich im Schrank. Nach der Pause schliessen Sie die Türen, und die Arbeitsfläche ist wieder weg.",
+      status: "Diese Wand sehen Sie künftig in unserem Showroom in Spreitenbach. Er ist in Planung.",
+      cta: "Rundgang durch den Showroom",
     },
     final: {
       headline: "Erzählen Sie uns von Ihrem Vorhaben.",
@@ -133,6 +183,20 @@ export const de: Dictionary = {
       primary: "Privates Projekt besprechen",
       secondary: "Als Architekt anfragen",
       tertiary: "Als Entwickler anfragen",
+    },
+  },
+  swaps: {
+    office: {
+      title: "Wo ist die Kaffeemaschine?",
+      text: "Ein Griff, und die Türen verschwinden seitlich im Schrank. Die Kaffeenische ist frei. Nach der Pause schliessen Sie die Türen, und die Arbeitsfläche verschwindet wieder.",
+      open: "Nische öffnen",
+      close: "Nische schliessen",
+    },
+    consultation: {
+      title: "Eine Wand für zwei Gespräche.",
+      text: "Für die Präsentation schieben Sie die Fronten zur Seite. Beim Gespräch am Tisch verschwindet der Bildschirm wieder hinter der Holzwand.",
+      open: "Bildschirm zeigen",
+      close: "Bildschirm verbergen",
     },
   },
   projects: {
@@ -153,35 +217,63 @@ export const de: Dictionary = {
       interiors: { title: "Türen, Wände und Einbauten", intro: "Raumhohe Türen in einer Flucht mit der Wand. Verkleidungen, in denen Schalter und Technik verschwinden. Regale, Bibliotheken, Raumteiler." },
       wine: { title: "Weinkeller und Bar", intro: "Flaschenwände aus Schwarzstahl, Bars in dunklem Holz, Weinkühler hinter Glas." },
       workplace: { title: "Büro und Empfang", intro: "Ein Ausbausystem für Sitzungszimmer, Teeküchen, Garderoben und Empfang: Regalwände mit Licht, Lüftungsgitter für die Technik, Akustiklamellen, Glastüren." },
-      series: { title: "In Serie", intro: "Dasselbe Detail in 58 Wohnungen, angepasst an jeden Grundriss. Küchen, Bäder und Einbauten als Standard, der wie Mass aussieht." },
+      series: { title: "In Serie", intro: "Wir legen mit Ihnen den Ausbaustandard für jeden Wohnungstyp fest. Dann nehmen wir vor Ort Mass, fertigen die Küchen, Schränke und Badmöbel und montieren sie in den vereinbarten Bauetappen. So passt der Ausbau in jede Wohnung, auch dort, wo der Grundriss wechselt." },
     },
   },
   expertise: {
     eyebrow: "Leistungen",
-    headline: "Von der Idee bis zum fertigen Raum.",
-    intro: "SARTO verbindet Innenarchitektur, Materialgestaltung und massgefertigten Innenausbau. Wir entwickeln individuelle Raumkonzepte, beraten bei der Materialwahl und begleiten die Umsetzung bis zur Fertigstellung der vereinbarten Arbeiten, mit eigener Schreinerfertigung und ausgewählten Fachpartnern.",
+    headline: "Vom Schrank zur ganzen Wohnung.",
+    intro: "Vielleicht fehlt im Entrée nur die Garderobe. Vielleicht beziehen Sie gerade eine neue Wohnung. Wir planen mit Ihnen das einzelne Möbel oder richten auf Wunsch alle Räume ein.",
     detailCta: "Projekt besprechen",
     otherLabel: "Weitere Bereiche",
     worldsLabel: "Vier Produktwelten",
     worldsHeadline: "Auf Mass. Bis ins Detail.",
     areas: {
-      label: "Sechs Leistungsbereiche",
-      headline: "Was wir selbst leisten. Und was mit Partnern entsteht.",
-      intro: "SARTO ist Partner für Konzeption, Gestaltung und Realisierung massgefertigter Innenräume. Wir müssen nicht alle Gewerke selbst ausführen. Die Stärke liegt in der Verbindung von Interior Design, Materialkompetenz, eigener Fertigung und koordinierter Umsetzung. Was woher kommt, sagen wir offen.",
-      roles: {
-        crafted: { title: "Crafted by us", text: "Eigene Schreinerfertigung und massgefertigte Einbauten." },
-        designed: { title: "Designed with us", text: "Innenarchitektur, Planung und Materialkonzeption, je nach Projekt mit eigenen oder externen Spezialisten." },
-        delivered: { title: "Delivered together", text: "Ergänzende Leistungen, Lieferung und Montage mit ausgewählten Partnern." },
-      },
+      label: "Angebot",
+      headline: "Vom Schrank zur ganzen Wohnung.",
+      intro: "Vielleicht fehlt im Entrée nur die Garderobe. Vielleicht beziehen Sie gerade eine neue Wohnung. Wir planen mit Ihnen das einzelne Möbel oder richten auf Wunsch alle Räume ein.",
       items: [
-        { n: "01", title: "Interior Architecture & Design", text: "Raumkonzepte, Grundrissoptimierung, Gestaltung, Visualisierungen und Entwicklung individueller Innenausbaulösungen.", role: "designed" },
-        { n: "02", title: "Materials & Finishes", text: "Materialkonzepte, Oberflächen, Furniere, Stein, Beschläge, Farben und aufeinander abgestimmte Materialwelten. Bemustert am Original.", role: "designed" },
-        { n: "03", title: "Bespoke Manufacturing", text: "Eigene Fertigung von Küchen, Ankleiden, Einbauschränken, Badmöbeln und weiteren individuellen Schreinerarbeiten über Limani.", role: "crafted" },
-        { n: "04", title: "Project Coordination", text: "Ausführungsplanung, technische Abstimmung, Bemusterung, Produktionsvorbereitung und Koordination des vereinbarten Leistungsumfangs.", role: "designed" },
-        { n: "05", title: "Installation & Execution", text: "Lieferung, fachgerechte Montage, Qualitätskontrolle und Übergabe. Eigene Ausführung oder qualifizierte Montagepartner.", role: "delivered" },
-        { n: "06", title: "Complementary Solutions", text: "Ergänzende Produkte und Gewerke über ausgewählte Partner, projektbezogen koordiniert.", role: "delivered" },
+        {
+          label: "Schreinerei",
+          title: "Möbel nach Mass inklusive Montage",
+          text: "Küchen, Garderoben, Ankleiden, Einbauschränke und Badmöbel fertigen wir passend zu Ihrem Grundriss. Auch Türen, Wandverkleidungen, Regale und Einzelmöbel planen, liefern und montieren wir.",
+        },
+        {
+          label: "Innenarchitektur",
+          title: "Der Grundriss als Ausgangspunkt",
+          text: "Wir planen mit Ihnen, wo Sie kochen, arbeiten und Stauraum brauchen. Steht der Entwurf Ihres Architekturbüros bereits, setzen wir ihn in Werkstattzeichnungen um und legen Ihnen Materialmuster vor.",
+        },
+        {
+          label: "Ausstattung",
+          title: "Von der Küchenfront bis zum Parkett",
+          text: "Auf Wunsch liefern wir die komplette Innenausstattung. Dazu gehören Küchen mit Geräten, Abdeckungen und Armaturen, die Ausstattung für Bad und Dusche sowie Wandplatten, Bodenplatten und Parkett.",
+        },
+        {
+          label: "Ausführung",
+          title: "Wer übernimmt welche Arbeiten?",
+          text: "Ihre Offerte zeigt, was wir liefern und montieren. Für die Verlegung von Parkett und Platten sowie für Sanitärarbeiten und Elektroanschlüsse halten wir vorab fest, wer die Arbeiten ausführt.",
+        },
       ],
-      note: "SARTO übernimmt nicht automatisch alle Gewerke und tritt nicht als Generalunternehmer auf. Welche Leistungen wir selbst erbringen und welche mit Partnern entstehen, halten wir vor Projektstart schriftlich fest.",
+      cta: "Alle Leistungen",
+    },
+    series: {
+      headline: "Massarbeit. Auch in Serie.",
+      text: "Vom bewährten Standard für Mietwohnungen bis zum exklusiven Innenausbau mit ausgesuchtem Furnier und Naturstein. Sie wählen die Ausstattung. Wir fertigen jede Küche nach dem Grundriss der Wohnung.",
+      cards: [
+        {
+          image: "sr-kueche-hell",
+          label: "Helle Inselküche",
+          title: "Eine schmale Linie.",
+          text: "Schwarze Griffleisten gliedern die hellen Fronten. Die schlanke Abdeckung lässt die Insel leicht wirken.",
+        },
+        {
+          image: "sr-kueche-dunkel",
+          label: "Dunkle Inselküche",
+          title: "Eine kräftige Kante.",
+          text: "Die sechs Zentimeter hohe, helle Kante hebt sich von den dunklen Fronten ab. Zur Raumseite öffnet sich ein verglastes Regal.",
+        },
+      ],
+      caption: "Visualisierungen des geplanten Showrooms in Spreitenbach.",
     },
     entries: [
       {
@@ -203,7 +295,7 @@ export const de: Dictionary = {
         },
         execution: {
           title: "Umsetzung",
-          text: "Aufmass am Bau, Werkstattzeichnung mit Gerätespiegel, Abstimmung mit Sanitär und Elektro. Fertigung bei Limani, Prüfung vor Versand, Montage koordiniert mit der Baustelle. Der Leistungsumfang wird je Projekt vereinbart.", // OP
+          text: "Aufmass am Bau, Werkstattzeichnung mit Gerätespiegel, Abstimmung mit Sanitär und Elektro. Fertigung bei Limani, Prüfung vor Versand, Montage der Küche inklusive. Wer Wasser und Strom anschliesst, halten wir in der Offerte fest.", // OP
         },
         image: "kitchen-light",
       },
@@ -226,7 +318,7 @@ export const de: Dictionary = {
         },
         execution: {
           title: "Umsetzung",
-          text: "Planung ab Grundriss, Innenaufteilung nach Ihrem Garderobeninventar, Lichtplanung mit dem Elektriker. Fertigung bei Limani, Montage koordiniert vor Ort. Leistungsumfang je Projekt vereinbart.",
+          text: "Planung ab Grundriss, Innenaufteilung nach Ihrem Garderobeninventar, Lichtplanung mit dem Elektriker. Fertigung bei Limani, Montage inklusive. Wer die Elektroanschlüsse ausführt, steht in der Offerte.",
         },
         image: "wardrobe",
       },
@@ -249,7 +341,7 @@ export const de: Dictionary = {
         },
         execution: {
           title: "Umsetzung",
-          text: "Abstimmung mit Sanitärplanung und Plattenleger, Werkstattzeichnung mit Anschlüssen. Fertigung bei Limani, Montage koordiniert. Leistungsumfang je Projekt vereinbart.",
+          text: "Abstimmung mit Sanitärplanung und Plattenleger, Werkstattzeichnung mit Anschlüssen. Fertigung bei Limani, Montage der Möbel inklusive. Plattenarbeiten und Wasseranschlüsse regeln wir separat in der Offerte.",
         },
         image: "bath",
       },
@@ -272,7 +364,7 @@ export const de: Dictionary = {
         },
         execution: {
           title: "Umsetzung",
-          text: "Planung mit Architektur und Bauleitung, Werkstattzeichnung, Bemusterung. Fertigung bei Limani, Montage koordiniert. Leistungsumfang je Projekt vereinbart.",
+          text: "Planung mit Architektur und Bauleitung, Werkstattzeichnung, Bemusterung. Fertigung bei Limani, Montage inklusive.",
         },
         image: "corridor",
       },
@@ -283,7 +375,7 @@ export const de: Dictionary = {
     headline: "Ihr Entwurf. Unser Handwerk.",
     lede: "Eine gute Idee verdient eine Ausführung, die ihr gerecht wird.",
     intro: [
-      "SARTO unterstützt Architekten und Innenarchitekten bei der Realisierung anspruchsvoller Innenausbauten. Von der technischen Abstimmung und Materialbemusterung über die Fertigung bis zur vereinbarten Montage.",
+      "SARTO unterstützt Architekten und Innenarchitekten bei der Realisierung anspruchsvoller Innenausbauten. Von der technischen Abstimmung und Materialbemusterung über die Fertigung bis zur Montage.",
       "Bei Projekten mit bestehender Architektur übernehmen wir die gewünschten Teilbereiche und respektieren die gestalterische Verantwortung. Ihr gestalterischer Anspruch bleibt der Massstab. Unser Handwerk macht ihn sichtbar.",
     ],
     pillars: [
@@ -292,8 +384,14 @@ export const de: Dictionary = {
       { title: "Bemusterung", text: "Echte Muster von Furnier, Stein, Lack und Metall. Auf Wunsch Mustertafeln für die Bauherrschaft." },
       { title: "Termine", text: "Vereinbarte Daten für Fertigung und Lieferung, abgestimmt auf den Bauablauf." }, // OP
       { title: "Qualitätskontrolle", text: "Prüfung vor dem Versand, dokumentiert." }, // OP
-      { title: "Montage", text: "Eigene Ausführung oder qualifizierte Montagepartner, koordiniert mit Bauleitung und Nebengewerken." },
+      { title: "Montage", text: "Die Montage unserer Möbel gehört zum Auftrag, abgestimmt mit Bauleitung und Nebengewerken." },
     ],
+    example: {
+      eyebrow: "Werkplanung",
+      headline: "Passt der Ausschnitt?",
+      text: "Bei dieser Insel prüfen wir vor der Freigabe der Abdeckung, ob der Ausschnitt zum Kochfeld passt und im Unterbau Platz für die fünf Bedienknöpfe bleibt. Erst dann geben wir die Zeichnung zur Fertigung frei.",
+      caption: "Planungsbeispiel aus dem Showroom Spreitenbach. Visualisierung.",
+    },
     collaboration: {
       eyebrow: "Ablauf",
       headline: "So arbeiten wir mit Ihnen.",
@@ -312,31 +410,72 @@ export const de: Dictionary = {
   },
   developers: {
     eyebrow: "Für Entwickler",
-    headline: "Individuell im Anspruch. Durchdacht in der Serie.",
-    lede: "Von exklusiven Einzelobjekten bis zu grösseren Wohnentwicklungen: SARTO verbindet Gestaltung, Materialkompetenz und massgefertigten Innenausbau mit projektbezogener Planung und Fertigung.",
+    headline: "Massarbeit. Auch in Serie.",
+    lede: "Vom bewährten Standard für Mietwohnungen bis zum exklusiven Innenausbau mit ausgesuchtem Furnier und Naturstein. Sie wählen die Ausstattung. Wir fertigen jede Küche nach dem Grundriss der Wohnung.",
     intro: [
       "Je nach Auftrag realisieren wir einzelne massgefertigte Elemente, zusammenhängende Innenraumkonzepte oder grössere Leistungspakete über mehrere Wohneinheiten. Individuelle Gestaltung, wo sie Wert schafft. Wiederholbare Lösungen, wo sie Sicherheit geben.",
       "Ein Ansprechpartner für den Innenausbau. Ein gemeinsamer Anspruch an das Ergebnis. Welche Leistungen SARTO selbst erbringt und welche über Partner erfolgen, wird je Projekt transparent vereinbart.",
     ],
+    variants: {
+      eyebrow: "Ausbaustandard",
+      headline: "Ein Grundriss. Zwei Ausstattungen.",
+      text: "Beim gleichen Küchenplan bleiben Masse, Aufteilung und Montage gleich. Es wechseln nur die Teile, die Sie wechseln wollen. Die Offerte zeigt, was das je Wohnung und über das ganze Projekt kostet.",
+      switchLabel: "Variante wählen",
+      options: [
+        {
+          tab: "Variante A",
+          name: "Grundausbau",
+          rows: [
+            "Heller Dekor, matt",
+            "Quarzkomposit, schmale Kante",
+          ],
+          price: "Grundpreis je Wohnung",
+        },
+        {
+          tab: "Variante B",
+          name: "Gehobener Ausbau",
+          rows: [
+            "Nussbaum, furniert",
+            "Naturstein, kräftige Kante",
+          ],
+          price: "Mehrpreis je Wohnung, separat ausgewiesen",
+        },
+      ],
+      changesLabel: "Das wechselt",
+      changes: [
+        "Front",
+        "Abdeckung",
+      ],
+      priceLabel: "In der Offerte",
+      sameLabel: "Das bleibt gleich",
+      same: [
+        "Grundriss und Masse",
+        "Aufteilung und Geräteplätze",
+        "Lieferung und Montage in Bauetappen",
+      ],
+      note: "Beispiel mit schematischer Ansicht. Materialien und Varianten legen wir je Projekt fest.",
+      cta: "Wohnungstyp kalkulieren lassen",
+      drawing: "Ansicht einer Küchenzeile mit Hochschränken, Unterschränken und Abdeckung",
+    },
     segmentsLabel: "Drei Projektwelten",
     segments: [
       {
         key: "residences",
-        title: "Private Residences",
+        title: "Einzelobjekte",
         text: "Villen, Penthouses und hochwertige Einzelobjekte.",
         points: ["Individuelle Gestaltung ab Konzept", "Materialqualität am Original bemustert", "Ausführungsdetails, die den Entwurf tragen"],
         image: "villa-kitchen",
       },
       {
         key: "developments",
-        title: "Residential Developments",
+        title: "Miet- und Eigentumswohnungen",
         text: "Mehrfamilienhäuser, Wohnüberbauungen, mehrere Einheiten.",
         points: ["Standardisierung dort, wo sie sinnvoll ist", "Individualisierung dort, wo sie Wert schafft", "Küchen-, Schrank- und Badmöbelpakete je Wohnungstyp"],
         image: "ueberbauung-04",
       },
       {
         key: "hospitality",
-        title: "Hospitality & Commercial",
+        title: "Hotel und Gewerbe",
         text: "Hotels, Serviced Apartments, ausgewählte Gewerbeflächen.",
         points: ["Einheitliche Material- und Ausführungsstandards", "Wiederholbare Einheiten über mehrere Räume", "Abstimmung mit Betreiber und Bauleitung"],
         image: "hotel-truss",
@@ -434,7 +573,7 @@ export const de: Dictionary = {
       text: [
         "Hinter SARTO steht Limani, ein Familienunternehmen mit eigener Fertigung. Das Wissen über Holz, Furnier und Verbindung wird dort weitergegeben: von Hand zu Hand, von Generation zu Generation.",
         "Begonnen hat es 1959 mit einer kleinen Schreinerei. Nach Jahren im Möbelhandel fertigt die Familie seit 2002 wieder in der eigenen Werkstatt.",
-        "SARTO ist die Marke, die Sie sehen. Limani ist die Werkstatt, die baut. Ergänzende Leistungen realisieren wir mit ausgewählten Partnern und sagen offen, was wir selbst leisten und was mit Partnern entsteht.",
+        "SARTO plant Ihre Möbel und übernimmt die Lieferung und Montage. Gefertigt werden sie in der Schreinerei Limani. Auf Wunsch planen wir mit Ihnen den gesamten Innenraum und liefern die Ausstattung.",
       ],
       note: "",
     },
@@ -448,48 +587,41 @@ export const de: Dictionary = {
   },
   showroom: {
     eyebrow: "Showroom Spreitenbach",
-    headline: "Material sehen. Räume erleben.",
-    lede: "Der SARTO Showroom an der Industriestrasse 160/162 in Spreitenbach ist als Haus gedacht, nicht als Ausstellung: Räume zum Begehen, in denen Material, Verarbeitung und fertige Lösung an einem Ort zu beurteilen sind.",
-    status: "In Planung. Die Angaben beruhen auf der Entwurfsplanung von POSTARCH (Stand 14.10.2026) und können sich ändern. Eröffnung wird bekannt gegeben.",
-    factsLabel: "Eckdaten",
-    facts: [
-      { value: "12", label: "Bereiche zum Begehen" },
-      { value: "2", label: "Küchen in zwei Materialwelten" },
-      { value: "18 m²", label: "Materialbibliothek" },
-      { value: "12", label: "Plätze am Tisch im Innenhof" },
+    headline: "Welche Front passt zu Ihrem Boden?",
+    lede: "In Spreitenbach entsteht unser Showroom. Hier können Sie künftig zwei Küchen vergleichen, die Schränke der Ankleide öffnen und im Bad sehen, wie Stein, Holz und Armaturen zusammenwirken.",
+    status: "In Planung. Visualisierungen nach dem Planungsstand vom 23.12.2026, Änderungen vorbehalten. Die Eröffnung geben wir bekannt.",
+    choices: [
+      {
+        title: "Am selben Tisch vergleichen.",
+        text: "Legen Sie eine Küchenfront neben Ihr Parkett. Wählen Sie dazu eine Abdeckung und halten Sie die Armatur daneben. Oft verändert ein einziger Materialwechsel die Wirkung des ganzen Raums.",
+      },
+      {
+        title: "Vier Böden, vier Wirkungen.",
+        text: "Eine breite Diele gibt dem Raum eine andere Richtung als ein Fischgratboden. Für Spreitenbach sind zwei Dielenbreiten, Chevron und Fischgrat vorgesehen.",
+      },
     ],
-    zonesLabel: "Bereiche",
+    movingLabel: "Zum Ausprobieren",
+    zonesLabel: "Zwölf Bereiche und eine Terrasse",
     zones: [
-      { id: "kitchen-2", title: "Küche in Nussbaum und Stein", text: "Fronten in dunklem Nussbaum, Insel mit Steinabdeckung, Geräte von Miele und Bora, Armatur von Gessi.", area: "19 m²", surface: "walnut-dark", image: "hero-kitchen" },
-      { id: "kitchen-1", title: "Küche in hellem Lack", text: "Ruhige Zeile mit Hochschränken, Abdeckung in Keramik. Die zweite Materialwelt, bewusst anders.", area: "13 m²", surface: "ivory", image: "kitchen-light" },
-      { id: "wardrobe", title: "Begehbare Ankleide", text: "Fronten in Sablé-Ton, Glastüren, Insel mit Glasabdeckung und beleuchteten Fächern.", area: "15 m²", surface: "cocoa", image: "wardrobe" },
-      { id: "bedroom", title: "Schlafen und Stauraum", text: "Schrankwand mit Spiegeltüren, Schminktisch mit Steinplatte und Schmuckeinsätzen.", area: "16 m²", surface: "oak", image: "bedroom" },
-      { id: "library", title: "Materialbibliothek", text: "Furniere, Steine, Lacke, Metalle und Beschläge zum Anfassen. Mit Mustertisch aus Stein.", area: "18 m²", surface: "stone-light", image: "samples-dark" },
-      { id: "bath", title: "Bad", text: "Freistehende Wanne, Doppelwaschtisch in Stein mit Nussbaumunterbau, Spiegelschränke.", area: "7 m²", surface: "stone", image: "bath" },
-      { id: "shower", title: "Dusche und WC", text: "Stein an Wand und Boden, Waschtisch mit Spiegelschrank. Die kompakte Lösung.", surface: "stone", image: "shower" },
-      { id: "wine", title: "Weinkeller", text: "Regale aus Nussbaum, drei Weinkühler von Miele hinter Glas.", area: "8 m²", surface: "walnut-dark", image: "wine" },
-      { id: "office", title: "Büro", text: "Wandverkleidung in Nussbaum, Regal in Stein, Pocket Door. Innenausbau, wie er im Haus vorkommt.", area: "12 m²", surface: "walnut", image: "door" },
-      { id: "consultation", title: "Beratung", text: "Ovaler Tisch, Medienwand, Garderobe. Hier werden Projekte besprochen und Muster entschieden.", area: "14 m²", surface: "walnut", image: "dining-wine" },
-      { id: "utility", title: "Reduit", text: "Waschmaschine und Trockner von Miele, Abdeckung in Travertin. Auch der Nebenraum ist gestaltet.", area: "4 m²", surface: "ivory" },
-      { id: "courtyard", title: "Innenhof", text: "Olivenbaum, Tisch für zwölf, Aussenküche mit Grill. Der Showroom endet nicht an der Tür.", surface: "stone-light", image: "olive" },
+      { id: "entrance", title: "Eingang und Garderobe", text: "Eine Sitznische zum Schuheanziehen. Darunter eine Schublade, daneben ein raumhoher Schrank.", surface: "ivory", image: "sr-garderobe" },
+      { id: "wine", title: "Weinkeller", text: "Hinter Glas verbinden sich beleuchtete Flaschenregale, eine Arbeitsfläche und Platz für Weinkühler.", surface: "walnut-dark", image: "sr-weinkeller" },
+      { id: "library", title: "Materialbibliothek", text: "Am grossen Tisch vergleichen Sie die ausgewählte Front mit der Abdeckung, der Wandplatte und dem Parkett.", surface: "stone-light", image: "sr-materialbibliothek" },
+      { id: "kitchen-2", title: "Dunkle Inselküche", text: "Die sechs Zentimeter hohe, helle Kante hebt sich von den dunklen Fronten ab. Zur Raumseite öffnet sich ein verglastes Regal.", surface: "walnut-dark", image: "sr-kueche-dunkel" },
+      { id: "consultation", title: "Beratung", text: "Die Schiebeelemente öffnen den Blick auf den Bildschirm. Nach der Präsentation schliessen sie sich wieder zur Holzwand.", surface: "walnut", image: "sr-beratung-geschlossen" },
+      { id: "wardrobe", title: "Ankleide", text: "Hinter den Glasfronten sind Kleider und Fächer beleuchtet. Die Insel in der Mitte bietet Platz für kleine Dinge.", surface: "cocoa", image: "sr-ankleide" },
+      { id: "office", title: "Büro", text: "Seitlich einschiebbare Türen geben die Kaffeenische frei. Bei geschlossenem Schrank bleibt die Arbeitsfläche verborgen.", surface: "walnut", image: "sr-buero-offen" },
+      { id: "bedroom", title: "Schlafzimmer", text: "Eine Schrankwand vereint Stauraum und Schminkplatz. Die Schiebetür gibt je nach Stellung die Nische oder das Regal frei.", surface: "oak", image: "sr-schlafzimmer" },
+      { id: "kitchen-1", title: "Helle Inselküche", text: "Schwarze Griffleisten gliedern die hellen Fronten. Die schlanke Abdeckung lässt die Insel leicht wirken.", surface: "ivory", image: "sr-kueche-hell" },
+      { id: "utility", title: "Reduit", text: "Waschturm und Hochschrank stehen nebeneinander. Gegenüber bleibt eine Arbeitsfläche zum Sortieren und Falten.", surface: "ivory", image: "sr-reduit" },
+      { id: "shower", title: "Dusche und WC", text: "Der schwebende Waschtisch lässt den Boden frei. Eine farbige Plattenwand setzt die Dusche vom übrigen Raum ab.", surface: "stone", image: "sr-dusche" },
+      { id: "bath", title: "Bad", text: "Die helle Abdeckung des Doppelwaschtischs trifft auf Fronten in Nussbaumdekor. Gegenüber der Tür liegt eine Nische in der Wand.", surface: "stone", image: "sr-bad-raum" },
     ],
-    planLabel: "Grundriss",
-    planCaption: "Entwurfsplanung POSTARCH, Stand 14.10.2026. Nicht massstäblich, Änderungen vorbehalten.",
-    materialsLabel: "Materialien im Showroom",
-    materials: ["Cleaf Fronda S156 (Nussbaum)", "Cleaf Sablé LR27", "Cleaf Ovatta UB19", "Mirage Taj Mahal", "Mirage Travertine", "Cosentino Dekton Nomak", "Éclos Eclectic Veins"],
-    partnersLabel: "Geräte und Armaturen",
-    partners: ["Miele", "Bora", "Gessi", "Dornbracht", "Grohe", "Flammkraft"],
-    experience: {
-      headline: "Als Haus gedacht.",
-      text: [
-        "Im Showroom stehen keine Möbel in Reihe. Sie gehen durch eine Küche mit Fenster, eine Ankleide mit Türe, ein Bad mit Wasser.",
-        "So lässt sich beurteilen, was am Bildschirm nicht zu beurteilen ist: Haptik, Licht auf der Oberfläche, die Fuge im Streiflicht.",
-      ],
-    },
+    terrace: "Die Terrasse bildet den Abschluss des Rundgangs. Ihre Ausstattung ist noch in Planung.",
     visit: {
-      headline: "Privater Besuch.",
-      text: "Besuche finden nach Vereinbarung statt, mit Zeit für Ihr Projekt. Hinterlassen Sie uns Ihre Kontaktdaten, wir melden uns zur Terminabstimmung, sobald der Showroom eröffnet ist.",
+      headline: "Bringen Sie Ihren Grundriss mit.",
+      text: "Der Showroom ist in Planung. Wir melden uns, sobald Besuche möglich sind. Wenn Sie schon heute ein Projekt besprechen möchten, können Sie uns Ihren Grundriss schicken.",
       button: "Besuch vormerken",
+      project: "Projekt jetzt besprechen",
       addressLabel: "Adresse",
       mapLabel: "Karte öffnen",
     },
@@ -518,9 +650,11 @@ export const de: Dictionary = {
       objectTypes: ["Villa / Einzelobjekt", "Mehrfamilienhaus", "Wohnüberbauung", "Hotel / Serviced Apartments", "Gewerbe", "Anderes"],
       units: "Anzahl Einheiten",
       scope: "Gewünschter Leistungsumfang",
-      scopes: ["Küchen", "Einbauschränke / Ankleiden", "Badmöbel", "Innenausbau", "Innenarchitektur / Materialkonzept", "Montage"],
+      scopes: ["Küchen", "Einbauschränke / Ankleiden", "Badmöbel", "Türen und Wandverkleidungen", "Parkett, Platten, Armaturen", "Innenarchitektur / Materialkonzept"],
       timeframe: "Geplanter Realisierungszeitraum",
       timeframes: ["Innerhalb von 6 Monaten", "6 bis 12 Monate", "12 bis 24 Monate", "Später / offen"],
+      need: "Was möchten Sie mit uns besprechen? (optional)",
+      needs: ["Möbel inklusive Montage", "Möbel und weitere Ausstattung", "Das gesamte Raumkonzept", "Noch offen"],
       message: "Beschreibung (optional)",
       messageHint: "Raum, Wünsche, Zeitrahmen. Alles, was uns hilft, Ihr Vorhaben zu verstehen.",
       files: "Pläne oder Referenzbilder (optional)",
@@ -592,12 +726,13 @@ export const de: Dictionary = {
   },
   footer: {
     claim: "The craft of finished spaces.",
-    statement: "Massgefertigter Innenausbau. Handwerk mit Charakter.",
+    statement: "Schreinerei und Innenausbau. Vom Einzelstück bis zur Serie.",
     navLabel: "Navigation",
     legalLabel: "Rechtliches",
     contactLabel: "Kontakt",
     rights: "Alle Rechte vorbehalten.",
     limani: "Manufacturing heritage by Limani.",
     entity: "SARTO ist eine Marke der Fernsicht Immobilien AG.",
+    pictures: "Der Showroom ist in Planung und als Visualisierung gezeigt. Unter «Arbeiten» sehen Sie Fotos ausgeführter Projekte.",
   },
 };

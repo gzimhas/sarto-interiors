@@ -27,8 +27,8 @@ export const site = {
   },
   /** Showroom status flag. Do not describe the showroom as open until true. */
   showroomOpen: false,
-  /** Design plan: POSTARCH, proposal design, dated 14.10.2026. */
-  showroomPlanDate: "14.10.2026",
+  /** Design plan: POSTARCH, proposal design, dated 23.12.2026. */
+  showroomPlanDate: "23.12.2026",
   showroomArchitect: "POSTARCH",
   social: {} as Record<string, string>,
 } as const;
@@ -57,6 +57,10 @@ function img(id: string, i: ImgInput): ImageAsset {
 const concept = (id: string, w: number, h: number, surface: Surface, de: string, en: string, brief = "Concept visual from the SARTO moodboard. Labelled as visual. Replace with full-resolution render or photograph.") =>
   img(id, { status: "CONCEPT_IMAGE", src: `/images/concept/${id}.jpg`, w, h, surface, alt: { de, en }, brief });
 
+/** Showroom visualisations, design status 23.12.2026. Always labelled as visuals. */
+const showroom = (id: string, file: string, w: number, h: number, de: string, en: string) =>
+  img(id, { status: "CONCEPT_IMAGE", src: `/images/showroom/${file}.jpg`, w, h, surface: "cocoa", alt: { de, en }, brief: "Replace with a photograph once the showroom is built." });
+
 /** Real photographs of executed work (reference projects). */
 const real = (id: string, w: number, h: number, surface: Surface, de: string, en: string) =>
   img(id, { status: "REAL", src: `/images/projects/${id}.jpg`, w, h, surface, alt: { de, en }, brief: "Reference photograph. Scope and year to be confirmed by Limani (MISSING_ASSETS.md)." });
@@ -69,7 +73,6 @@ const remote = (id: string, file: string, w: number, h: number, surface: Surface
 export const images: Record<string, ImageAsset> = Object.fromEntries(
   [
     /* Hero and atmosphere */
-    img("showroom-axo", { status: "CONCEPT_IMAGE", src: "/images/showroom-axo.jpg", w: 1774, h: 887, surface: "cocoa", alt: { de: "Axonometrie des SARTO Showrooms: Eingang, Project Lounge, Ankleide, zwei Küchen, Innenhof", en: "Axonometric view of the SARTO showroom: entrance, project lounge, dressing room, two kitchens, courtyard" }, brief: "Showroom visual based on the POSTARCH plan. Labelled as visual." }),
     concept("hero-kitchen", 1774, 887, "walnut-dark", "Küche aus dunklem Nussbaum mit Natursteininsel, Blick auf See und Berge", "Dark walnut kitchen with a natural stone island, view across lake and mountains", "Hero render (GH, 19.10.2026). Labelled as visual until the first finished SARTO space is photographed."),
     concept("kitchen-light", 1500, 778, "walnut", "Küche mit Steininsel und Nussbaumfronten im Tageslicht", "Kitchen with stone island and walnut fronts in daylight"),
     concept("wardrobe", 1400, 1155, "cocoa", "Begehbare Ankleide aus Nussbaum mit beleuchteten Fächern und Insel", "Walk-in walnut dressing room with lit compartments and island"),
@@ -82,7 +85,7 @@ export const images: Record<string, ImageAsset> = Object.fromEntries(
     concept("handle", 1100, 814, "walnut-dark", "Griffprofil in Bronze auf Nussbaum", "Bronze handle profile on walnut"),
     concept("hands", 1000, 1392, "oak", "Hände beim Hobeln von Nussbaum", "Hands planing walnut"),
     concept("plane", 1100, 711, "oak", "Handhobel und Späne auf der Werkbank", "Hand plane and shavings on the bench"),
-    concept("samples", 1200, 811, "stone-light", "Materialmuster auf Plänen: Nussbaum, Stein, Bronze", "Material samples on drawings: walnut, stone, bronze"),
+    concept("samples", 1200, 751, "stone-light", "Materialmuster auf Plänen: Nussbaum, Stein, Bronze", "Material samples on drawings: walnut, stone, bronze"),
     concept("samples-dark", 1000, 992, "stone", "Muster: Naturstein, Nussbaum, Textil, Bronze", "Samples: natural stone, walnut, textile, bronze"),
     concept("dining-wine", 1400, 1019, "walnut-dark", "Esszimmer mit Weinvitrine aus Nussbaum und Glas", "Dining room with walnut and glass wine display"),
     concept("wine", 1000, 1110, "walnut-dark", "Weinkeller mit beleuchteten Regalen", "Wine cellar with lit shelving"),
@@ -92,6 +95,26 @@ export const images: Record<string, ImageAsset> = Object.fromEntries(
     concept("shower", 1000, 1181, "stone", "Dusche in Naturstein mit Glaswand", "Natural stone shower with glass wall"),
     concept("bedroom-wide", 1200, 717, "cocoa", "Schlafzimmer mit Einbauten und Seesicht", "Bedroom with fitted joinery and lake view"),
     concept("stone-island", 1200, 811, "stone", "Kücheninsel aus Naturstein, Blick auf den See", "Natural stone kitchen island, lake view"),
+
+    /* Planned showroom, Spreitenbach */
+    showroom("sr-uebersicht", "uebersicht", 1711, 919, "Schrägansicht des Showrooms mit der Raumfolge vom Eingang bis zur Terrasse.", "Angled view of the showroom with the sequence of rooms from entrance to terrace."),
+    showroom("sr-eingang", "eingang", 2000, 1125, "Vom Eingang führt der Blick zwischen Weinkeller und Sitznische hindurch zum Mustertisch.", "From the entrance the view leads between wine cellar and seating niche to the sample table."),
+    showroom("sr-garderobe", "garderobe", 1400, 1870, "Helle Schrankfront mit schwarzem Griff und gepolsterter Sitznische neben der Tür.", "Light cabinet front with black handle and upholstered seating niche beside the door."),
+    showroom("sr-weinkeller", "weinkeller", 2000, 1497, "Hinter einer Glaswand leuchten die Regale des Weinkellers über einer gepolsterten Bank.", "Behind a glass wall the wine cellar shelves glow above a bench."),
+    showroom("sr-materialbibliothek", "materialbibliothek", 2000, 1333, "Grosser Mustertisch mit Sitzplätzen vor raumhohen Vorhängen.", "Large sample table with seating in front of full-height curtains."),
+    showroom("sr-kueche-dunkel", "kueche-dunkel", 1672, 941, "Dunkle Küchenzeile mit heller Abdeckung und verglastem Regal in der Insel.", "Dark kitchen run with light worktop and glazed shelf in the island."),
+    showroom("sr-kueche-ansicht", "kueche-ansicht", 2000, 1327, "Seitlicher Blick auf die Insel mit Kochfeld und die dahinterliegende Arbeitsnische.", "Side view of the island with hob and the working niche behind it."),
+    showroom("sr-beratung-geschlossen", "beratung-geschlossen", 2000, 1269, "Geschlossene Holzfront hinter dem Besprechungstisch.", "Closed timber front behind the meeting table."),
+    showroom("sr-beratung-offen", "beratung-offen", 2000, 1269, "Die Holzfront ist zur Seite geschoben und gibt den Bildschirm frei.", "The timber front is pushed aside and reveals the screen."),
+    showroom("sr-ankleide", "ankleide", 2000, 1333, "Beleuchtete Kleiderschränke hinter Glas und eine freistehende Schubladeninsel.", "Lit wardrobes behind glass and a freestanding drawer island."),
+    showroom("sr-buero-geschlossen", "buero-geschlossen", 2000, 1125, "Geschlossene Schrankwand hinter dem runden Tisch, rechts ein offenes Musterregal.", "Closed cabinet wall behind the round table, open sample shelf on the right."),
+    showroom("sr-buero-offen", "buero-offen", 2000, 1125, "Die Schranktüren sind seitlich eingeschoben. Die Kaffeenische ist frei.", "The cabinet doors are pushed into the sides. The coffee niche is open."),
+    showroom("sr-schlafzimmer", "schlafzimmer", 2000, 1125, "Schlafzimmer mit Einbauten zu beiden Seiten des Bettes und Schminkplatz rechts.", "Bedroom with fitted furniture on both sides of the bed and a dressing table on the right."),
+    showroom("sr-kueche-hell", "kueche-hell", 1536, 1024, "Helle Küche mit Insel, schwarzen Griffleisten und Hochschränken an der Rückwand.", "Light kitchen with island, black handle profiles and tall units along the back wall."),
+    showroom("sr-reduit", "reduit", 1400, 2100, "Blick ins Reduit mit Waschturm, Hochschrank und freier Arbeitsfläche links.", "View into the utility room with laundry tower, tall cupboard and free worktop on the left."),
+    showroom("sr-dusche", "dusche", 2000, 1125, "Dusche mit farbiger Plattenwand und seitlich angeordnetem Waschtisch.", "Shower with coloured tiled wall and vanity to the side."),
+    showroom("sr-bad-moebel", "bad-moebel-detail", 2000, 1126, "Doppelwaschtisch mit heller Abdeckung, zwei Armaturen und Schubladen in Nussbaumdekor.", "Double vanity with light top, two taps and drawers in walnut decor."),
+    showroom("sr-bad-raum", "bad-raum", 2000, 1125, "Links der Doppelwaschtisch, rechts die Badewanne. Dazwischen liegen das Bodenmosaik und die Wandnische.", "Double vanity on the left, bathtub on the right. Between them the floor mosaic and the wall niche."),
 
     /* Reference: family house (efh) */
     real("efh-wardrobe", 1600, 1200, "cocoa", "Einfamilienhaus: Schrankwand in dunkler Eiche mit Glastüren und beleuchteten Fächern", "Family house: dark oak wardrobe wall with glass doors and lit compartments"),
