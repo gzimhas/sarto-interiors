@@ -433,6 +433,7 @@ export const de: Dictionary = {
       headline: "Die Werkstatt.",
       text: [
         "Hinter SARTO steht Limani, ein Familienunternehmen mit eigener Fertigung. Das Wissen über Holz, Furnier und Verbindung wird dort weitergegeben: von Hand zu Hand, von Generation zu Generation.",
+        "Begonnen hat es 1959 mit einer kleinen Schreinerei. Nach Jahren im Möbelhandel fertigt die Familie seit 2002 wieder in der eigenen Werkstatt.",
         "SARTO ist die Marke, die Sie sehen. Limani ist die Werkstatt, die baut. Ergänzende Leistungen realisieren wir mit ausgewählten Partnern und sagen offen, was wir selbst leisten und was mit Partnern entsteht.",
       ],
       note: "",

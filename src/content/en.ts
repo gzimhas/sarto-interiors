@@ -431,6 +431,7 @@ export const en: Dictionary = {
       headline: "The workshop.",
       text: [
         "Behind SARTO stands Limani, a family business with its own production. Knowledge of timber, veneer and joint is passed on there: from hand to hand, from one generation to the next.",
+        "It began in 1959 with a small carpentry workshop. After years in the furniture trade, the family has been making furniture in its own workshop again since 2002.",
         "SARTO is the brand you see. Limani is the workshop that builds. Complementary services are realised with selected partners, and we say openly what we do ourselves and what is made with partners.",
       ],
       note: "",
