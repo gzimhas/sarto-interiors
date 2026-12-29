@@ -11,9 +11,9 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="bg-cocoa text-ivory">
-      <div className="mx-auto max-w-[1480px] px-gutter pb-10 pt-20">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
+      <div className="mx-auto max-w-[1480px] px-gutter pb-8 pt-14 md:pb-10 md:pt-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-12 md:gap-12">
+          <div className="col-span-2 md:col-span-4">
             <Wordmark className="h-6 w-auto" />
             <p className="display mt-6 max-w-sm text-[1.6rem] leading-tight text-ivory/90">{t.footer.claim}</p>
             <p className="mt-3 max-w-sm text-[0.9375rem] text-ivory/60">{t.footer.statement}</p>
@@ -32,7 +32,7 @@ export function Footer({ locale }: { locale: Locale }) {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="col-span-2 row-start-3 md:col-span-3 md:row-auto">
             <p className="eyebrow mb-5 text-ivory/50">{t.footer.contactLabel}</p>
             <ul className="space-y-2 text-[0.9375rem] text-ivory/85">
               <li>{site.contact.address.street}</li>
@@ -66,7 +66,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col-reverse items-start justify-between gap-6 border-t border-ivory/15 pt-6 text-[0.75rem] text-ivory/50 sm:flex-row sm:items-center">
+        <div className="mt-12 flex md:mt-20 flex-col-reverse items-start justify-between gap-6 border-t border-ivory/15 pt-6 text-[0.75rem] text-ivory/50 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <p className="max-w-xl">{t.footer.pictures}</p>
             <p>{t.footer.entity}</p>

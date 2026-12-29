@@ -204,8 +204,10 @@ export const en: Dictionary = {
     eyebrow: "Work",
     headline: "Every image a finished commission.",
     intro: "What SARTO has already made, ordered by element rather than by building: kitchens, dressing rooms, bathrooms, doors and walls, wine cellars, offices. From a single piece in a villa to a series across 58 apartments, from one workshop.",
-    filterLabel: "By element",
-    filterAll: "All",
+    back: "All work",
+    next: "Next:",
+    pictures: (n) => `${n} pictures`,
+    more: (n) => `Show ${n} more pictures`,
     note: "All photographs show executed work from the Limani workshop. Building type instead of address: our clients stay private.",
     experience: {
       label: "Experience",

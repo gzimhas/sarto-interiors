@@ -56,13 +56,13 @@ export function DevelopersPage({ locale }: { locale: Locale }) {
           <Reveal className="mb-14">
             <Eyebrow>{d.segmentsLabel}</Eyebrow>
           </Reveal>
-          <ul className="grid gap-x-8 gap-y-14 md:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-10 md:grid-cols-3">
             {d.segments.map((s, i) => (
               <Reveal as="li" key={s.key} delay={i * 80}>
-                <EditorialImage id={s.image} locale={locale} ratio="4 / 5" sizes="(min-width:768px) 33vw, 100vw" withCredit />
+                <EditorialImage id={s.image} locale={locale} ratio="3 / 2" sizes="(min-width:768px) 33vw, 100vw" withCredit />
                 <h2 className="display mt-6 text-h3">{s.title}</h2>
                 <p className="mt-2 text-[0.9375rem] text-charcoal/70">{s.text}</p>
-                <ul className="mt-5 space-y-2 border-t border-charcoal/15 pt-5 text-[0.9375rem] text-charcoal/80">
+                <ul className="mt-5 hidden space-y-2 border-t border-charcoal/15 pt-5 text-[0.9375rem] text-charcoal/80 md:block">
                   {s.points.map((p) => (
                     <li key={p} className="flex gap-3">
                       <span aria-hidden="true" className="mt-[0.7em] h-px w-4 shrink-0 bg-taupe" />
@@ -85,26 +85,31 @@ export function DevelopersPage({ locale }: { locale: Locale }) {
               <h2 className="mt-6 text-h2">{d.themesHeadline}</h2>
             </div>
           </Reveal>
-          <ul className="grid gap-x-10 gap-y-10 border-t border-charcoal/15 pt-12 sm:grid-cols-2 lg:grid-cols-3">
-            {d.themes.map((th, i) => (
-              <Reveal as="li" key={th.title} delay={i * 60}>
-                <span className="display text-[1.2rem] text-charcoal/70">0{i + 1}</span>
-                <h3 className="display mt-2 text-h3">{th.title}</h3>
-                <p className="mt-3 max-w-sm text-[0.9375rem] text-charcoal/75">{th.text}</p>
-              </Reveal>
+          <ul className="grid gap-x-10 border-t border-charcoal/15 sm:grid-cols-2 lg:grid-cols-3">
+            {d.themes.map((th) => (
+              <li key={th.title} className="border-b border-charcoal/15 py-6">
+                <h3 className="font-sans text-[1.0625rem] font-medium tracking-normal">{th.title}</h3>
+                <p className="mt-2 max-w-sm text-[0.9375rem] text-charcoal/75">{th.text}</p>
+              </li>
             ))}
           </ul>
         </Container>
       </Section>
 
-      {/* Process */}
-      <Section tone="cocoa">
+      {/* Process: opens on request, so the enquiry stays close */}
+      <Section tone="cocoa" className="!py-10 md:!py-14">
         <Container>
-          <Reveal className="mb-12">
-            <Eyebrow className="text-ivory/50">{d.process.eyebrow}</Eyebrow>
-            <h2 className="mt-6 text-h2">{d.process.headline}</h2>
-          </Reveal>
-          <ProcessList steps={d.process.steps} note={d.process.note} tone="cocoa" />
+          <details className="group/steps">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+              <h2 className="text-h3 md:text-h2">{d.process.headline}</h2>
+              <span aria-hidden="true" className="display shrink-0 text-h2 leading-none transition-transform duration-300 group-open/steps:rotate-45">
+                +
+              </span>
+            </summary>
+            <div className="mt-8">
+              <ProcessList steps={d.process.steps} note={d.process.note} tone="cocoa" />
+            </div>
+          </details>
         </Container>
       </Section>
 

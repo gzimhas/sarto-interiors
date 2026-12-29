@@ -16,7 +16,7 @@ export function ExpertiseIndexPage({ locale }: { locale: Locale }) {
 
       <div className="bg-ivory pb-section">
         <Container>
-          <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-3">
+          <ul className="grid grid-cols-3 gap-2 sm:gap-6">
             {["sr-ankleide", "sr-weinkeller", "sr-dusche"].map((id, i) => (
               <li key={id}>
                 <EditorialImage id={id} locale={locale} ratio="4 / 3" sizes="(min-width:640px) 33vw, 100vw" priority={i === 0} />

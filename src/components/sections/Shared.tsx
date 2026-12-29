@@ -4,7 +4,7 @@ import { Reveal } from "../Reveal";
 import { Action, Container, Eyebrow, Section } from "../ui";
 import type { Locale } from "@/lib/i18n";
 import { expertiseHref, href, type ExpertiseKey } from "@/lib/routes";
-import { getDictionary, workCaption, workContext, workHighlights } from "@/content";
+import { getDictionary } from "@/content";
 import type { ProcessStep, ShowroomZone } from "@/content/types";
 
 /* ---------------- Expertise grid (home + expertise index) ---------------- */
@@ -22,16 +22,16 @@ export function ExpertiseGrid({
 }) {
   const entries = getDictionary(locale).expertise.entries.filter((e) => e.key !== exclude);
   return (
-    <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4">
       {entries.map((e, i) => (
         <Reveal as="li" key={e.key} delay={i * 80}>
           <Link href={expertiseHref(locale, e.key)} className="group block">
             <div className="overflow-hidden">
-              <EditorialImage id={images?.[e.key] ?? e.image} locale={locale} ratio="4 / 5" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.03]" />
+              <EditorialImage id={images?.[e.key] ?? e.image} locale={locale} ratio="4 / 5" sizes="(min-width:1024px) 25vw, 50vw" className="transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.03]" />
             </div>
-            <h3 className="display mt-6 text-h3">{e.title}</h3>
-            <p className="mt-2 max-w-xs text-[0.9375rem] text-charcoal/75">{e.short}</p>
-            <span className="link-line mt-4 inline-block text-[0.875rem] font-medium">{ctaLabel}</span>
+            <h3 className="display mt-4 text-[1.3rem] leading-tight [hyphens:auto] sm:mt-6 sm:text-h3">{e.title}</h3>
+            <p className="mt-2 hidden max-w-xs sm:block text-[0.9375rem] text-charcoal/75">{e.short}</p>
+            <span className="link-line mt-3 inline-block text-[0.875rem] font-medium sm:mt-4">{ctaLabel}</span>
           </Link>
         </Reveal>
       ))}
@@ -76,65 +76,7 @@ export function ProcessList({ steps, note, tone = "ivory" }: { steps: ProcessSte
   );
 }
 
-/* ---------------- Showroom zones ---------------- */
-export function ZoneList({ zones, locale, compact = false }: { zones: ShowroomZone[]; locale: Locale; compact?: boolean }) {
-  return (
-    <ul className={`grid gap-x-8 gap-y-12 sm:grid-cols-2 ${compact ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-      {zones.map((z, i) => (
-        <Reveal as="li" key={z.id} delay={i * 50}>
-          {z.image ? (
-            <EditorialImage id={z.image} locale={locale} ratio="5 / 4" sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" />
-          ) : (
-            <div className={`surface surface-${z.surface} aspect-[5/4]`} aria-hidden="true">
-              <span className="gap-line" style={{ ["--gap-y" as string]: `${48 + (i % 3) * 14}%` }} />
-            </div>
-          )}
-          <div className="mt-5 flex items-baseline justify-between gap-4">
-            <h3 className="display text-[1.5rem] leading-tight">{z.title}</h3>
-            {z.area && <span className="eyebrow shrink-0 text-charcoal/70">{z.area}</span>}
-          </div>
-          <p className="mt-2 text-[0.9375rem] text-charcoal/70">{z.text}</p>
-        </Reveal>
-      ))}
-    </ul>
-  );
-}
 
-/* ---------------- Work strip: one image per theme, into the work page ---------------- */
-export function WorkStrip({ locale }: { locale: Locale }) {
-  const t = getDictionary(locale);
-  return (
-    <ul className="grid gap-x-8 gap-y-14 md:grid-cols-12">
-      {workHighlights.map((w, i) => {
-        const k = i % 4;
-        const wide = k === 0;
-        const col = k === 0 ? "md:col-span-7" : k === 1 ? "md:col-span-5 md:pt-24" : k === 2 ? "md:col-span-5 md:col-start-2" : "md:col-span-6 md:col-start-7 md:pt-24";
-        return (
-          <Reveal as="li" key={w.image} delay={i * 80} className={col}>
-            <article>
-              <Link href={`${href(locale, "projects")}#${w.group}/${w.image}`} className="group block">
-                <div className="overflow-hidden">
-                  <EditorialImage
-                    id={w.image}
-                    locale={locale}
-                    ratio={wide ? "16 / 11" : "4 / 5"}
-                    sizes="(min-width:768px) 58vw, 100vw"
-                    className="transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="display text-h3">{t.projects.groups[w.group].title}</h3>
-                  <p className="eyebrow text-charcoal/70">{workContext(w.image, locale)}</p>
-                </div>
-                <p className="mt-2 max-w-md text-[0.9375rem] text-charcoal/70">{workCaption(w.image, locale)}</p>
-              </Link>
-            </article>
-          </Reveal>
-        );
-      })}
-    </ul>
-  );
-}
 
 /* ---------------- Paths: private / architects / developers ---------------- */
 const pathSection = { private: null, professional: "professionals", developer: "developers" } as const;

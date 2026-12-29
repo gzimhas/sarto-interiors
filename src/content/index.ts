@@ -10,7 +10,7 @@ export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];
 }
 
-export { site, images, workGroups, workHighlights, workContext, workCaption } from "./site";
+export { site, images, workGroups, workContext, workCaption } from "./site";
 export type * from "./types";
 
 /** Source and alternative text of an image, for client components. */

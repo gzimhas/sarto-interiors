@@ -650,10 +650,3 @@ export const workGroups: WorkGroup[] = [
   { id: "series", images: ["ueberbauung58-divider", "ueberbauung58-living", "ueberbauung58-kitchen-l", "mfh9-08", "ueberbauung-04", "hotel-living", "mfh-09", "mfh9-10", "ueberbauung-09"] },
 ];
 
-/** Homepage strip: one image per theme, linking into the work page. */
-export const workHighlights: { image: string; group: string }[] = [
-  { image: "villa-wine", group: "wine" },
-  { image: "villa-glass", group: "wardrobes" },
-  { image: "ueberbauung58-divider", group: "series" },
-  { image: "office-shelving", group: "workplace" },
-];

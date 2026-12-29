@@ -43,7 +43,7 @@
   --text-eyebrow--letter-spacing: 0.18em;
 
   --spacing-gutter: clamp(1.25rem, 4vw, 4rem);
-  --spacing-section: clamp(5rem, 11vw, 10rem);
+  --spacing-section: clamp(3.5rem, 7.5vw, 6.75rem);
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

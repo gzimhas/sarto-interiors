@@ -29,6 +29,20 @@ export const expertiseSlugs = {
 
 export type ExpertiseKey = keyof typeof expertiseSlugs;
 
+/** One page per group of finished work (29.12.2026), instead of one long page. */
+export const workSlugs = {
+  kitchens: { de: "kuechen", en: "kitchens" },
+  wardrobes: { de: "ankleiden-und-schraenke", en: "wardrobes" },
+  bathrooms: { de: "baeder", en: "bathrooms" },
+  interiors: { de: "tueren-und-waende", en: "doors-and-walls" },
+  wine: { de: "weinkeller-und-bar", en: "wine-and-bar" },
+  workplace: { de: "bueros", en: "offices" },
+  series: { de: "serie", en: "series" },
+} as const;
+
+export type WorkKey = keyof typeof workSlugs;
+export const workKeys = Object.keys(workSlugs) as WorkKey[];
+
 export function href(locale: Locale, section: SectionKey, slug?: string): string {
   const base = `/${locale}`;
   const s = sectionSlugs[section][locale];
@@ -38,6 +52,14 @@ export function href(locale: Locale, section: SectionKey, slug?: string): string
 
 export function expertiseHref(locale: Locale, key: ExpertiseKey): string {
   return href(locale, "expertise", expertiseSlugs[key][locale]);
+}
+
+export function workHref(locale: Locale, key: WorkKey): string {
+  return href(locale, "projects", workSlugs[key][locale]);
+}
+
+export function workFromSlug(locale: Locale, slug: string): WorkKey | null {
+  return workKeys.find((k) => workSlugs[k][locale] === slug) ?? null;
 }
 
 export function sectionFromSlug(locale: Locale, slug: string): SectionKey | null {

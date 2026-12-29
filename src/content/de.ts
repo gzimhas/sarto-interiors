@@ -203,8 +203,10 @@ export const de: Dictionary = {
     eyebrow: "Arbeiten",
     headline: "Jedes Bild ein ausgeführter Auftrag.",
     intro: "Was SARTO bereits gefertigt hat, geordnet nach Element statt nach Objekt: Küchen, Ankleiden, Bäder, Türen und Wände, Weinkeller, Büros. Vom Einzelstück in der Villa bis zur Serie über 58 Wohnungen, aus einer Fertigung.",
-    filterLabel: "Nach Element",
-    filterAll: "Alle",
+    back: "Alle Arbeiten",
+    next: "Weiter:",
+    pictures: (n) => `${n} Bilder`,
+    more: (n) => `${n} weitere Bilder zeigen`,
     note: "Alle Aufnahmen zeigen ausgeführte Arbeiten aus der Fertigung von Limani. Objektart statt Adresse: Unsere Bauherren bleiben privat.",
     experience: {
       label: "Erfahrung",

@@ -11,6 +11,8 @@ import {
   sectionFromSlug,
   expertiseFromSlug,
   expertiseSlugs,
+  workFromSlug,
+  workHref,
   type SectionKey,
 } from "@/lib/routes";
 
@@ -33,6 +35,10 @@ function switchHref(pathname: string, locale: Locale): string {
   if (section === "expertise" && slug) {
     const key = expertiseFromSlug(locale, slug);
     if (key) return href(target, "expertise", expertiseSlugs[key][target]);
+  }
+  if (section === "projects" && slug) {
+    const key = workFromSlug(locale, slug);
+    if (key) return workHref(target, key);
   }
   return href(target, section);
 }

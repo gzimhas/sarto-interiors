@@ -1,6 +1,6 @@
 import { Reveal } from "../Reveal";
 import { ShowroomTour } from "../ShowroomTour";
-import { PageIntro, ZoneList } from "../sections/Shared";
+import { PageIntro } from "../sections/Shared";
 import { Action, Container, Eyebrow, Section } from "../ui";
 import { getDictionary, images, site } from "@/content";
 import { tourStops, tourText } from "@/content/tour";
@@ -33,7 +33,9 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
         </Container>
         <ShowroomTour locale={locale} pictures={pictures} zones={s.zones} swaps={t.swaps} contact={href(locale, "contact")} />
         <Container className="mt-12">
-          <p className="max-w-2xl text-[0.8125rem] text-ivory/70">{s.status}</p>
+          <p className="max-w-2xl text-[0.8125rem] text-ivory/70">
+            {s.status} {s.terrace}
+          </p>
         </Container>
       </section>
 
@@ -47,15 +49,6 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-        </Container>
-      </Section>
-
-      {/* Areas */}
-      <Section tone="ivory-deep">
-        <Container>
-          <h2 className="mb-12 text-h2">{s.zonesLabel}</h2>
-          <ZoneList zones={s.zones} locale={locale} />
-          <p className="mt-14 border-t border-charcoal/20 pt-6 text-[0.9375rem] text-charcoal/80">{s.terrace}</p>
         </Container>
       </Section>
 

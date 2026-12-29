@@ -218,8 +218,10 @@ export type Dictionary = {
     intro: string;
     note: string;
     /** Element filter on the work page. */
-    filterLabel: string;
-    filterAll: string;
+    back: string;
+    next: string;
+    pictures: (n: number) => string;
+    more: (n: number) => string;
     /** Breadth of experience, shown as a strip. */
     experience: { label: string; items: string[] };
     /** Work grouped by element; keys match workGroups ids. */

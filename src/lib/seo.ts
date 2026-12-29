@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import { getDictionary, site } from "@/content";
 import { htmlLang, locales, type Locale } from "./i18n";
-import { expertiseSlugs, href, type ExpertiseKey, type SectionKey } from "./routes";
+import { expertiseSlugs, href, workHref, type ExpertiseKey, type SectionKey, type WorkKey } from "./routes";
 
 type PageMeta = {
   locale: Locale;
   section: SectionKey;
   expertise?: ExpertiseKey;
+  work?: WorkKey;
   title?: string;
   description?: string;
 };
 
 /** Builds canonical + hreflang alternates for a page in every language. */
-export function pageMetadata({ locale, section, expertise, title, description }: PageMeta): Metadata {
+export function pageMetadata({ locale, section, expertise, work, title, description }: PageMeta): Metadata {
   const t = getDictionary(locale);
   const path = (l: Locale) =>
-    expertise ? href(l, "expertise", expertiseSlugs[expertise][l]) : href(l, section);
+    expertise ? href(l, "expertise", expertiseSlugs[expertise][l]) : work ? workHref(l, work) : href(l, section);
   const languages: Record<string, string> = {};
   for (const l of locales) languages[htmlLang[l]] = `${site.url}${path(l)}`;
   languages["x-default"] = `${site.url}${path("de")}`;
