@@ -379,7 +379,7 @@ export const en: Dictionary = {
     lede: "You design. We resolve the technical details, make and install.",
     intro: [
       "We turn your design into workshop drawings, present samples and coordinate the connections. Then we make and install. You decide which parts you hand over to us.",
-      "The design stays with you. If a detail cannot be built as drawn, we tell you before production and suggest a solution.",
+      "The design stays with you. We discuss demanding details with you early on and work out the right execution together.",
     ],
     pillars: [
       { title: "One contact", text: "From drawing review to handover. Decisions are recorded in writing." },

@@ -378,7 +378,7 @@ export const de: Dictionary = {
     lede: "Sie entwerfen. Wir klären die technischen Details, fertigen und montieren.",
     intro: [
       "Wir setzen Ihren Entwurf in Werkstattzeichnungen um, legen Muster vor und stimmen die Anschlüsse ab. Danach fertigen und montieren wir. Sie entscheiden, welche Teile Sie uns übergeben.",
-      "Die Gestaltung bleibt bei Ihnen. Lässt sich ein Detail so nicht bauen, melden wir es vor der Fertigung und schlagen eine Lösung vor.",
+      "Die Gestaltung bleibt bei Ihnen. Anspruchsvolle Details besprechen wir früh mit Ihnen und erarbeiten gemeinsam die passende Ausführung.",
     ],
     pillars: [
       { title: "Ein Ansprechpartner", text: "Von der Planprüfung bis zur Übergabe. Entscheide werden schriftlich festgehalten." },
