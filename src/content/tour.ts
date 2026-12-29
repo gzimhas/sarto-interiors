@@ -39,26 +39,6 @@ export const tourStops: Record<string, TourStop> = {
   vanity: { zone: "bath", image: "sr-waschtisch", plan: [7.5, 54], exits: [{ to: "bath", x: 50, y: 90 }] },
 };
 
-/**
- * Camera moves. "a>b" leads from room a to room b; "+" marks the opened state.
- * Every clip starts and ends on the exact picture of its two rooms, and each
- * one also exists backwards (b-a). Steps without a clip zoom and fade.
- */
-const pairs = ["entrance>library", "entrance>wine", "library>kitchen-2", "library>office", "kitchen-2>consultation", "consultation>consultation+", "consultation+>office", "office>office+", "office+>wardrobe", "wardrobe>bedroom", "bedroom>bath", "bedroom>cabinets", "cabinets>kitchen-1", "passage>passage+"];
-const file = (from: string, to: string) => `${from}-${to}`.replaceAll("+", "-open");
-export const tourClips: Record<string, string> = Object.fromEntries(
-  pairs.flatMap((p) => {
-    const [a, b] = p.split(">");
-    return [
-      [p, file(a, b)],
-      [`${b}>${a}`, file(b, a)],
-    ];
-  }),
-);
-
-/** The film: rooms in order; "+" opens the wall of the room before. */
-export const tourFilm = ["entrance", "library", "kitchen-2", "consultation", "+", "office", "+", "wardrobe", "bedroom", "bath", "bedroom", "cabinets", "kitchen-1"];
-
 /** The complete original behind each widescreen frame of the tour. */
 export const tourFull: Record<string, string> = {
   "tour-entrance": "sr-eingang",
@@ -85,7 +65,8 @@ export type TourText = {
   hintTouch: string;
   views: Record<string, string>;
   doors: { open: string; close: string };
-  film: { start: string; resume: string; again: string; pause: string; full: string; exitFull: string; label: string };
+  screen: { full: string; exit: string };
+  materials: { show: string; hide: string; points: string; title: string; hint: string; next: string; previous: string; close: string; status: string };
   whole: { open: string; close: string };
   goTo: string;
   keep: string;
@@ -104,12 +85,13 @@ export type TourText = {
 export const tourText: Record<Locale, TourText> = {
   de: {
     headline: "Kommen Sie herein.",
-    text: "Starten Sie den Film oder gehen Sie selbst von Raum zu Raum. Öffnen Sie die Schrankwände und merken Sie sich, was Ihnen gefällt.",
+    text: "Gehen Sie von Raum zu Raum und öffnen Sie die Schrankwände. In jedem Raum sehen Sie, welche Materialien wir ausgewählt haben, von der Front bis zum Parkett.",
     hint: "Auf einen Punkt klicken, um weiterzugehen.",
     hintTouch: "Zur Seite wischen, um sich umzusehen. Auf einen Punkt tippen, um weiterzugehen.",
     views: { entrance: "Eingang", coats: "Garderobe", island: "An der Insel", passage: "Durchgang", vanity: "Am Waschtisch", cabinets: "Schrankwand", wc: "WC" },
     doors: { open: "Türen öffnen", close: "Türen schliessen" },
-    film: { start: "Film starten", resume: "Als Film weiter", again: "Film nochmals starten", pause: "Anhalten", full: "Vollbild", exitFull: "Vollbild verlassen", label: "Fortschritt im Film" },
+    screen: { full: "Vollbild", exit: "Vollbild verlassen" },
+    materials: { show: "Materialien zeigen", hide: "Materialien ausblenden", points: "Auf eine Zahl tippen, um das Material aus der Nähe zu sehen.", title: "Materialien in diesem Raum", hint: "Auf ein Material tippen, um es im Bild aus der Nähe zu sehen.", next: "Nächstes", previous: "Vorheriges", close: "Schliessen", status: "Materialauswahl nach dem Planungsstand vom 23.12.2026, Änderungen vorbehalten. Für Ihr Projekt stellen wir die Materialien mit Ihnen neu zusammen." },
     whole: { open: "Ganzes Bild", close: "Schliessen" },
     goTo: "Weiter zu",
     keep: "Merken",
@@ -126,12 +108,13 @@ export const tourText: Record<Locale, TourText> = {
   },
   en: {
     headline: "Come on in.",
-    text: "Start the film or walk from room to room yourself. Open the cabinet walls and keep what you like.",
+    text: "Walk from room to room and open the cabinet walls. In every room you can see which materials we have chosen, from the fronts to the parquet.",
     hint: "Click a point to walk on.",
     hintTouch: "Swipe sideways to look around. Tap a point to walk on.",
     views: { entrance: "Entrance", coats: "Coats", island: "At the island", passage: "Passage", vanity: "At the vanity", cabinets: "Cabinet wall", wc: "WC" },
     doors: { open: "Open the doors", close: "Close the doors" },
-    film: { start: "Start the film", resume: "Continue as a film", again: "Play the film again", pause: "Pause", full: "Full screen", exitFull: "Leave full screen", label: "Progress of the film" },
+    screen: { full: "Full screen", exit: "Leave full screen" },
+    materials: { show: "Show materials", hide: "Hide materials", points: "Tap a number to see the material up close.", title: "Materials in this room", hint: "Tap a material to see it up close in the picture.", next: "Next", previous: "Previous", close: "Close", status: "Materials as planned on 23.12.2026, subject to change. For your project we put the materials together with you." },
     whole: { open: "Whole picture", close: "Close" },
     goTo: "On to",
     keep: "Keep",

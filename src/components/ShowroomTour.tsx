@@ -3,44 +3,25 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { ShowroomZone, Swap } from "@/content/types";
-import { TOUR_START, tourClips, tourFilm, tourFull, tourStops, tourText } from "@/content/tour";
+import { materialsOf } from "@/content/materials";
+import { TOUR_START, tourFull, tourStops, tourText } from "@/content/tour";
 import type { Locale } from "@/lib/i18n";
 import { KEPT_EVENT, recall, remember, TOUR_KEY } from "@/lib/selection";
 
 export type TourPicture = { src: string; alt: string; width: number; height: number };
 
 type Leaving = { src: string; ratio: number; shift: number | null; x: number; y: number; key: number };
-/** A camera move that is on screen; `then` continues with another move. */
-type Ride = { clip: string; to: string; toOpen: boolean; key: number; phase: "load" | "play" | "settle"; then?: string };
-
 /** What survives a visit to the enquiry form. */
-type Saved = { at: string; open: boolean; seen: string[]; kept: string[]; ended: boolean };
+type Saved = { at: string; open: boolean; seen: string[]; kept: string[] };
 
-const DWELL = 1900;
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clipUrl = (name: string) => `/videos/rundgang/${name}${window.innerWidth < 900 ? "-s" : ""}.mp4`;
-
-/** Finds the camera move from a room (and state of its wall) to the next one. */
-function findRide(at: string, open: boolean, to: string): Omit<Ride, "key" | "phase"> | null {
-  const from = (o: boolean) => at + (o ? "+" : "");
-  /* Nobody walks through a closed door. */
-  if (tourStops[at].open?.swap === "doors" && !open && to !== "library") return { clip: tourClips[`${at}>${at}+`], to: at, toOpen: true, then: to };
-  for (const o of [open, !open]) {
-    for (const end of ["", "+"]) {
-      const clip = tourClips[`${from(o)}>${to}${end}`];
-      if (!clip) continue;
-      if (o === open) return { clip, to, toOpen: end === "+" };
-      const turn = tourClips[`${from(open)}>${from(o)}`];
-      if (turn) return { clip: turn, to: at, toOpen: o, then: to };
-    }
-  }
-  return null;
-}
+/** How far a material is enlarged. */
+const ZOOM = 2.3;
 
 /**
- * A walk through the planned showroom. Camera moves lead from room to room;
- * the visitor chooses the way or lets the film run. Rooms without a clip are
- * reached by a zoom. On narrow screens the picture can be swiped sideways.
+ * A walk through the planned showroom. The visitor chooses the way, opens the
+ * cabinet walls and looks at the materials up close. On narrow screens the
+ * picture can be swiped sideways.
  */
 export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { locale: Locale; pictures: Record<string, TourPicture>; zones: ShowroomZone[]; swaps: Record<"office" | "consultation", Swap>; contact: string }) {
   const t = tourText[locale];
@@ -49,17 +30,16 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
   const [seen, setSeen] = useState<string[]>([tourStops[TOUR_START].zone]);
   const [kept, setKept] = useState<string[]>([]);
   const [leaving, setLeaving] = useState<Leaving | null>(null);
-  const [ride, setRide] = useState<Ride | null>(null);
-  /** Position in the film, null while the visitor walks alone. */
-  const [film, setFilm] = useState<number | null>(null);
-  const [filmEnded, setFilmEnded] = useState(false);
+  /** Material points instead of doorways. */
+  const [marks, setMarks] = useState(false);
+  /** Material shown up close, null while the whole room is on screen. */
+  const [near, setNear] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [full, setFull] = useState(false);
   const [canFull, setCanFull] = useState(false);
   const player = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const look = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const count = useRef(0);
   const whole = useRef<HTMLDialogElement>(null);
@@ -73,6 +53,9 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
   const all = new Set(Object.values(tourStops).map((s) => s.zone)).size;
   const wall = stop.open && (stop.open.swap === "doors" ? t.doors : swaps[stop.open.swap]);
   const isKept = kept.includes(stop.zone);
+  const shownId = open && stop.open ? stop.open.image : stop.image;
+  const materials = materialsOf(shownId, locale);
+  const material = near === null ? undefined : materials[near];
 
   /* Neighbouring rooms are fetched early, so a step never shows an empty frame. */
   useEffect(() => {
@@ -101,132 +84,72 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
     requestAnimationFrame(step);
   }, []);
 
-  const arrive = useCallback((to: string, toOpen: boolean) => {
-    setAt(to);
-    setOpen(toOpen);
-    setSeen((s) => (s.includes(tourStops[to].zone) ? s : [...s, tourStops[to].zone]));
-  }, []);
-
-  /** The former way: zoom towards the point and fade. Also the fallback if a clip cannot play. */
-  const zoomTo = useCallback(
+  const go = useCallback(
     (to: string, x = 50, y = 50) => {
+      if (to === at) return;
       const shown = open && stop.open ? pictures[stop.open.image] : pic;
       const f = frame.current;
       count.current += 1;
       setLeaving({ src: shown.src, ratio: shown.width / shown.height, shift: f && f.scrollWidth > f.clientWidth ? f.scrollLeft : null, x, y, key: count.current });
       setZoomed(true);
-      setRide(null);
-      arrive(to, false);
+      setNear(null);
+      setAt(to);
+      setOpen(false);
+      setSeen((s) => (s.includes(tourStops[to].zone) ? s : [...s, tourStops[to].zone]));
       requestAnimationFrame(() => centre(to));
     },
-    [open, stop, pictures, pic, arrive, centre],
-  );
-
-  const startRide = useCallback((next: Omit<Ride, "key" | "phase">) => {
-    count.current += 1;
-    look.current?.style.removeProperty("transform");
-    setZoomed(false);
-    setRide({ ...next, key: count.current, phase: "load" });
-  }, []);
-
-  const go = useCallback(
-    (to: string, x?: number, y?: number) => {
-      if (to === at || ride) return;
-      const next = still() ? null : findRide(at, open, to);
-      if (next) startRide(next);
-      else zoomTo(to, x, y);
-    },
-    [at, open, ride, startRide, zoomTo],
+    [at, open, stop, pictures, pic, centre],
   );
 
   const toggle = useCallback(() => {
-    if (ride) return;
-    const clip = tourClips[`${at}${open ? "+" : ""}>${at}${open ? "" : "+"}`];
-    if (clip && !still()) startRide({ clip, to: at, toOpen: !open });
-    else setOpen((v) => !v);
-  }, [at, open, ride, startRide]);
+    setNear(null);
+    setOpen((v) => !v);
+  }, []);
 
-  /* If a clip does not start soon, the step happens without it. */
-  useEffect(() => {
-    if (ride?.phase !== "load") return;
-    const id = setTimeout(() => (ride.to === at ? (arrive(at, ride.toOpen), setRide(null)) : zoomTo(ride.to)), 4000);
-    return () => clearTimeout(id);
-  }, [ride, at, arrive, zoomTo]);
-
-  const onPlaying = () => {
-    const v = video.current;
-    if (!ride || ride.phase !== "load" || !v) return;
-    setRide({ ...ride, phase: "play" });
-    if (ride.to !== at) centre(ride.to, (v.duration / v.playbackRate) * 1000);
+  /** Brings the player into view, below the fixed header. */
+  const reveal = () => {
+    const box = player.current?.getBoundingClientRect();
+    if (box && !document.fullscreenElement && (box.top < 64 || box.top > window.innerHeight * 0.4)) {
+      window.scrollBy({ top: box.top - 72, behavior: still() ? "auto" : "smooth" });
+    }
   };
 
-  const onEnded = () => {
-    if (!ride) return;
-    arrive(ride.to, ride.toOpen);
-    const after = ride.then ? findRide(ride.to, ride.toOpen, ride.then) : null;
-    if (after) startRide(after);
-    else if (ride.then) zoomTo(ride.then);
-    else setRide({ ...ride, phase: "settle" });
-  };
-
+  /* The chosen material is enlarged and moved to the middle, never past the edge of the picture. */
   useEffect(() => {
-    if (ride?.phase !== "settle") return;
-    const id = setTimeout(() => setRide(null), 350);
-    return () => clearTimeout(id);
-  }, [ride]);
-
-  /* The film takes the next step once the current one has come to rest. */
-  useEffect(() => {
-    if (film === null || ride || leaving) return;
-    const id = setTimeout(() => {
-      const next = tourFilm[film + 1];
-      if (!next) {
-        setFilm(null);
-        setFilmEnded(true);
+    const place = () => {
+      const l = look.current;
+      const f = frame.current;
+      const s = l?.parentElement;
+      if (!l || !f || !s) return;
+      if (!material) {
+        l.style.removeProperty("transform");
         return;
       }
-      setFilm(film + 1);
-      if (next === "+") toggle();
-      else go(next);
-    }, film === 0 ? 500 : DWELL);
-    return () => clearTimeout(id);
-  }, [film, ride, leaving, go, toggle]);
+      const view = f.getBoundingClientRect();
+      const box = s.getBoundingClientRect();
+      const move = (point: number, from: number, size: number, viewFrom: number, viewSize: number, aim: number) => {
+        const wish = viewFrom + viewSize * aim - from - point * size * ZOOM;
+        const low = viewFrom + viewSize - from - size * ZOOM;
+        const high = viewFrom - from;
+        return low > high ? (low + high) / 2 : Math.min(high, Math.max(low, wish));
+      };
+      const x = move(material.x / 100, box.left, box.width, view.left, view.width, 0.5);
+      const y = move(material.y / 100, box.top, box.height, view.top, view.height, view.width < 640 ? 0.28 : 0.42);
+      l.style.transform = `translate(${x}px, ${y}px) scale(${ZOOM})`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [material]);
 
-  /* The next clip of the film is fetched while the current one is on screen. */
   useEffect(() => {
-    if (film === null || film + 2 >= tourFilm.length) return;
-    const ctl = new AbortController();
-    const state = (i: number): string => (tourFilm[i] === "+" ? `${tourFilm[i - 1]}+` : tourFilm[i]);
-    const names = [film, film + 1].map((i) => (i + 1 < tourFilm.length ? tourClips[`${state(i)}>${state(i + 1)}`] : null));
-    names.forEach((n) => n && fetch(clipUrl(n), { signal: ctl.signal }).then((r) => r.blob()).catch(() => undefined));
-    return () => ctl.abort();
-  }, [film]);
-
-  const inFilm = tourFilm.indexOf(at);
-  const canResume = !filmEnded && inFilm > 0 && inFilm < tourFilm.length - 1;
-  const playFilm = () => {
-    if (film !== null) {
-      setFilm(null);
-      return;
-    }
-    if (ride) return;
-    /* The whole player should be on screen, below the fixed header. */
-    const box = player.current?.getBoundingClientRect();
-    if (box && !document.fullscreenElement && (box.top < 64 || box.bottom > window.innerHeight)) {
-      window.scrollBy({ top: box.top - Math.max(72, (window.innerHeight - box.height + 72) / 2), behavior: still() ? "auto" : "smooth" });
-    }
-    setFilmEnded(false);
-    if (canResume) setFilm(open && tourFilm[inFilm + 1] === "+" ? inFilm + 1 : inFilm);
-    else {
-      if (at !== TOUR_START) zoomTo(TOUR_START);
-      setFilm(0);
-    }
-  };
-  /** Any step of one's own takes over from the film. */
-  const own = (f: () => void) => () => {
-    setFilm(null);
-    f();
-  };
+    if (near === null) return;
+    const on = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setNear(null);
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [near]);
 
   useEffect(() => {
     setCanFull(Boolean(document.fullscreenEnabled));
@@ -248,7 +171,6 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
       setOpen(Boolean(s.open && tourStops[s.at].open));
       setSeen((s.seen ?? []).filter((z) => known.has(z)));
       setKept((s.kept ?? []).filter((z) => known.has(z)));
-      setFilmEnded(Boolean(s.ended));
     }
     setRestored(true);
     requestAnimationFrame(() => centre(there));
@@ -256,36 +178,42 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
 
   useEffect(() => {
     if (!restored) return;
-    remember(TOUR_KEY, { at, open, seen, kept, ended: filmEnded } satisfies Saved);
+    remember(TOUR_KEY, { at, open, seen, kept } satisfies Saved);
     window.dispatchEvent(new Event(KEPT_EVENT));
-  }, [restored, at, open, seen, kept, filmEnded]);
+  }, [restored, at, open, seen, kept]);
 
   /* With a mouse the picture follows a little, as if turning the head. */
   const onLook = (e: PointerEvent) => {
     const l = look.current;
-    if (!l || e.pointerType !== "mouse" || ride || film !== null || still()) return;
+    if (!l || e.pointerType !== "mouse" || near !== null || still()) return;
     const b = e.currentTarget.getBoundingClientRect();
     const x = (e.clientX - b.left) / b.width - 0.5;
     const y = (e.clientY - b.top) / b.height - 0.5;
-    l.style.transform = `scale(1.05) translate(${-x * 3.6}%, ${-y * 2.6}%)`;
+    l.style.transform = `translate(${-2.5 - x * 3.6}%, ${-2.5 - y * 2.6}%) scale(1.05)`;
   };
 
   const scene = (ratio: number) => ({ "--r": ratio, "--z": ratio > 1 ? 1.35 : 1 }) as CSSProperties;
-  const moving = ride !== null && ride.phase !== "settle";
   /* The tour shows widescreen frames; this is the uncropped original of the view. */
-  const shownId = open && stop.open ? stop.open.image : stop.image;
+  const shown = pictures[shownId];
+  /** A close cut of the picture around the material. */
+  const swatch = (x: number, y: number): CSSProperties => {
+    const across = 14;
+    const down = (across * shown.height) / shown.width;
+    const at = (p: number, k: number) => `${Math.min(100, Math.max(0, (((p / 100) * k - 0.5) / (k - 1)) * 100))}%`;
+    return { backgroundImage: `url(${shown.src})`, backgroundSize: `${across * 100}% ${down * 100}%`, backgroundPosition: `${at(x, across)} ${at(y, down)}` };
+  };
   const original = pictures[tourFull[shownId] ?? shownId];
 
   return (
     <div className="text-ivory">
       <div ref={player} className="tour-player">
-        <div className="relative isolate overflow-hidden" onPointerMove={onLook} onPointerLeave={() => look.current?.style.removeProperty("transform")}>
+        <div className="relative isolate overflow-hidden" onPointerMove={onLook} onPointerLeave={() => near === null && look.current?.style.removeProperty("transform")}>
           {/* Soft backdrop, visible only beside narrow pictures */}
           <div aria-hidden="true" className="tour-backdrop" style={{ backgroundImage: `url(${pic.src})` }} />
-          <div ref={frame} className="tour-frame">
+          <div ref={frame} className="tour-frame" data-near={near !== null || undefined}>
             <div className="tour-scene" style={scene(pic.width / pic.height)}>
               <div ref={look} className="tour-look">
-                <div key={at} className={`absolute inset-0 ${zoomed ? "tour-arrive" : ""} ${film !== null && !ride ? "tour-drift" : ""}`}>
+                <div key={at} className={`absolute inset-0 ${zoomed ? "tour-arrive" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={pic.src} alt={open ? "" : pic.alt} draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" />
                   {stop.open && (
@@ -294,54 +222,57 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
                       src={pictures[stop.open.image].src}
                       alt={open ? pictures[stop.open.image].alt : ""}
                       draggable={false}
-                      className={`absolute inset-0 h-full w-full select-none object-cover ${ride ? "" : "transition-opacity duration-700 motion-reduce:transition-none"} ${open ? "opacity-100" : "opacity-0"}`}
+                      className={`absolute inset-0 h-full w-full select-none object-cover transition-opacity duration-700 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`}
                     />
                   )}
                 </div>
-                {ride && (
-                  <video
-                    key={ride.key}
-                    ref={video}
-                    src={clipUrl(ride.clip)}
-                    muted
-                    playsInline
-                    autoPlay
-                    preload="auto"
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    className="tour-video"
-                    data-phase={ride.phase}
-                    onLoadedMetadata={(e) => {
-                      e.currentTarget.playbackRate = film === null ? 1.35 : 1.1;
-                    }}
-                    onPlaying={onPlaying}
-                    onEnded={onEnded}
-                    onError={() => (ride.to === at ? (arrive(at, ride.toOpen), setRide(null)) : zoomTo(ride.to))}
-                  />
-                )}
-                <div className="tour-points" data-hidden={moving || film !== null || undefined}>
+                <div className="tour-points" data-hidden={near !== null || undefined}>
                   {stop.open && (
-                    <button type="button" onClick={own(toggle)} className="tour-touch" style={{ left: `${stop.open.x}%`, top: `${stop.open.y}%` }}>
+                    <button type="button" onClick={toggle} className="tour-touch" style={{ left: `${stop.open.x}%`, top: `${stop.open.y}%` }}>
                       {open ? wall?.close : wall?.open}
                     </button>
                   )}
-                  {stop.exits.map((e) => (
-                    <button key={e.to} type="button" onClick={own(() => go(e.to, e.x, e.y))} className="tour-exit" style={{ left: `${e.x}%`, top: `${e.y}%` }} data-side={e.x < 12 ? "left" : e.x > 88 ? "right" : undefined}>
-                      <span aria-hidden="true" className="tour-dot" />
-                      <span className="tour-name">
-                        <span className="sr-only">{t.goTo} </span>
-                        {nameOf(e.to)}
-                      </span>
-                    </button>
-                  ))}
+                  {marks && materials.length > 0
+                    ? materials.map((m, i) => (
+                        <button key={m.part + m.name} type="button" onClick={() => setNear(i)} className="tour-mark" style={{ left: `${m.x}%`, "--y": `${m.y}%` } as CSSProperties}>
+                          <span aria-hidden="true">{i + 1}</span>
+                          <span className="sr-only">
+                            {m.part}: {m.name}
+                          </span>
+                        </button>
+                      ))
+                    : stop.exits.map((e) => (
+                        <button key={e.to} type="button" onClick={() => go(e.to, e.x, e.y)} className="tour-exit" style={{ left: `${e.x}%`, top: `${e.y}%` }} data-side={e.x < 12 ? "left" : e.x > 88 ? "right" : undefined}>
+                          <span aria-hidden="true" className="tour-dot" />
+                          <span className="tour-name">
+                            <span className="sr-only">{t.goTo} </span>
+                            {nameOf(e.to)}
+                          </span>
+                        </button>
+                      ))}
                 </div>
               </div>
             </div>
           </div>
-          {film !== null && (
-            <p key={at} aria-hidden="true" className="tour-title display" data-hidden={moving || undefined}>
-              {nameOf(at)}
-            </p>
+          {material && (
+            <div className="tour-card" role="group" aria-label={material.part}>
+              <div aria-live="polite">
+                <p className="tour-card-part">{material.part}</p>
+                <p className="display tour-card-name">{material.name}</p>
+                <p className="tour-card-note">{material.note}</p>
+              </div>
+              <div className="tour-card-nav">
+                <button type="button" onClick={() => setNear(((near ?? 0) + materials.length - 1) % materials.length)}>
+                  {t.materials.previous}
+                </button>
+                <button type="button" onClick={() => setNear(((near ?? 0) + 1) % materials.length)}>
+                  {t.materials.next}
+                </button>
+                <button type="button" onClick={() => setNear(null)}>
+                  {t.materials.close}
+                </button>
+              </div>
+            </div>
           )}
           {leaving && (
             <div key={leaving.key} aria-hidden="true" className="tour-frame tour-leaving" onAnimationEnd={() => setLeaving(null)}>
@@ -355,29 +286,29 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
 
         {/* Player bar */}
         <div className="tour-bar">
-          <button type="button" onClick={playFilm} className="tour-play">
-            <span aria-hidden="true" className={film !== null ? "tour-icon-pause" : "tour-icon-play"} />
-            {film !== null ? t.film.pause : filmEnded ? t.film.again : canResume ? t.film.resume : t.film.start}
+          <button
+            type="button"
+            className="tour-play"
+            aria-pressed={marks}
+            disabled={materials.length === 0}
+            onClick={() => {
+              setNear(null);
+              setMarks((v) => !v);
+            }}
+          >
+            {marks ? t.materials.hide : t.materials.show}
           </button>
-          <div className="tour-progress" role="progressbar" aria-label={t.film.label} aria-valuemin={0} aria-valuemax={tourFilm.length - 1} aria-valuenow={film ?? (filmEnded ? tourFilm.length - 1 : 0)}>
-            {tourFilm.slice(1).map((_, i) => (
-              <span key={i} data-done={(filmEnded || (film !== null && i < film)) || undefined} />
-            ))}
-          </div>
+          <span className="flex-1" />
           <button
             type="button"
             className="tour-full"
-            disabled={moving}
-            onClick={() => {
-              setFilm(null);
-              whole.current?.showModal();
-            }}
+            onClick={() => whole.current?.showModal()}
           >
             {t.whole.open}
           </button>
           {canFull && (
             <button type="button" onClick={() => (full ? document.exitFullscreen() : player.current?.requestFullscreen())} className="tour-full">
-              {full ? t.film.exitFull : t.film.full}
+              {full ? t.screen.exit : t.screen.full}
             </button>
           )}
         </div>
@@ -398,8 +329,14 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
       <div className="mx-auto grid w-full max-w-[1480px] gap-x-12 gap-y-10 px-gutter pt-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="text-[0.8125rem] text-ivory/70">
-            <span className="hidden md:inline">{t.hint}</span>
-            <span className="md:hidden">{t.hintTouch}</span>
+            {marks && materials.length > 0 ? (
+              t.materials.points
+            ) : (
+              <>
+                <span className="hidden md:inline">{t.hint}</span>
+                <span className="md:hidden">{t.hintTouch}</span>
+              </>
+            )}
           </p>
           <div className="mt-6 flex flex-wrap items-start justify-between gap-x-8 gap-y-4" aria-live="polite">
             <div className="max-w-xl">
@@ -417,6 +354,38 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
               {isKept ? t.kept : t.keep}
             </button>
           </div>
+
+          {materials.length > 0 && (
+            <div className="mt-8 border-t border-ivory/20 pt-6">
+              <h4 className="text-[1.0625rem] font-medium">{t.materials.title}</h4>
+              <p className="mt-1 text-[0.875rem] text-ivory/70">{t.materials.hint}</p>
+              <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
+                {materials.map((m, i) => (
+                  <li key={m.part + m.name}>
+                    <button
+                      type="button"
+                      className="tour-material"
+                      aria-pressed={near === i}
+                      onClick={() => {
+                        setNear(i);
+                        reveal();
+                      }}
+                    >
+                      <span aria-hidden="true" className="tour-swatch" style={swatch(m.x, m.y)} />
+                      <span>
+                        <span className="block text-[0.8125rem] text-ivory/70">
+                          {i + 1}. {m.part}
+                        </span>
+                        <span className="block text-[1rem]">{m.name}</span>
+                        <span className="block text-[0.875rem] text-ivory/70">{m.note}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-[0.8125rem] leading-relaxed text-ivory/70">{t.materials.status}</p>
+            </div>
+          )}
 
           <div className="mt-8 border-t border-ivory/20 pt-6">
             {kept.length === 0 ? (
@@ -455,7 +424,7 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
                     <li key={id}>
                       <button
                         type="button"
-                        onClick={own(() => go(id))}
+                        onClick={() => go(id)}
                         aria-current={here ? "location" : undefined}
                         title={zoneTitle(id)}
                         className="tour-pin"
