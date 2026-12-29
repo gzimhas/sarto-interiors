@@ -115,6 +115,11 @@ export const images: Record<string, ImageAsset> = Object.fromEntries(
     real("office-hall", 2048, 1536, "stone-light", "Büro: Korridor mit Glastüren, Konsole aus Marmor und Messing, Schrankwand", "Office: corridor with glass doors, marble and brass console, wardrobe wall"),
     real("office-windows", 2048, 1536, "stone-light", "Büro: Sitzungszimmer mit Heizkörperverkleidungen aus Schwarzstahl", "Office: meeting room with blackened-steel radiator covers"),
 
+    real("office-desks", 1080, 608, "oak", "Büro: Arbeitsplätze und Sideboard unter dem Fenster, Eiche mit schwarzer Abdeckung", "Office: workstations and sideboard below the window, oak with black tops"),
+    real("office-sideboard", 1080, 608, "cocoa", "Büro: Sitzungszimmer mit Sideboard in dunkler Esche und Nussbaum", "Office: meeting room with sideboard in dark ash and walnut"),
+    real("office-historic", 2000, 1500, "stone-light", "Büro: Sitzungszimmer in historischen Räumen mit Täfer und Parkett", "Office: meeting room in historic rooms with panelling and parquet"),
+    real("altstadt-island", 1200, 1600, "ivory", "Altstadthaus: Kücheninsel vor freigelegtem Fachwerk", "Listed old-town house: kitchen island in front of exposed timber framing"),
+
     /* Reference: development, 58 apartments (ueberbauung58) */
     real("ueberbauung58-divider", 2800, 1867, "ivory", "Überbauung: Raumteiler mit Regal, Schrankwand und Esstisch im Studio", "Development: room divider with shelving, wardrobe wall and dining table in the studio"),
     real("ueberbauung58-kitchen-view", 2576, 1717, "ivory", "Überbauung: Küchenzeile mit Geräteturm vor der Terrasse", "Development: kitchen run with appliance tower in front of the terrace"),
@@ -367,7 +372,7 @@ export const projects: Project[] = [
     type: { de: "Büro, Serie", en: "Workplace, series" },
     location: { de: "Schweiz", en: "Switzerland" },
     image: "office-shelving",
-    gallery: ["office-shelving", "office-kitchen", "office-meeting", "office-dark", "office-open"],
+    gallery: ["office-shelving", "office-kitchen", "office-meeting", "office-desks", "office-dark", "office-open", "office-historic", "office-sideboard"],
     teaser: { de: "Regalwände, Sitzungszimmer, Teeküchen und Empfang: ein Ausbausystem für über 15 Büro- und Gewerbeflächen in der Schweiz.", en: "Shelving walls, meeting rooms, pantries and reception desks: one fit-out system for more than 15 office and commercial spaces in Switzerland." },
     intro: {
       de: [
@@ -613,12 +618,12 @@ export function workCaption(imageId: string, locale: "de" | "en"): string {
 export type WorkGroup = { id: string; images: string[] };
 
 export const workGroups: WorkGroup[] = [
-  { id: "kitchens", images: ["villa-kitchen", "efh-kitchen", "chalet-kitchen", "ueberbauung58-kitchen", "ueberbauung-06", "altstadt-kitchen", "ueberbauung58-kitchen-view", "mfh9-07", "altstadt-attic", "hotel-kitchen", "office-kitchen", "ueberbauung58-tap"] },
+  { id: "kitchens", images: ["villa-kitchen", "efh-kitchen", "chalet-kitchen", "ueberbauung58-kitchen", "ueberbauung-06", "altstadt-island", "altstadt-kitchen", "ueberbauung58-kitchen-view", "mfh9-07", "altstadt-attic", "hotel-kitchen", "office-kitchen", "ueberbauung58-tap"] },
   { id: "wardrobes", images: ["chalet-wardrobe", "efh-wardrobe", "villa-glass", "efh-wardrobe-open", "chalet-bedroom", "ueberbauung58-wardrobe", "efh-wall", "ueberbauung58-studio", "mfh9-13", "altstadt-bedroom", "ueberbauung-10", "mfh-13"] },
   { id: "bathrooms", images: ["efh-bath", "efh-tap", "villa-vanity", "chalet-bath", "ueberbauung58-bath", "chalet-vanity", "mfh9-20", "ueberbauung58-shower", "hotel-bath", "mfh-17", "altstadt-bath", "efh-tub"] },
   { id: "interiors", images: ["villa-hall", "efh-corridor", "villa-gallery", "chalet-door", "efh-switch", "villa-shelves", "villa-entrance", "villa-living", "altstadt-living", "hotel-truss", "ueberbauung58-divider", "ueberbauung58-shelf"] },
   { id: "wine", images: ["villa-wine", "efh-bar"] },
-  { id: "workplace", images: ["office-shelving", "office-kitchen", "office-meeting", "office-entrance", "office-dark", "office-hall", "office-open", "office-windows"] },
+  { id: "workplace", images: ["office-shelving", "office-kitchen", "office-meeting", "office-entrance", "office-dark", "office-desks", "office-hall", "office-historic", "office-open", "office-sideboard", "office-windows"] },
   { id: "series", images: ["ueberbauung58-divider", "ueberbauung58-living", "ueberbauung58-kitchen-l", "mfh9-08", "ueberbauung-04", "hotel-living", "mfh-09", "mfh9-10", "ueberbauung-09"] },
 ];
 
