@@ -30,12 +30,13 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
+        <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {t.cards.map((c) => (
             <li key={c.image}>
+              {/* The label stands above its picture, so the first screen already says what is shown. */}
+              <p className="mb-3 text-[0.875rem] text-taupe">{c.label}</p>
               <EditorialImage id={c.image} locale={locale} ratio="4 / 3" sizes="(min-width:768px) 50vw, 100vw" priority settle={false} />
-              <p className="mt-5 text-[0.8125rem] text-taupe">{c.label}</p>
-              <h2 className="display mt-2 text-h3">{c.title}</h2>
+              <h2 className="display mt-5 text-h3">{c.title}</h2>
               <p className="mt-3 max-w-lg text-[0.9375rem] text-ivory/80">{c.text}</p>
             </li>
           ))}
@@ -43,7 +44,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
         <p className="display mt-14 border-t border-ivory/20 pt-8 text-h3 italic">
           {t.closing.map((l) => (
-            <span key={l} className="block">
+            <span key={l} className="block max-w-[52ch]">
               {l}
             </span>
           ))}

@@ -10,7 +10,7 @@ import { href, workHref, workKeys, type WorkKey } from "@/lib/routes";
 /* ------------------------------------------------------------------
    Work: what SARTO has built, ordered by element rather than by building.
    No project pages, no addresses, no clients. The breadth shows in the
-   mix of contexts under each image: villa, chalet, series of 58, office.
+   mix of contexts under each image: villa, chalet, series, office.
    ------------------------------------------------------------------ */
 
 const isPortrait = (id: string) => {

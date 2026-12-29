@@ -79,8 +79,8 @@ export const en: Dictionary = {
         },
       ],
       closing: [
-        "You choose the fit-out standard.",
-        "We work with the same precision in every apartment.",
+        "From the robust kitchen for a rental apartment to a one-off with walnut veneer and natural stone.",
+        "We make and install every kitchen to measure.",
       ],
     },
     bath: {
@@ -118,7 +118,7 @@ export const en: Dictionary = {
     },
     work: {
       headline: "What we have built.",
-      intro: "From a wine cellar in a villa to a development with 58 apartments. Every image shows finished work from Limani's workshop.",
+      intro: "From a wine cellar in a villa to a residential development with several apartment types. Every image shows finished work from Limani's workshop.",
       cta: "See all work",
     },
     joint: {
@@ -203,7 +203,7 @@ export const en: Dictionary = {
   projects: {
     eyebrow: "Work",
     headline: "Every image a finished commission.",
-    intro: "What SARTO has already made, ordered by element rather than by building: kitchens, dressing rooms, bathrooms, doors and walls, wine cellars, offices. From a single piece in a villa to a series across 58 apartments, from one workshop.",
+    intro: "What SARTO has already made, ordered by element rather than by building: kitchens, dressing rooms, bathrooms, doors and walls, wine cellars, offices. From a single piece in a villa to a series for a whole development, from one workshop.",
     back: "All work",
     next: "Next:",
     pictures: (n) => `${n} pictures`,
@@ -211,7 +211,7 @@ export const en: Dictionary = {
     note: "All photographs show executed work from the Limani workshop. Building type instead of address: our clients stay private.",
     experience: {
       label: "Experience",
-      items: ["Villas and chalets", "Residential developments up to 58 apartments", "Hotel conversion and listed old-town houses", "More than 15 office and commercial spaces"],
+      items: ["Villas and chalets", "Residential developments with several apartment types", "Hotel conversion and listed old-town houses", "More than 15 office and commercial spaces"],
     },
     groups: {
       kitchens: { title: "Kitchens", intro: "Handleless or with a profile, island or run, walnut, oak, lacquer or black. Stone on the island, stone on the wall, light under the wall units." },
@@ -656,6 +656,21 @@ export const en: Dictionary = {
       scopes: ["Kitchens", "Wardrobes / dressing rooms", "Bathroom furniture", "Doors and wall panelling", "Parquet, tiles, taps", "Interior design / material concept"],
       timeframe: "Planned realisation period",
       timeframes: ["Within 6 months", "6 to 12 months", "12 to 24 months", "Later / open"],
+      costing: {
+        title: "Your costing",
+        variant: "Specification",
+        variants: [
+          "Kitchen, variant A. Fronts in light matt decor, worktop in quartz composite.",
+          "Kitchen, variant B. Fronts in walnut veneer, worktop in natural stone.",
+        ],
+        types: "Which apartment types and quantities should we cost?",
+        typesHint: "For example: 12 two-room apartments, 8 four-room apartments.",
+        compare: [
+          "Please also show the extra cost of the upgraded fit-out, per apartment and for the whole project.",
+          "Please show the extra cost compared with the standard fit-out, per apartment and for the whole project.",
+        ],
+      },
+      bathNote: "You would like to discuss the whole bathroom. The quotation states who lays the tiles and connects the taps.",
       need: "What would you like to discuss with us? (optional)",
       needs: ["Furniture including installation", "Furniture and further fittings", "The complete interior concept", "Still open"],
       message: "Description (optional)",
@@ -718,7 +733,7 @@ export const en: Dictionary = {
         "E-mail: Hostpoint AG, Switzerland. Our inbox contact@sarto-interiors.ch is run by Hostpoint.",
         "Vercel and Resend may process data in the USA or other countries. Where those countries do not ensure adequate data protection, we rely on the contractual safeguards of these providers, in particular standard contractual clauses.",
         "## Cookies and analytics",
-        "This website sets no cookies for analytics or advertising and uses no analytics tools. Fonts are loaded from our own server, not from third parties.",
+        "This website sets no cookies for analytics or advertising and uses no analytics tools. Fonts are loaded from our own server, not from third parties. Choices made in the showroom tour and between fit-out variants are remembered only by your browser until you close the tab. We receive them only with your enquiry.",
         "## Retention",
         "We keep your details for as long as needed to handle your enquiry and any project that follows, or as long as statutory retention duties require. After that they are deleted.",
         "## Your rights",

@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { ShowroomZone, Swap } from "@/content/types";
-import { TOUR_START, tourClips, tourFilm, tourStops, tourText } from "@/content/tour";
+import { TOUR_START, tourClips, tourFilm, tourFull, tourStops, tourText } from "@/content/tour";
 import type { Locale } from "@/lib/i18n";
+import { KEPT_EVENT, recall, remember, TOUR_KEY } from "@/lib/selection";
 
 export type TourPicture = { src: string; alt: string; width: number; height: number };
 
 type Leaving = { src: string; ratio: number; shift: number | null; x: number; y: number; key: number };
 /** A camera move that is on screen; `then` continues with another move. */
 type Ride = { clip: string; to: string; toOpen: boolean; key: number; phase: "load" | "play" | "settle"; then?: string };
+
+/** What survives a visit to the enquiry form. */
+type Saved = { at: string; open: boolean; seen: string[]; kept: string[]; ended: boolean };
 
 const DWELL = 1900;
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -58,6 +62,8 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const count = useRef(0);
+  const whole = useRef<HTMLDialogElement>(null);
+  const [restored, setRestored] = useState(false);
 
   const stop = tourStops[at];
   const pic = pictures[stop.image];
@@ -232,9 +238,27 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
     return () => document.removeEventListener("fullscreenchange", on);
   }, [at, centre]);
 
+  /* Coming back from the enquiry form: same room, same selection, same progress. */
   useEffect(() => {
-    centre(TOUR_START);
+    const s = recall<Saved>(TOUR_KEY);
+    const known = new Set(Object.values(tourStops).map((x) => x.zone));
+    const there = s && Object.hasOwn(tourStops, s.at) ? s.at : TOUR_START;
+    if (s && there === s.at) {
+      setAt(s.at);
+      setOpen(Boolean(s.open && tourStops[s.at].open));
+      setSeen((s.seen ?? []).filter((z) => known.has(z)));
+      setKept((s.kept ?? []).filter((z) => known.has(z)));
+      setFilmEnded(Boolean(s.ended));
+    }
+    setRestored(true);
+    requestAnimationFrame(() => centre(there));
   }, [centre]);
+
+  useEffect(() => {
+    if (!restored) return;
+    remember(TOUR_KEY, { at, open, seen, kept, ended: filmEnded } satisfies Saved);
+    window.dispatchEvent(new Event(KEPT_EVENT));
+  }, [restored, at, open, seen, kept, filmEnded]);
 
   /* With a mouse the picture follows a little, as if turning the head. */
   const onLook = (e: PointerEvent) => {
@@ -248,6 +272,9 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
 
   const scene = (ratio: number) => ({ "--r": ratio, "--z": ratio > 1 ? 1.35 : 1 }) as CSSProperties;
   const moving = ride !== null && ride.phase !== "settle";
+  /* The tour shows widescreen frames; this is the uncropped original of the view. */
+  const shownId = open && stop.open ? stop.open.image : stop.image;
+  const original = pictures[tourFull[shownId] ?? shownId];
 
   return (
     <div className="text-ivory">
@@ -337,12 +364,35 @@ export function ShowroomTour({ locale, pictures, zones, swaps, contact }: { loca
               <span key={i} data-done={(filmEnded || (film !== null && i < film)) || undefined} />
             ))}
           </div>
+          <button
+            type="button"
+            className="tour-full"
+            disabled={moving}
+            onClick={() => {
+              setFilm(null);
+              whole.current?.showModal();
+            }}
+          >
+            {t.whole.open}
+          </button>
           {canFull && (
             <button type="button" onClick={() => (full ? document.exitFullscreen() : player.current?.requestFullscreen())} className="tour-full">
               {full ? t.film.exitFull : t.film.full}
             </button>
           )}
         </div>
+
+        {/* Whole picture: the original file, fitted and never cropped */}
+        <dialog ref={whole} className="tour-whole" aria-label={`${t.whole.open}: ${nameOf(at)}`} onClick={() => whole.current?.close()}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={original.src} alt={original.alt} width={original.width} height={original.height} loading="lazy" />
+          <div>
+            <span className="display">{nameOf(at)}</span>
+            <button type="button" className="tour-play">
+              {t.whole.close}
+            </button>
+          </div>
+        </dialog>
       </div>
 
       <div className="mx-auto grid w-full max-w-[1480px] gap-x-12 gap-y-10 px-gutter pt-6 lg:grid-cols-12">

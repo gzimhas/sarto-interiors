@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Dictionary, Swap } from "@/content/types";
+import { recall, remember, VARIANT_KEY } from "@/lib/selection";
 
 type Pic = { src: string; alt: string };
 
@@ -123,6 +124,14 @@ export function BathSwitch({ t, piece, room, contact, heading = "h2" }: { t: Dic
 /** Same elevation, two specifications. The drawing is schematic, so nothing is passed off as built work. */
 export function VariantCompare({ t, contact }: { t: Dictionary["developers"]["variants"]; contact: string }) {
   const [v, setV] = useState(0);
+  /* Coming back from the form, the chosen variant is still the chosen one. */
+  useEffect(() => {
+    if (recall<number>(VARIANT_KEY) === 1) setV(1);
+  }, []);
+  const choose = (i: number) => {
+    setV(i);
+    remember(VARIANT_KEY, i);
+  };
   const o = t.options[v];
   const b = v === 1;
   const top = b ? 14 : 6;
@@ -172,7 +181,7 @@ export function VariantCompare({ t, contact }: { t: Dictionary["developers"]["va
         <p className="mt-3 text-[0.75rem] text-charcoal/70">{t.note}</p>
       </div>
       <div className="lg:col-span-5">
-        <Tabs label={t.switchLabel} tabs={t.options.map((x) => x.tab)} value={v} onChange={setV} />
+        <Tabs label={t.switchLabel} tabs={t.options.map((x) => x.tab)} value={v} onChange={choose} />
         <div aria-live="polite">
           <h3 className="display mt-8 text-h3">{o.name}</h3>
           <p className="eyebrow mt-6 text-charcoal/70">{t.changesLabel}</p>
@@ -195,7 +204,7 @@ export function VariantCompare({ t, contact }: { t: Dictionary["developers"]["va
             <li key={x}>{x}</li>
           ))}
         </ul>
-        <Link href={`${contact}?path=developer`} className={`${button} mt-8 inline-block border-charcoal bg-charcoal text-ivory hover:bg-cocoa`}>
+        <Link href={`${contact}?path=developer&topic=kitchens&need=furniture&variant=${b ? "b" : "a"}`} className={`${button} mt-8 inline-block border-charcoal bg-charcoal text-ivory hover:bg-cocoa`}>
           {t.cta}
         </Link>
       </div>

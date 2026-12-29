@@ -59,6 +59,25 @@ export const tourClips: Record<string, string> = Object.fromEntries(
 /** The film: rooms in order; "+" opens the wall of the room before. */
 export const tourFilm = ["entrance", "library", "kitchen-2", "consultation", "+", "office", "+", "wardrobe", "bedroom", "bath", "bedroom", "cabinets", "kitchen-1"];
 
+/** The complete original behind each widescreen frame of the tour. */
+export const tourFull: Record<string, string> = {
+  "tour-entrance": "sr-eingang",
+  "tour-library": "sr-materialbibliothek",
+  "tour-kitchen-2": "sr-kueche-dunkel",
+  "tour-consultation": "sr-beratung-geschlossen",
+  "tour-consultation-open": "sr-beratung-offen",
+  "tour-office": "sr-buero-geschlossen",
+  "tour-office-open": "sr-buero-offen",
+  "tour-wardrobe": "sr-ankleide",
+  "tour-bedroom": "sr-schlafzimmer",
+  "tour-kitchen-1": "sr-kueche-hell",
+  "tour-bath": "sr-bad-raum",
+  "tour-wine": "sr-weinkeller",
+  "tour-cabinets": "sr-schrankwand",
+  "tour-doors": "sr-tueren",
+  "tour-doors-open": "sr-tueren-offen",
+};
+
 export type TourText = {
   headline: string;
   text: string;
@@ -67,6 +86,7 @@ export type TourText = {
   views: Record<string, string>;
   doors: { open: string; close: string };
   film: { start: string; resume: string; again: string; pause: string; full: string; exitFull: string; label: string };
+  whole: { open: string; close: string };
   goTo: string;
   keep: string;
   kept: string;
@@ -90,6 +110,7 @@ export const tourText: Record<Locale, TourText> = {
     views: { entrance: "Eingang", coats: "Garderobe", island: "An der Insel", passage: "Durchgang", vanity: "Am Waschtisch", cabinets: "Schrankwand", wc: "WC" },
     doors: { open: "Türen öffnen", close: "Türen schliessen" },
     film: { start: "Film starten", resume: "Als Film weiter", again: "Film nochmals starten", pause: "Anhalten", full: "Vollbild", exitFull: "Vollbild verlassen", label: "Fortschritt im Film" },
+    whole: { open: "Ganzes Bild", close: "Schliessen" },
     goTo: "Weiter zu",
     keep: "Merken",
     kept: "Gemerkt",
@@ -111,6 +132,7 @@ export const tourText: Record<Locale, TourText> = {
     views: { entrance: "Entrance", coats: "Coats", island: "At the island", passage: "Passage", vanity: "At the vanity", cabinets: "Cabinet wall", wc: "WC" },
     doors: { open: "Open the doors", close: "Close the doors" },
     film: { start: "Start the film", resume: "Continue as a film", again: "Play the film again", pause: "Pause", full: "Full screen", exitFull: "Leave full screen", label: "Progress of the film" },
+    whole: { open: "Whole picture", close: "Close" },
     goTo: "On to",
     keep: "Keep",
     kept: "Kept",

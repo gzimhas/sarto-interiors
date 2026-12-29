@@ -1,9 +1,10 @@
 import { Reveal } from "../Reveal";
+import { KeptAction } from "../KeptAction";
 import { ShowroomTour } from "../ShowroomTour";
 import { PageIntro } from "../sections/Shared";
 import { Action, Container, Eyebrow, Section } from "../ui";
 import { getDictionary, images, site } from "@/content";
-import { tourStops, tourText } from "@/content/tour";
+import { tourFull, tourStops, tourText } from "@/content/tour";
 import type { Locale } from "@/lib/i18n";
 import { href } from "@/lib/routes";
 
@@ -13,6 +14,7 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
   const a = site.contact.address;
   const tour = tourText[locale];
   const ids = ["sr-uebersicht", ...Object.values(tourStops).flatMap((x) => (x.open ? [x.image, x.open.image] : [x.image]))];
+  ids.push(...ids.flatMap((id) => tourFull[id] ?? []));
   const pictures = Object.fromEntries(
     ids.map((id) => {
       const i = images[id];
@@ -78,9 +80,7 @@ export function ShowroomPage({ locale }: { locale: Locale }) {
                 {s.visit.button}
               </Action>
               <div className="mt-5">
-                <Action href={`${href(locale, "contact")}?path=private`} tone="light">
-                  {s.visit.project}
-                </Action>
+                <KeptAction href={`${href(locale, "contact")}?path=private`}>{s.visit.project}</KeptAction>
               </div>
             </div>
           </Reveal>

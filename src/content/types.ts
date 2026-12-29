@@ -114,6 +114,10 @@ export type ContactFields = {
   scopes: string[];
   timeframe: string;
   timeframes: string[];
+  /** Costing of an apartment type, opened from the comparison of variants (?variant=a|b). */
+  costing: { title: string; variant: string; variants: [string, string]; types: string; typesHint: string; compare: [string, string] };
+  /** Shown when the whole bathroom is to be discussed. */
+  bathNote: string;
   /** Furniture only, further fittings, complete interior, or open. */
   need: string;
   needs: string[];

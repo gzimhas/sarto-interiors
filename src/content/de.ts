@@ -78,8 +78,8 @@ export const de: Dictionary = {
         },
       ],
       closing: [
-        "Sie wählen den Ausbaustandard.",
-        "Wir arbeiten in jeder Wohnung mit derselben Präzision.",
+        "Von der robusten Küche für die Mietwohnung bis zur Einzelanfertigung mit Nussbaumfurnier und Naturstein.",
+        "Jede Küche fertigen und montieren wir nach Mass.",
       ],
     },
     bath: {
@@ -117,7 +117,7 @@ export const de: Dictionary = {
     },
     work: {
       headline: "Was wir eingebaut haben.",
-      intro: "Vom Weinkeller in der Villa bis zur Überbauung mit 58 Wohnungen. Alle Bilder zeigen ausgeführte Arbeiten aus der Fertigung von Limani.",
+      intro: "Vom Weinkeller in der Villa bis zur Wohnüberbauung mit mehreren Wohnungstypen. Alle Bilder zeigen ausgeführte Arbeiten aus der Fertigung von Limani.",
       cta: "Alle Arbeiten ansehen",
     },
     joint: {
@@ -202,7 +202,7 @@ export const de: Dictionary = {
   projects: {
     eyebrow: "Arbeiten",
     headline: "Jedes Bild ein ausgeführter Auftrag.",
-    intro: "Was SARTO bereits gefertigt hat, geordnet nach Element statt nach Objekt: Küchen, Ankleiden, Bäder, Türen und Wände, Weinkeller, Büros. Vom Einzelstück in der Villa bis zur Serie über 58 Wohnungen, aus einer Fertigung.",
+    intro: "Was SARTO bereits gefertigt hat, geordnet nach Element statt nach Objekt: Küchen, Ankleiden, Bäder, Türen und Wände, Weinkeller, Büros. Vom Einzelstück in der Villa bis zur Serie für eine ganze Überbauung, aus einer Fertigung.",
     back: "Alle Arbeiten",
     next: "Weiter:",
     pictures: (n) => `${n} Bilder`,
@@ -210,7 +210,7 @@ export const de: Dictionary = {
     note: "Alle Aufnahmen zeigen ausgeführte Arbeiten aus der Fertigung von Limani. Objektart statt Adresse: Unsere Bauherren bleiben privat.",
     experience: {
       label: "Erfahrung",
-      items: ["Villen und Chalets", "Wohnüberbauungen bis 58 Wohnungen", "Hotelumnutzung und denkmalgeschützte Altstadthäuser", "Über 15 Büro- und Gewerbeflächen"],
+      items: ["Villen und Chalets", "Wohnüberbauungen mit mehreren Wohnungstypen", "Hotelumnutzung und denkmalgeschützte Altstadthäuser", "Über 15 Büro- und Gewerbeflächen"],
     },
     groups: {
       kitchens: { title: "Küchen", intro: "Grifflos oder mit Profil, Insel oder Zeile, Nussbaum, Eiche, Lack oder Schwarz. Stein auf der Insel, Stein an der Wand, Licht unter dem Hängeschrank." },
@@ -655,6 +655,21 @@ export const de: Dictionary = {
       scopes: ["Küchen", "Einbauschränke / Ankleiden", "Badmöbel", "Türen und Wandverkleidungen", "Parkett, Platten, Armaturen", "Innenarchitektur / Materialkonzept"],
       timeframe: "Geplanter Realisierungszeitraum",
       timeframes: ["Innerhalb von 6 Monaten", "6 bis 12 Monate", "12 bis 24 Monate", "Später / offen"],
+      costing: {
+        title: "Ihre Kalkulation",
+        variant: "Gewünschte Ausführung",
+        variants: [
+          "Küche, Variante A. Front in hellem Dekor, matt, Abdeckung in Quarzkomposit.",
+          "Küche, Variante B. Front in Nussbaumfurnier, Abdeckung in Naturstein.",
+        ],
+        types: "Welche Wohnungstypen und Stückzahlen sollen wir kalkulieren?",
+        typesHint: "Zum Beispiel: 12 Wohnungen mit 2.5 Zimmern, 8 mit 4.5 Zimmern.",
+        compare: [
+          "Bitte zeigen Sie auch den Aufpreis für den gehobenen Ausbau, je Wohnung und für das ganze Projekt.",
+          "Bitte zeigen Sie den Aufpreis gegenüber dem Grundausbau, je Wohnung und für das ganze Projekt.",
+        ],
+      },
+      bathNote: "Sie möchten das ganze Bad besprechen. In der Offerte halten wir fest, wer die Platten verlegt und die Armaturen anschliesst.",
       need: "Was möchten Sie mit uns besprechen? (optional)",
       needs: ["Möbel inklusive Montage", "Möbel und weitere Ausstattung", "Das gesamte Raumkonzept", "Noch offen"],
       message: "Beschreibung (optional)",
@@ -717,7 +732,7 @@ export const de: Dictionary = {
         "E-Mail: Hostpoint AG, Schweiz. Unser Postfach contact@sarto-interiors.ch wird bei Hostpoint betrieben.",
         "Vercel und Resend können Daten in den USA oder in weiteren Ländern bearbeiten. Wo dort kein angemessener Datenschutz besteht, stützen wir uns auf die vertraglichen Garantien dieser Anbieter, insbesondere Standardvertragsklauseln.",
         "## Cookies und Analyse",
-        "Diese Website setzt keine Cookies für Analyse oder Werbung und verwendet keine Analysewerkzeuge. Schriften werden von unserem eigenen Server geladen, nicht von Drittanbietern.",
+        "Diese Website setzt keine Cookies für Analyse oder Werbung und verwendet keine Analysewerkzeuge. Schriften werden von unserem eigenen Server geladen, nicht von Drittanbietern. Auswahlen im Rundgang und bei den Ausbauvarianten merkt sich nur Ihr Browser, bis Sie den Tab schliessen. Wir erhalten sie erst mit Ihrer Anfrage.",
         "## Aufbewahrung",
         "Wir bewahren Ihre Angaben so lange auf, wie es für die Bearbeitung Ihrer Anfrage und eine allfällige Zusammenarbeit nötig ist oder gesetzliche Aufbewahrungspflichten es verlangen. Danach werden sie gelöscht.",
         "## Ihre Rechte",

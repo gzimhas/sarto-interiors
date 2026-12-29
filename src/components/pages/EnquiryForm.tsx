@@ -8,6 +8,7 @@ import type { Locale } from "@/lib/i18n";
 import { site } from "@/content/site";
 import { tourText } from "@/content/tour";
 import { href } from "@/lib/routes";
+import { forget, KEPT_EVENT, TOUR_KEY, VARIANT_KEY } from "@/lib/selection";
 
 type Path = "private" | "professional" | "developer";
 type Status = "idle" | "sending" | "sent" | "error";
@@ -30,6 +31,8 @@ export function EnquiryForm({ locale, f, rooms }: { locale: Locale; f: ContactFi
   const [projectType, setProjectType] = useState(topicIndex >= 0 ? f.projectTypes[topicIndex] : "");
   const [objectType, setObjectType] = useState("");
   const [need, setNeed] = useState(f.needs[NEEDS.indexOf(params.get("need") ?? "")] ?? "");
+  /* ?variant=a|b comes from the comparison on the developers' page. */
+  const variant = ["a", "b"].indexOf(params.get("variant") ?? "");
   const [status, setStatus] = useState<Status>("idle");
   /* ?keep=<zone ids> comes from the showroom tour; unknown ids are ignored. */
   const keptRooms = (params.get("keep") ?? "").split(",").filter((k) => Object.hasOwn(rooms, k)).map((k) => rooms[k]);
@@ -58,6 +61,9 @@ export function EnquiryForm({ locale, f, rooms }: { locale: Locale; f: ContactFi
       const res = await fetch("/api/enquiry", { method: "POST", body: data });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
+      forget(TOUR_KEY);
+      forget(VARIANT_KEY);
+      window.dispatchEvent(new Event(KEPT_EVENT));
       form.reset();
       form.closest("section")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch {
@@ -164,6 +170,24 @@ export function EnquiryForm({ locale, f, rooms }: { locale: Locale; f: ContactFi
         </div>
       </fieldset>
 
+      {isDev && variant >= 0 && (
+        <fieldset className="border border-charcoal/25 bg-ivory-deep/60 p-6 md:p-8">
+          <legend className="display px-2 text-[1.4rem] leading-tight">{f.costing.title}</legend>
+          <div className="space-y-8">
+            <Field id={id("variant")} label={f.costing.variant}>
+              <textarea id={id("variant")} name="variant" rows={3} defaultValue={f.costing.variants[variant]} className={`${field} resize-y`} />
+            </Field>
+            <Field id={id("unitTypes")} label={f.costing.types}>
+              <textarea id={id("unitTypes")} name="unitTypes" rows={2} placeholder={f.costing.typesHint} className={`${field} resize-y placeholder:text-charcoal/60`} />
+            </Field>
+            <label className="flex items-start gap-3 text-[0.9375rem] text-charcoal/80">
+              <input type="checkbox" name="compare" value={f.costing.compare[variant]} className="mt-1 h-4 w-4 shrink-0 accent-charcoal" />
+              {f.costing.compare[variant]}
+            </label>
+          </div>
+        </fieldset>
+      )}
+
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         <Field id={id("name")} label={f.name} required>
           <input id={id("name")} name="name" required autoComplete="name" className={field} />
@@ -201,6 +225,12 @@ export function EnquiryForm({ locale, f, rooms }: { locale: Locale; f: ContactFi
         )}
       </div>
 
+      {!isDev && projectType === f.projectTypes[2] && need === f.needs[1] && (
+        <p role="status" className="max-w-xl border-l-2 border-walnut pl-5 text-[1rem] text-charcoal/85">
+          {f.bathNote}
+        </p>
+      )}
+
       <fieldset>
         <legend className={label}>{f.need}</legend>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -219,7 +249,7 @@ export function EnquiryForm({ locale, f, rooms }: { locale: Locale; f: ContactFi
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {f.scopes.map((s) => (
               <label key={s} className="flex items-center gap-3 text-[0.9375rem] text-charcoal/80">
-                <input type="checkbox" name="scope" value={s} className="h-4 w-4 accent-charcoal" />
+                <input type="checkbox" name="scope" value={s} defaultChecked={variant >= 0 && s === f.scopes[0]} className="h-4 w-4 accent-charcoal" />
                 {s}
               </label>
             ))}

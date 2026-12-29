@@ -133,7 +133,9 @@ export const images: Record<string, ImageAsset> = Object.fromEntries(
     showroom("tour-wine", "rundgang/wine", 1920, 1080, "Hinter einer Glaswand leuchten die Regale des Weinkellers über einer gepolsterten Bank.", "Behind a glass wall the wine cellar shelves glow above a bench."),
     showroom("tour-cabinets", "rundgang/cabinets", 1920, 1080, "Dunkle Schrankwand über die ganze Raumbreite, davor links die helle Kücheninsel und rechts das Bett.", "Dark cabinet wall across the full width of the room, light kitchen island on the left and bed on the right."),
     showroom("tour-doors", "rundgang/doors", 1080, 1440, "Hohe Doppeltür in dunklem Holz mit Glasfeldern. Dahinter sieht man Musterregal und Ankleide.", "Tall double door in dark timber with glass panels. Behind it the sample shelf and the dressing room."),
+    showroom("sr-tueren", "tueren-geschlossen", 1122, 1402, "Hohe Doppeltür in dunklem Holz mit Glasfeldern. Dahinter sieht man Musterregal und Ankleide.", "Tall double door in dark timber with glass panels. Behind it the sample shelf and the dressing room."),
     showroom("tour-doors-open", "rundgang/doors-open", 1080, 1440, "Die Doppeltür steht offen. Der Blick geht links zum Musterregal und rechts zur beleuchteten Ankleide.", "The double door stands open. The view leads to the sample shelf on the left and the lit dressing room on the right."),
+    showroom("sr-tueren-offen", "tueren-offen", 1122, 1402, "Die Doppeltür steht offen. Der Blick geht links zum Musterregal und rechts zur beleuchteten Ankleide.", "The double door stands open. The view leads to the sample shelf on the left and the lit dressing room on the right."),
 
     /* Reference: family house (efh) */
     real("efh-wardrobe", 1600, 1200, "cocoa", "Einfamilienhaus: Schrankwand in dunkler Eiche mit Glastüren und beleuchteten Fächern", "Family house: dark oak wardrobe wall with glass doors and lit compartments"),
@@ -162,7 +164,7 @@ export const images: Record<string, ImageAsset> = Object.fromEntries(
     real("office-historic", 2000, 1500, "stone-light", "Büro: Sitzungszimmer in historischen Räumen mit Täfer und Parkett", "Office: meeting room in historic rooms with panelling and parquet"),
     real("altstadt-island", 1200, 1600, "ivory", "Altstadthaus: Kücheninsel vor freigelegtem Fachwerk", "Listed old-town house: kitchen island in front of exposed timber framing"),
 
-    /* Reference: development, 58 apartments (ueberbauung58) */
+    /* Reference: development (ueberbauung58). Number of apartments and kitchens to be confirmed from the order documents before it is published */
     real("ueberbauung58-divider", 2800, 1867, "ivory", "Überbauung: Raumteiler mit Regal, Schrankwand und Esstisch im Studio", "Development: room divider with shelving, wardrobe wall and dining table in the studio"),
     real("ueberbauung58-kitchen-view", 2576, 1717, "ivory", "Überbauung: Küchenzeile mit Geräteturm vor der Terrasse", "Development: kitchen run with appliance tower in front of the terrace"),
     real("ueberbauung58-kitchen", 2576, 1717, "ivory", "Überbauung: Küche mit Steinrückwand und Lichtband", "Development: kitchen with stone splashback and light strip"),
@@ -371,35 +373,35 @@ export const projects: Project[] = [
   },
   {
     id: "ueberbauung58",
-    slug: { de: "ueberbauung-58-wohnungen", en: "development-58-apartments" },
+    slug: { de: "wohnueberbauung-serie", en: "residential-development-series" },
     verification: "verified",
-    title: { de: "Überbauung mit 58 Wohnungen", en: "Development with 58 apartments" },
+    title: { de: "Wohnüberbauung mit mehreren Wohnungstypen", en: "Development with several apartment types" },
     category: "kitchens",
     type: { de: "Wohnbau, zwei Häuser", en: "Residential, two buildings" },
     location: { de: "Limmattal", en: "Limmat Valley" },
     image: "ueberbauung58-divider",
     gallery: ["ueberbauung58-divider", "ueberbauung58-kitchen-view", "ueberbauung58-kitchen", "ueberbauung58-shelf", "ueberbauung58-studio", "ueberbauung58-living", "ueberbauung58-wardrobe", "ueberbauung58-kitchen-l", "ueberbauung58-bath", "ueberbauung58-shower", "ueberbauung58-tap"],
-    teaser: { de: "58 Küchen, 58 Bäder, Schrankwände und Raumteiler in Serie: ein Ausbaustandard für zwei Mehrfamilienhäuser.", en: "58 kitchens, 58 bathrooms, wardrobe walls and room dividers in series: one fit-out standard for two apartment buildings." },
+    teaser: { de: "Küchen, Bäder, Schrankwände und Raumteiler in Serie: ein Ausbaustandard für zwei Mehrfamilienhäuser.", en: "Kitchens, bathrooms, wardrobe walls and room dividers in series: one fit-out standard for two apartment buildings." },
     intro: {
       de: [
-        "Zwei Mehrfamilienhäuser mit 58 Wohnungen, als Anlageobjekt für eine Pensionskasse erstellt. Der Innenausbau folgt einem Standard: grifflose Küchen mit Steinrückwand und Lichtband, Waschtischmöbel mit Spiegelschrank, Einbauschränke mit Glastüren.",
+        "Zwei Mehrfamilienhäuser, als Anlageobjekt für eine Pensionskasse erstellt. Der Innenausbau folgt einem Standard: grifflose Küchen mit Steinrückwand und Lichtband, Waschtischmöbel mit Spiegelschrank, Einbauschränke mit Glastüren.",
         "In den Studios übernimmt das Möbel die Raumaufteilung: ein Regal als Raumteiler mit Medienmöbel, dahinter die Schrankwand mit Bettnische. Gleiche Details in jeder Wohnung, angepasst an jeden Grundriss.",
       ],
       en: [
-        "Two apartment buildings with 58 apartments, built as an investment property for a pension fund. The fit-out follows one standard: handleless kitchens with stone splashback and light strip, vanity units with mirror cabinet, fitted wardrobes with glass doors.",
+        "Two apartment buildings, built as an investment property for a pension fund. The fit-out follows one standard: handleless kitchens with stone splashback and light strip, vanity units with mirror cabinet, fitted wardrobes with glass doors.",
         "In the studios the joinery organises the room: shelving as a room divider with media unit, behind it the wardrobe wall with bed niche. The same details in every apartment, adapted to every floor plan.",
       ],
     },
     facts: {
       de: [
         { label: "Leistungen", value: "Küchen, Badmöbel, Einbauschränke, Raumteiler, Garderoben" },
-        { label: "Objekt", value: "Zwei Mehrfamilienhäuser, 58 Wohnungen" },
+        { label: "Objekt", value: "Zwei Mehrfamilienhäuser" },
         { label: "Bauherrschaft", value: "Unternehmensgruppe, verkauft an eine Pensionskasse" },
         { label: "Fertigung", value: "Limani" },
       ],
       en: [
         { label: "Scope", value: "Kitchens, bathroom furniture, fitted wardrobes, room dividers, entrance wardrobes" },
-        { label: "Building", value: "Two apartment buildings, 58 apartments" },
+        { label: "Building", value: "Two apartment buildings" },
         { label: "Client", value: "Group company, sold to a pension fund" },
         { label: "Manufacturing", value: "Limani" },
       ],
@@ -634,7 +636,7 @@ export const workContexts: Record<string, Localized> = {
   villa: { de: "Villa", en: "Villa" },
   chalet: { de: "Chalet", en: "Chalet" },
   efh: { de: "Einfamilienhaus", en: "Family house" },
-  ueberbauung58: { de: "Wohnüberbauung, 58 Wohnungen", en: "Development, 58 apartments" },
+  ueberbauung58: { de: "Wohnüberbauung mit mehreren Wohnungstypen", en: "Development with several apartment types" },
   ueberbauung: { de: "Wohnüberbauung am See", en: "Lakeside development" },
   mfh9: { de: "Mehrfamilienhaus", en: "Apartment building" },
   mfh: { de: "Mehrfamilienhaus", en: "Apartment building" },
